@@ -1,4 +1,3 @@
-/** Generated from cybercorps-contracts v5 `forge build` output. */
 export const issuanceManagerAbi = [
   {
     type: "constructor",
@@ -1781,6 +1780,25 @@ export const issuanceManagerAbi = [
   },
   {
     type: "event",
+    name: "PrinterClassAssigned",
+    inputs: [
+      {
+        name: "printer",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "classId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "RecertificationApprovalCleared",
     inputs: [
       {
@@ -2054,6 +2072,141 @@ export const issuanceManagerAbi = [
   },
   {
     type: "event",
+    name: "SecondaryTransferExecuted",
+    inputs: [
+      {
+        name: "agreementId",
+        type: "bytes32",
+        indexed: true,
+        internalType: "bytes32",
+      },
+      {
+        name: "certPrinter",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "buyer",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "sellerTokenId",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "buyerTokenId",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "seller",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+      {
+        name: "units",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "sellerUnitsAfter",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "buyerUnitsAfter",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "sellerVoided",
+        type: "bool",
+        indexed: false,
+        internalType: "bool",
+      },
+      {
+        name: "buyerTokenIsMinted",
+        type: "bool",
+        indexed: false,
+        internalType: "bool",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "SecurityClassDefined",
+    inputs: [
+      {
+        name: "classId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "classType",
+        type: "uint8",
+        indexed: false,
+        internalType: "enum SecurityClass",
+      },
+      {
+        name: "documentURI",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+      {
+        name: "dataExtension",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "SecurityClassUpdated",
+    inputs: [
+      {
+        name: "classId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "classType",
+        type: "uint8",
+        indexed: false,
+        internalType: "enum SecurityClass",
+      },
+      {
+        name: "documentURI",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+      {
+        name: "dataExtension",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "Upgraded",
     inputs: [
       {
@@ -2066,15 +2219,23 @@ export const issuanceManagerAbi = [
     anonymous: false,
   },
   {
-    type: "error",
-    name: "AccountFrozen",
+    type: "event",
+    name: "UriBuilderUpdated",
     inputs: [
       {
-        name: "account",
+        name: "uriBuilder",
         type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "oldUriBuilder",
+        type: "address",
+        indexed: true,
         internalType: "address",
       },
     ],
+    anonymous: false,
   },
   {
     type: "error",
@@ -2211,6 +2372,17 @@ export const issuanceManagerAbi = [
         name: "slot",
         type: "bytes32",
         internalType: "bytes32",
+      },
+    ],
+  },
+  {
+    type: "error",
+    name: "AccountFrozen",
+    inputs: [
+      {
+        name: "account",
+        type: "address",
+        internalType: "address",
       },
     ],
   },

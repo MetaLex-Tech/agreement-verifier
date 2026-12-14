@@ -6,6 +6,7 @@
     "packages/abis",
     "packages/document-signing",
     "packages/encryption",
+    "packages/evmClients",
     "packages/legal-documents"
   ],
   "scripts": {
@@ -16,6 +17,7 @@
     "@metalex-web/abis": "workspace:*",
     "@metalex-web/document-signing": "workspace:*",
     "@metalex-web/encryption": "workspace:*",
+    "@metalex-web/evm-clients": "workspace:*",
     "@metalex-web/legal-documents": "workspace:*",
     "viem": "2.55.5",
     "zod": "4.4.3",

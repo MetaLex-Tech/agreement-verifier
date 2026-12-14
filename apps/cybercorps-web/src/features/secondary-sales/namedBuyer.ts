@@ -1,4 +1,8 @@
 import {
+  ERC1967_IMPLEMENTATION_SLOT,
+  erc1967SlotMatchesAddress,
+} from "@metalex-web/evm-clients/erc1967";
+import {
   type Address,
   decodeAbiParameters,
   encodeAbiParameters,
@@ -19,8 +23,6 @@ export const namedBuyerApprovalAbi = parseAbi([
 ]);
 export const NAMED_BUYER_CONDITION =
   "0x4be9Eaff732F4BA3f1Fc6359a2F0858F70637c69" as const;
-const implementationSlot =
-  "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc" as const;
 const metadataVersion = keccak256(
   stringToHex("metalex.secondary-sale.named-buyer.v1"),
 );
@@ -51,7 +53,7 @@ export async function verifyNamedBuyerRuntime(
   chainId: number,
   blockNumber: bigint,
 ) {
-  if (![1, 8453, 42161, 11155111, 84532].includes(chainId))
+  if (![1, 8453, 42161, 4663, 11155111, 84532].includes(chainId))
     throw new Error(
       "Named-purchaser approval has not been verified on this chain.",
     );
@@ -66,14 +68,14 @@ export async function verifyNamedBuyerRuntime(
   const [slot, proxyCode, code] = await Promise.all([
     client.getStorageAt({
       address: NAMED_BUYER_CONDITION,
-      slot: implementationSlot,
+      slot: ERC1967_IMPLEMENTATION_SLOT,
       blockNumber,
     }),
     client.getCode({ address: NAMED_BUYER_CONDITION, blockNumber }),
     client.getCode({ address: implementation, blockNumber }),
   ]);
   if (
-    slot?.toLowerCase() !== `0x${"0".repeat(24)}${implementation.slice(2)}` ||
+    !erc1967SlotMatchesAddress(slot, implementation) ||
     !proxyCode ||
     keccak256(proxyCode) !==
       "0x63c04ff22572238e25a05aa8a5bba88e97f1700e50ab822cf36b497325bc4edd" ||

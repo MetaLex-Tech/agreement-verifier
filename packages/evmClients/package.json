@@ -1,0 +1,8 @@
+{
+  "name": "@metalex-web/evm-clients",
+  "private": true,
+  "version": "0.0.0",
+  "exports": {
+    "./erc1967": "./src/erc1967.ts"
+  }
+}

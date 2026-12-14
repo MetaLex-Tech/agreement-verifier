@@ -15,25 +15,26 @@ in your browser. Your files stay on your computer.
   or compare it against a commitment recorded onchain. This works offline.
 - **A completed agreement.** Select the evidence attached to a completed PDF.
   The page rebuilds the reading of the agreement and checks it against the
-  original template.
+  original template. If a buy bid names the buyer first but uses the sell-only
+  form, the page flags the conflict and leaves the terms unconfirmed.
 
 The page never signs or sends transactions. Decryption runs locally in your
 browser when you supply an `mtxe1` entry key or root-key backup.
 
 ## Get the page
 
-The page is pinned on IPFS. See [PUBLISHED.md](PUBLISHED.md) for every version.
+Save [the current verifier](packages/encryption/formats/verifier.html) with
+your evidence. Check its SHA-256 before you open it in your browser.
 
-Latest version (2026-11-26):
+- Version 2026-12-14
+- IPFS address `ipfs://bafybeigabytuv72qr54rooyich5desueh53etwlhg32w4crcajnumgejna`
+- SHA-256 `51d5e49d4ebdafaa5609297d968ff48389dcfc5d673d482eda43d6ac7ed92e05`
+- Size 1,374,360 bytes
 
-- IPFS address: `bafybeiex23hgyskt6eksjk2unllsxi33ltoih6apapweo627evscb45zcm`
-- SHA-256: `7642910d47a47ffcd1fc9380d728f1355d9383d0809943f8de7179bfe70bb4ad`
-
-Fetch it with an IPFS node (`ipfs get <address>`) or a public IPFS gateway that
-serves HTML, for example
-`https://ipfs.filebase.io/ipfs/bafybeiex23hgyskt6eksjk2unllsxi33ltoih6apapweo627evscb45zcm`.
-Save the file, check its SHA-256, and open it from your disk. The same file is
-in this repository at `packages/encryption/formats/verifier.html`.
+See [the release history](PUBLISHED.md) for earlier versions and their IPFS
+addresses. An older verifier can reject a newer agreement or registry. Use
+the version that came with the agreement and compare its digest with the
+release history. A digest match identifies the verifier only.
 
 ## Rebuild the page
 
@@ -47,7 +48,7 @@ sha256sum -c checksums.txt
 
 `bun run check` rebuilds the page from the sources in this repository and
 stops if the result differs from the committed `verifier.html` by one byte.
-`sha256sum -c` confirms that the committed file is the pinned version. A
+`sha256sum -c` confirms that the committed file is the listed version. A
 GitHub Actions job runs the same three commands on each push.
 
 ## Formats

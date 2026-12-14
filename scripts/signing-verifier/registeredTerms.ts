@@ -43,6 +43,15 @@ function sameStrings(actual: readonly string[], expected: readonly string[]) {
   );
 }
 
+// The only standard sale original accepted by this verifier names the seller
+// as offeror and first party. A valid fingerprint can still describe a buy bid.
+export function conflictsWithSaleForm(evidence: ReadingEvidence) {
+  return (
+    evidence.renderer === "standard-secondary-sale-v1" &&
+    evidence.offerSide === 1
+  );
+}
+
 export function matchesRegisteredTerms(
   record: Agreement | null,
   evidence: ReadingEvidence,
@@ -56,6 +65,7 @@ export function matchesRegisteredTerms(
   )
     return false;
   const sale = evidence.renderer === "standard-secondary-sale-v1";
+  if (conflictsWithSaleForm(evidence)) return false;
   const template = sale ? evidence.edition : evidence.receipts;
   const wallets = sale
     ? [evidence.seller.wallet, evidence.purchaser.wallet]

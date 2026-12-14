@@ -1,6 +1,9 @@
 import {
+  ERC1967_IMPLEMENTATION_SLOT,
+  resolveErc1967Address,
+} from "@metalex-web/evm-clients/erc1967";
+import {
   type Address,
-  getAddress,
   type Hex,
   isAddress,
   isAddressEqual,
@@ -12,12 +15,7 @@ import {
   type StandaloneAgreementIdAlgorithm,
 } from "../standaloneAgreement";
 
-/**
- * ERC-1967 implementation slot:
- * keccak256("eip1967.proxy.implementation") - 1.
- */
-export const ERC1967_IMPLEMENTATION_SLOT =
-  "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc" as const;
+export { ERC1967_IMPLEMENTATION_SLOT };
 
 /**
  * Creator-bound creation (createBoundContractAndSignFor) reviewed for this
@@ -26,6 +24,12 @@ export const ERC1967_IMPLEMENTATION_SLOT =
 export type CreatorBoundReview = {
   templateDomain: Hex;
   agreementDomain: Hex;
+  /**
+   * Bound creation accepts open slots: zero-address parties after party 0,
+   * with empty party values (cybercorps-contracts 38e92baa). Absent: the
+   * runtime reverts `FirstPartyZeroAddress` on an open slot.
+   */
+  openSlots?: true;
   /**
    * Signer conditions (`createBoundContract` with conditions,
    * `signContractWithEvidenceFor`) reviewed for this runtime, with the
@@ -50,6 +54,13 @@ export type SenderRegisteredReview = {
 
 export type ReviewedRegistryRuntime = {
   algorithmVersion: StandaloneAgreementIdAlgorithm;
+  /**
+   * The runtime creates an agreement with no finalizer through the unsigned
+   * `createContract` or `createStandaloneContractAndSign(For)`. Absent: those
+   * calls revert (MTLX1-30, MTLX1-39), so only bound creation creates such an
+   * agreement. Agreements created earlier stay readable.
+   */
+  legacyCreation?: true;
   creatorBound?: CreatorBoundReview;
   /** Requires `creatorBound`: it uses the same bound entry points. */
   senderRegistered?: SenderRegisteredReview;
@@ -91,6 +102,7 @@ export type RegistryCompatibilityReasonCode =
 
 type RegistryRuntimeEvidence = {
   algorithmVersion?: StandaloneAgreementIdAlgorithm;
+  legacyCreation?: true;
   creatorBound?: CreatorBoundReview;
   senderRegistered?: SenderRegisteredReview;
   chainId: number;
@@ -153,20 +165,7 @@ const isReviewComplete = (review: ReviewedRegistryRuntime): boolean =>
       review.senderRegistered.reviewedAt.trim().length > 0 &&
       review.senderRegistered.reviewReference.trim().length > 0));
 
-export const resolveErc1967Implementation = (
-  storageValue: Hex | undefined,
-): Address | undefined => {
-  if (!storageValue || !isBytes32(storageValue)) return undefined;
-  // ABI-encoded addresses in ERC-1967 slots must have 12 zero high bytes.
-  if (storageValue.slice(2, 26) !== "0".repeat(24)) return undefined;
-
-  const candidate = `0x${storageValue.slice(-40)}`;
-  if (!isAddress(candidate) || isAddressEqual(candidate, zeroAddress)) {
-    return undefined;
-  }
-
-  return getAddress(candidate);
-};
+export const resolveErc1967Implementation = resolveErc1967Address;
 
 const runtimeBlocked = (
   chainId: number,
@@ -307,6 +306,7 @@ export const probeRegistryRuntimeCompatibility = async ({
 
   return {
     algorithmVersion: matched.algorithmVersion,
+    ...(matched.legacyCreation ? { legacyCreation: true as const } : {}),
     ...(matched.creatorBound ? { creatorBound: matched.creatorBound } : {}),
     ...(matched.senderRegistered
       ? { senderRegistered: matched.senderRegistered }

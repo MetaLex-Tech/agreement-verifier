@@ -27,6 +27,9 @@ packages/abis/cybercorps/dealManagerAbi.ts
 packages/abis/cybercorps/dealManagerAbiV4.ts
 packages/abis/cybercorps/dealManagerFactoryAbi.ts
 packages/abis/cybercorps/ethosSafteExtensionAbi.ts
+packages/abis/cybercorps/fundInterestExtensionV3Abi.ts
+packages/abis/cybercorps/holderCapConditionAbi.ts
+packages/abis/cybercorps/holderLimitTrackerAbi.ts
 packages/abis/cybercorps/iIssuanceManagerAbi.ts
 packages/abis/cybercorps/iLedgerEntryTokenAbi.ts
 packages/abis/cybercorps/iSecondaryTradeStorageAbi.ts
@@ -72,6 +75,8 @@ packages/encryption/src/commitment.ts
 packages/encryption/src/constants.ts
 packages/encryption/src/encryptedCommitment.ts
 packages/encryption/src/encryptedCommitmentFormat.ts
+packages/evmClients/src/erc1967.ts
+packages/legal-documents/src/aceSafeV2.ts
 packages/legal-documents/src/agreementFields.ts
 packages/legal-documents/src/agreementReferences.ts
 packages/legal-documents/src/conditions.ts
@@ -101,6 +106,7 @@ packages/legal-documents/src/stockExhibitA.ts
 packages/legal-documents/src/stockPurchaseReferences.ts
 packages/legal-documents/src/tokenWarrantTerms.ts
 packages/legal-documents/src/valueNormalization.ts
+packages/legal-documents/templates/primary-round/ace-safe-v2-legends.json
 packages/legal-documents/templates/secondary-sale/terms.json
 scripts/signing-verifier/financing.ts
 scripts/signing-verifier/legalDocumentsIndex.ts
