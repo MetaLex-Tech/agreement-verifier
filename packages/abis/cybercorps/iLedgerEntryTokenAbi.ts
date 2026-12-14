@@ -1862,6 +1862,19 @@ export const iLedgerEntryTokenAbi = [
   },
   {
     type: "function",
+    name: "setHolderTracker",
+    inputs: [
+      {
+        name: "tracker",
+        type: "address",
+        internalType: "address",
+      },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
     name: "setLookThroughBadge",
     inputs: [
       {

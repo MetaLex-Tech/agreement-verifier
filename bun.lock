@@ -9,6 +9,7 @@
         "@metalex-web/abis": "workspace:*",
         "@metalex-web/document-signing": "workspace:*",
         "@metalex-web/encryption": "workspace:*",
+        "@metalex-web/evm-clients": "workspace:*",
         "@metalex-web/legal-documents": "workspace:*",
         "ipfs-unixfs-exporter": "16.2.3",
         "ipfs-unixfs-importer": "17.1.1",
@@ -30,6 +31,10 @@
     },
     "packages/encryption": {
       "name": "@metalex-web/encryption",
+      "version": "0.0.0",
+    },
+    "packages/evmClients": {
+      "name": "@metalex-web/evm-clients",
       "version": "0.0.0",
     },
     "packages/legal-documents": {
@@ -158,6 +163,8 @@
     "@metalex-web/document-signing": ["@metalex-web/document-signing@workspace:packages/document-signing"],
 
     "@metalex-web/encryption": ["@metalex-web/encryption@workspace:packages/encryption"],
+
+    "@metalex-web/evm-clients": ["@metalex-web/evm-clients@workspace:packages/evmClients"],
 
     "@metalex-web/legal-documents": ["@metalex-web/legal-documents@workspace:packages/legal-documents"],
 

@@ -3,55 +3,103 @@ export const shareExtensionV3Abi = [
     type: "function",
     name: "AUTH",
     inputs: [],
-    outputs: [{ name: "", type: "address", internalType: "contract BorgAuth" }],
+    outputs: [
+      {
+        name: "",
+        type: "address",
+        internalType: "contract BorgAuth",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "EXTENSION_TYPE",
     inputs: [],
-    outputs: [{ name: "", type: "bytes32", internalType: "bytes32" }],
+    outputs: [
+      {
+        name: "",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "EXTENSION_TYPE_V3",
     inputs: [],
-    outputs: [{ name: "", type: "bytes32", internalType: "bytes32" }],
+    outputs: [
+      {
+        name: "",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "PERCENTAGE_PRECISION",
     inputs: [],
-    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    outputs: [
+      {
+        name: "",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "PRICE_PRECISION",
     inputs: [],
-    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    outputs: [
+      {
+        name: "",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "SECURITIES_ACT_LEGEND",
     inputs: [],
-    outputs: [{ name: "", type: "string", internalType: "string" }],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "UPGRADE_INTERFACE_VERSION",
     inputs: [],
-    outputs: [{ name: "", type: "string", internalType: "string" }],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "decodeExtensionData",
-    inputs: [{ name: "data", type: "bytes", internalType: "bytes" }],
+    inputs: [
+      {
+        name: "data",
+        type: "bytes",
+        internalType: "bytes",
+      },
+    ],
     outputs: [
       {
         name: "",
@@ -63,8 +111,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct SeriesTerms",
             components: [
-              { name: "seriesName", type: "string", internalType: "string" },
-              { name: "parValue", type: "uint256", internalType: "uint256" },
+              {
+                name: "seriesName",
+                type: "string",
+                internalType: "string",
+              },
+              {
+                name: "parValue",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "authorizedShares",
                 type: "uint256",
@@ -130,7 +186,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isConvertible", type: "bool", internalType: "bool" },
+              {
+                name: "isConvertible",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "targetConversionSeriesId",
                 type: "string",
@@ -176,7 +236,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isRedeemable", type: "bool", internalType: "bool" },
+              {
+                name: "isRedeemable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "redemptionType",
                 type: "uint8",
@@ -197,7 +261,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasPayToPlay", type: "bool", internalType: "bool" },
+              {
+                name: "hasPayToPlay",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "payToPlayTermsURI",
                 type: "string",
@@ -213,7 +281,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasProRataRights", type: "bool", internalType: "bool" },
+              {
+                name: "hasProRataRights",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "proRataRightsURI",
                 type: "string",
@@ -246,8 +318,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct CertificateData",
             components: [
-              { name: "isPartlyPaid", type: "bool", internalType: "bool" },
-              { name: "amountPaid", type: "uint256", internalType: "uint256" },
+              {
+                name: "isPartlyPaid",
+                type: "bool",
+                internalType: "bool",
+              },
+              {
+                name: "amountPaid",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "totalConsideration",
                 type: "uint256",
@@ -295,7 +375,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -303,20 +387,36 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SpecialVotingRight[]",
             components: [
-              { name: "matterType", type: "string", internalType: "string" },
+              {
+                name: "matterType",
+                type: "string",
+                internalType: "string",
+              },
               {
                 name: "votesPerShare",
                 type: "uint256",
                 internalType: "uint256",
               },
-              { name: "threshold", type: "uint256", internalType: "uint256" },
-              { name: "isVetoRight", type: "bool", internalType: "bool" },
+              {
+                name: "threshold",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "isVetoRight",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "scope",
                 type: "uint8",
                 internalType: "enum VotingScope",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -339,7 +439,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "isRemovable", type: "bool", internalType: "bool" },
+              {
+                name: "isRemovable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "exceptions",
                 type: "tuple[]",
@@ -369,9 +473,21 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SplitRecord[]",
             components: [
-              { name: "numerator", type: "uint256", internalType: "uint256" },
-              { name: "denominator", type: "uint256", internalType: "uint256" },
-              { name: "timestamp", type: "uint256", internalType: "uint256" },
+              {
+                name: "numerator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "denominator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "timestamp",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "sourceAuthorityURI",
                 type: "string",
@@ -398,8 +514,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct SeriesTerms",
             components: [
-              { name: "seriesName", type: "string", internalType: "string" },
-              { name: "parValue", type: "uint256", internalType: "uint256" },
+              {
+                name: "seriesName",
+                type: "string",
+                internalType: "string",
+              },
+              {
+                name: "parValue",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "authorizedShares",
                 type: "uint256",
@@ -465,7 +589,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isConvertible", type: "bool", internalType: "bool" },
+              {
+                name: "isConvertible",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "targetConversionSeriesId",
                 type: "string",
@@ -511,7 +639,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isRedeemable", type: "bool", internalType: "bool" },
+              {
+                name: "isRedeemable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "redemptionType",
                 type: "uint8",
@@ -532,7 +664,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasPayToPlay", type: "bool", internalType: "bool" },
+              {
+                name: "hasPayToPlay",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "payToPlayTermsURI",
                 type: "string",
@@ -548,7 +684,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasProRataRights", type: "bool", internalType: "bool" },
+              {
+                name: "hasProRataRights",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "proRataRightsURI",
                 type: "string",
@@ -581,8 +721,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct CertificateData",
             components: [
-              { name: "isPartlyPaid", type: "bool", internalType: "bool" },
-              { name: "amountPaid", type: "uint256", internalType: "uint256" },
+              {
+                name: "isPartlyPaid",
+                type: "bool",
+                internalType: "bool",
+              },
+              {
+                name: "amountPaid",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "totalConsideration",
                 type: "uint256",
@@ -630,7 +778,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -638,20 +790,36 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SpecialVotingRight[]",
             components: [
-              { name: "matterType", type: "string", internalType: "string" },
+              {
+                name: "matterType",
+                type: "string",
+                internalType: "string",
+              },
               {
                 name: "votesPerShare",
                 type: "uint256",
                 internalType: "uint256",
               },
-              { name: "threshold", type: "uint256", internalType: "uint256" },
-              { name: "isVetoRight", type: "bool", internalType: "bool" },
+              {
+                name: "threshold",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "isVetoRight",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "scope",
                 type: "uint8",
                 internalType: "enum VotingScope",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -674,7 +842,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "isRemovable", type: "bool", internalType: "bool" },
+              {
+                name: "isRemovable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "exceptions",
                 type: "tuple[]",
@@ -704,9 +876,21 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SplitRecord[]",
             components: [
-              { name: "numerator", type: "uint256", internalType: "uint256" },
-              { name: "denominator", type: "uint256", internalType: "uint256" },
-              { name: "timestamp", type: "uint256", internalType: "uint256" },
+              {
+                name: "numerator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "denominator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "timestamp",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "sourceAuthorityURI",
                 type: "string",
@@ -717,37 +901,87 @@ export const shareExtensionV3Abi = [
         ],
       },
     ],
-    outputs: [{ name: "", type: "bytes", internalType: "bytes" }],
+    outputs: [
+      {
+        name: "",
+        type: "bytes",
+        internalType: "bytes",
+      },
+    ],
     stateMutability: "pure",
   },
   {
     type: "function",
     name: "from18DecimalsToString",
-    inputs: [{ name: "value", type: "uint256", internalType: "uint256" }],
-    outputs: [{ name: "", type: "string", internalType: "string" }],
+    inputs: [
+      {
+        name: "value",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
     stateMutability: "pure",
   },
   {
     type: "function",
     name: "getExtensionURI",
-    inputs: [{ name: "data", type: "bytes", internalType: "bytes" }],
-    outputs: [{ name: "", type: "string", internalType: "string" }],
+    inputs: [
+      {
+        name: "data",
+        type: "bytes",
+        internalType: "bytes",
+      },
+    ],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
     stateMutability: "pure",
   },
   {
     type: "function",
     name: "getResolvedExtensionURI",
     inputs: [
-      { name: "printer", type: "address", internalType: "address" },
-      { name: "tokenId", type: "uint256", internalType: "uint256" },
+      {
+        name: "printer",
+        type: "address",
+        internalType: "address",
+      },
+      {
+        name: "tokenId",
+        type: "uint256",
+        internalType: "uint256",
+      },
     ],
-    outputs: [{ name: "", type: "string", internalType: "string" }],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "initialize",
-    inputs: [{ name: "_auth", type: "address", internalType: "address" }],
+    inputs: [
+      {
+        name: "_auth",
+        type: "address",
+        internalType: "address",
+      },
+    ],
     outputs: [],
     stateMutability: "nonpayable",
   },
@@ -755,15 +989,29 @@ export const shareExtensionV3Abi = [
     type: "function",
     name: "proxiableUUID",
     inputs: [],
-    outputs: [{ name: "", type: "bytes32", internalType: "bytes32" }],
+    outputs: [
+      {
+        name: "",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+    ],
     stateMutability: "view",
   },
   {
     type: "function",
     name: "resolveCert",
     inputs: [
-      { name: "printer", type: "address", internalType: "address" },
-      { name: "tokenId", type: "uint256", internalType: "uint256" },
+      {
+        name: "printer",
+        type: "address",
+        internalType: "address",
+      },
+      {
+        name: "tokenId",
+        type: "uint256",
+        internalType: "uint256",
+      },
     ],
     outputs: [
       {
@@ -776,8 +1024,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct SeriesTerms",
             components: [
-              { name: "seriesName", type: "string", internalType: "string" },
-              { name: "parValue", type: "uint256", internalType: "uint256" },
+              {
+                name: "seriesName",
+                type: "string",
+                internalType: "string",
+              },
+              {
+                name: "parValue",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "authorizedShares",
                 type: "uint256",
@@ -843,7 +1099,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isConvertible", type: "bool", internalType: "bool" },
+              {
+                name: "isConvertible",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "targetConversionSeriesId",
                 type: "string",
@@ -889,7 +1149,11 @@ export const shareExtensionV3Abi = [
                 type: "bool",
                 internalType: "bool",
               },
-              { name: "isRedeemable", type: "bool", internalType: "bool" },
+              {
+                name: "isRedeemable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "redemptionType",
                 type: "uint8",
@@ -910,7 +1174,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasPayToPlay", type: "bool", internalType: "bool" },
+              {
+                name: "hasPayToPlay",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "payToPlayTermsURI",
                 type: "string",
@@ -926,7 +1194,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "hasProRataRights", type: "bool", internalType: "bool" },
+              {
+                name: "hasProRataRights",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "proRataRightsURI",
                 type: "string",
@@ -959,8 +1231,16 @@ export const shareExtensionV3Abi = [
             type: "tuple",
             internalType: "struct CertificateData",
             components: [
-              { name: "isPartlyPaid", type: "bool", internalType: "bool" },
-              { name: "amountPaid", type: "uint256", internalType: "uint256" },
+              {
+                name: "isPartlyPaid",
+                type: "bool",
+                internalType: "bool",
+              },
+              {
+                name: "amountPaid",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "totalConsideration",
                 type: "uint256",
@@ -1008,7 +1288,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -1016,20 +1300,36 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SpecialVotingRight[]",
             components: [
-              { name: "matterType", type: "string", internalType: "string" },
+              {
+                name: "matterType",
+                type: "string",
+                internalType: "string",
+              },
               {
                 name: "votesPerShare",
                 type: "uint256",
                 internalType: "uint256",
               },
-              { name: "threshold", type: "uint256", internalType: "uint256" },
-              { name: "isVetoRight", type: "bool", internalType: "bool" },
+              {
+                name: "threshold",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "isVetoRight",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "scope",
                 type: "uint8",
                 internalType: "enum VotingScope",
               },
-              { name: "description", type: "string", internalType: "string" },
+              {
+                name: "description",
+                type: "string",
+                internalType: "string",
+              },
             ],
           },
           {
@@ -1052,7 +1352,11 @@ export const shareExtensionV3Abi = [
                 type: "string",
                 internalType: "string",
               },
-              { name: "isRemovable", type: "bool", internalType: "bool" },
+              {
+                name: "isRemovable",
+                type: "bool",
+                internalType: "bool",
+              },
               {
                 name: "exceptions",
                 type: "tuple[]",
@@ -1082,9 +1386,21 @@ export const shareExtensionV3Abi = [
             type: "tuple[]",
             internalType: "struct SplitRecord[]",
             components: [
-              { name: "numerator", type: "uint256", internalType: "uint256" },
-              { name: "denominator", type: "uint256", internalType: "uint256" },
-              { name: "timestamp", type: "uint256", internalType: "uint256" },
+              {
+                name: "numerator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "denominator",
+                type: "uint256",
+                internalType: "uint256",
+              },
+              {
+                name: "timestamp",
+                type: "uint256",
+                internalType: "uint256",
+              },
               {
                 name: "sourceAuthorityURI",
                 type: "string",
@@ -1099,26 +1415,74 @@ export const shareExtensionV3Abi = [
   },
   {
     type: "function",
+    name: "seriesNameOf",
+    inputs: [
+      {
+        name: "printer",
+        type: "address",
+        internalType: "address",
+      },
+      {
+        name: "tokenId",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
+    outputs: [
+      {
+        name: "",
+        type: "string",
+        internalType: "string",
+      },
+    ],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
     name: "supportsExtensionType",
     inputs: [
-      { name: "extensionType", type: "bytes32", internalType: "bytes32" },
+      {
+        name: "extensionType",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
     ],
-    outputs: [{ name: "", type: "bool", internalType: "bool" }],
+    outputs: [
+      {
+        name: "",
+        type: "bool",
+        internalType: "bool",
+      },
+    ],
     stateMutability: "pure",
   },
   {
     type: "function",
     name: "supportsResolvedExtensionData",
     inputs: [],
-    outputs: [{ name: "", type: "bool", internalType: "bool" }],
+    outputs: [
+      {
+        name: "",
+        type: "bool",
+        internalType: "bool",
+      },
+    ],
     stateMutability: "pure",
   },
   {
     type: "function",
     name: "upgradeToAndCall",
     inputs: [
-      { name: "newImplementation", type: "address", internalType: "address" },
-      { name: "data", type: "bytes", internalType: "bytes" },
+      {
+        name: "newImplementation",
+        type: "address",
+        internalType: "address",
+      },
+      {
+        name: "data",
+        type: "bytes",
+        internalType: "bytes",
+      },
     ],
     outputs: [],
     stateMutability: "payable",
@@ -1126,8 +1490,20 @@ export const shareExtensionV3Abi = [
   {
     type: "function",
     name: "userRoles",
-    inputs: [{ name: "user", type: "address", internalType: "address" }],
-    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    inputs: [
+      {
+        name: "user",
+        type: "address",
+        internalType: "address",
+      },
+    ],
+    outputs: [
+      {
+        name: "",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
     stateMutability: "view",
   },
   {
@@ -1159,24 +1535,64 @@ export const shareExtensionV3Abi = [
   {
     type: "error",
     name: "AddressEmptyCode",
-    inputs: [{ name: "target", type: "address", internalType: "address" }],
+    inputs: [
+      {
+        name: "target",
+        type: "address",
+        internalType: "address",
+      },
+    ],
   },
-  { type: "error", name: "BorgAuthACL_ZeroAddress", inputs: [] },
+  {
+    type: "error",
+    name: "BorgAuthACL_ZeroAddress",
+    inputs: [],
+  },
   {
     type: "error",
     name: "ERC1967InvalidImplementation",
     inputs: [
-      { name: "implementation", type: "address", internalType: "address" },
+      {
+        name: "implementation",
+        type: "address",
+        internalType: "address",
+      },
     ],
   },
-  { type: "error", name: "ERC1967NonPayable", inputs: [] },
-  { type: "error", name: "FailedCall", inputs: [] },
-  { type: "error", name: "InvalidInitialization", inputs: [] },
-  { type: "error", name: "NotInitializing", inputs: [] },
-  { type: "error", name: "UUPSUnauthorizedCallContext", inputs: [] },
+  {
+    type: "error",
+    name: "ERC1967NonPayable",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "FailedCall",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidInitialization",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "NotInitializing",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "UUPSUnauthorizedCallContext",
+    inputs: [],
+  },
   {
     type: "error",
     name: "UUPSUnsupportedProxiableUUID",
-    inputs: [{ name: "slot", type: "bytes32", internalType: "bytes32" }],
+    inputs: [
+      {
+        name: "slot",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+    ],
   },
 ] as const;

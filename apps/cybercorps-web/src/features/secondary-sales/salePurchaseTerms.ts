@@ -13,33 +13,49 @@ type PurchaseOffer = Pick<
   | "tokenId"
   | "validUntil"
   | "counterpartyRestrictions"
->;
+> & { side?: number };
 export function salePurchaseTerms(
   sale: Pick<OnchainOffer, "target" | "decimals"> & { offer: PurchaseOffer },
   fill: Pick<
     OnchainQuote,
     "buyer" | "units" | "payment" | "agreementId" | "pathway"
-  >,
+  > & {
+    seller?: OnchainOffer["offer"]["offeror"];
+    counterparty?: OnchainOffer["offer"]["offeror"];
+    tokenId?: bigint;
+  },
   window: bigint,
   sellerValues: readonly (string | null)[],
-  buyerValues: readonly string[],
+  buyerValues: readonly (string | null)[],
 ) {
+  const isBuy = sale.offer.side === 1;
+  const sellerWallet = isBuy
+    ? (fill.seller ?? fill.counterparty)
+    : (fill.seller ?? sale.offer.offeror);
+  const purchaserWallet = isBuy ? sale.offer.offeror : fill.buyer;
+  const sourceTokenId = isBuy
+    ? fill.tokenId
+    : (fill.tokenId ?? sale.offer.tokenId);
+  if (!sellerWallet)
+    throw new Error("The seller wallet is required for a buy bid.");
+  if (sourceTokenId === undefined || sourceTokenId < 0n)
+    throw new Error("A valid seller LET token ID is required for a buy bid.");
   return {
     globals: sale.offer.globalValues,
     issuerWallet: sale.offer.spvAddress,
     purchaser: {
-      wallet: fill.buyer,
+      wallet: purchaserWallet,
       values: buyerValues,
     },
     seller: {
-      wallet: sale.offer.offeror,
+      wallet: sellerWallet,
       values: sellerValues,
     },
     units: formatUnits(fill.units, 18),
     payment: formatUnits(fill.payment, sale.decimals),
     paymentToken: sale.offer.paymentToken,
     printer: sale.offer.certPrinter,
-    tokenId: String(sale.offer.tokenId),
+    tokenId: String(sourceTokenId),
     manager: sale.target.manager,
     offerId: sale.target.offerId,
     chainId: sale.target.chainId,

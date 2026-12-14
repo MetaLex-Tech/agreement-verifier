@@ -1369,7 +1369,7 @@ export const dealManagerAbi = [
       {
         name: "_certData",
         type: "tuple[]",
-        internalType: "struct DealManagerStorage.CyberCertData[]",
+        internalType: "struct CyberCertData[]",
         components: [
           {
             name: "name",
@@ -1885,6 +1885,39 @@ export const dealManagerAbi = [
   },
   {
     type: "function",
+    name: "signDeal",
+    inputs: [
+      {
+        name: "signer",
+        type: "address",
+        internalType: "address",
+      },
+      {
+        name: "agreementId",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+      {
+        name: "partyValues",
+        type: "string[]",
+        internalType: "string[]",
+      },
+      {
+        name: "signature",
+        type: "bytes",
+        internalType: "bytes",
+      },
+      {
+        name: "secret",
+        type: "string",
+        internalType: "string",
+      },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
     name: "signDealAndPay",
     inputs: [
       {
@@ -2122,6 +2155,31 @@ export const dealManagerAbi = [
   },
   {
     type: "event",
+    name: "CorpSet",
+    inputs: [
+      {
+        name: "corp",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "oldCorp",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "setter",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "DealFinalized",
     inputs: [
       {
@@ -2232,6 +2290,56 @@ export const dealManagerAbi = [
   },
   {
     type: "event",
+    name: "DealRegistrySet",
+    inputs: [
+      {
+        name: "dealRegistry",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "oldDealRegistry",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "setter",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "DefaultIntegratorSet",
+    inputs: [
+      {
+        name: "integrator",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "oldIntegrator",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "setter",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "Initialized",
     inputs: [
       {
@@ -2239,6 +2347,31 @@ export const dealManagerAbi = [
         type: "uint64",
         indexed: false,
         internalType: "uint64",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "IssuanceManagerSet",
+    inputs: [
+      {
+        name: "issuanceManager",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "oldIssuanceManager",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "setter",
+        type: "address",
+        indexed: false,
+        internalType: "address",
       },
     ],
     anonymous: false,
@@ -2795,6 +2928,11 @@ export const dealManagerAbi = [
   },
   {
     type: "error",
+    name: "InvalidOfferorAgreementSignature",
+    inputs: [],
+  },
+  {
+    type: "error",
     name: "InvalidSecondaryAuthSignature",
     inputs: [],
   },
@@ -2933,6 +3071,11 @@ export const dealManagerAbi = [
   {
     type: "error",
     name: "SecondaryTradeSellerOwnershipChanged",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "SignerNotFirstParty",
     inputs: [],
   },
   {

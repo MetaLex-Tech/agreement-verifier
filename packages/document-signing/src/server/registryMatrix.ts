@@ -79,6 +79,23 @@ import type {
  * Each linked library runtime equals the Base library except its deploy
  * address and metadata. The proxy runtime has the shared code hash. It has no
  * earlier v5 runtime to retain: no agreement was created on it before.
+ *
+ * On 2026-12-01 Ethereum Sepolia and Base Sepolia moved to the finalizer-only
+ * build (cybercorps-contracts develop 2241930a, PRs #223 and #228; upgrade-v5
+ * broadcasts recorded in script/res/deployment-addresses.md). `createContract`
+ * accepts only the finalizer as sender and the standalone creation functions
+ * are removed, so the review declares no legacy creation. Bound creation
+ * accepts open party slots. The bound domains, the evidence type hash and the
+ * proxy code hash are unchanged (read on both chains). The signer-conditions
+ * runtimes stay as retained reviews.
+ *
+ * On 2026-12-02 and 2026-12-03 Ethereum, Base, Arbitrum and Robinhood Chain
+ * moved to the same finalizer-only build (cybercorps-contracts develop
+ * 1b6f4a6; linked CyberAgreementBound 0x32083219fcb79b9f4866cfed9501ddfe65c4b4f8
+ * and CyberAgreementJson 0x7b3208550d824cdf4fecf71bf8a781e3567cdd99, identical
+ * code hashes across all four mainnets). The bound domains, the evidence type
+ * hash and the proxy code hash were read on all four chains and are unchanged.
+ * Each chain's previous signer-conditions runtime stays as a retained review.
  */
 const REGISTRY_PROXY_CODE_HASH =
   "0x9fed5577f33d8256e2245117dc124ab271a5234972f6fe7c35252e9d109a79d9";
@@ -88,6 +105,7 @@ const v5Review = (
   implementationCodeHash: Hex,
 ): ReviewedRegistryRuntime => ({
   algorithmVersion: "lifecycle-bound-v2",
+  legacyCreation: true,
   implementationAddress,
   implementationCodeHash,
   proxyCodeHash: REGISTRY_PROXY_CODE_HASH,
@@ -101,6 +119,7 @@ const creatorBoundReview = (
   implementationCodeHash: Hex,
 ): ReviewedRegistryRuntime => ({
   algorithmVersion: "lifecycle-bound-v2",
+  legacyCreation: true,
   implementationAddress,
   implementationCodeHash,
   proxyCodeHash: REGISTRY_PROXY_CODE_HASH,
@@ -118,6 +137,7 @@ const signerConditionsReview = (
   implementationCodeHash: Hex,
 ): ReviewedRegistryRuntime => ({
   algorithmVersion: "lifecycle-bound-v2",
+  legacyCreation: true,
   implementationAddress,
   implementationCodeHash,
   proxyCodeHash: REGISTRY_PROXY_CODE_HASH,
@@ -135,6 +155,50 @@ const signerConditionsReview = (
     "Runtime bytecode equal to cybercorps-contracts edbe9c36 except UUPS self address, linked CyberAgreementBound and CyberAgreementJson addresses and metadata; notes/ai/tasks/cybersign-zkpassport-gate.md",
 });
 
+const finalizerOnlyReview = (
+  implementationAddress: Address,
+  implementationCodeHash: Hex,
+  reviewedAt = "2026-12-01",
+  reviewReference = "Runtime deployed by the cybercorps-contracts upgrade-v5 broadcast from develop 2241930a (PRs #223, #228): finalizer-only createContract, standalone creation removed, bound open slots, legacy escrow call for allowed partner factories; notes/ai/tasks/registry-finalizer-only-creation.md",
+): ReviewedRegistryRuntime => ({
+  algorithmVersion: "lifecycle-bound-v2",
+  implementationAddress,
+  implementationCodeHash,
+  proxyCodeHash: REGISTRY_PROXY_CODE_HASH,
+  creatorBound: {
+    templateDomain: BOUND_TEMPLATE_DOMAIN,
+    agreementDomain: BOUND_AGREEMENT_DOMAIN,
+    openSlots: true,
+    signerConditions: {
+      conditionedAgreementDomain: CONDITIONED_BOUND_AGREEMENT_DOMAIN,
+      evidenceTypehash:
+        "0xc515657932ac39b81e04753c16bec4de4d8f35b17a1c949344c20fb7fe5113e9",
+    },
+  },
+  reviewedAt,
+  reviewReference,
+});
+
+const MAINNET_FINALIZER_ONLY_REVIEW_REFERENCE =
+  "Runtime deployed by the cybercorps-contracts upgrade-v5 mainnet rollout (develop 1b6f4a6, linked CyberAgreementBound 0x32083219fcb79b9f4866cfed9501ddfe65c4b4f8 and CyberAgreementJson 0x7b3208550d824cdf4fecf71bf8a781e3567cdd99): finalizer-only createContract, standalone creation removed, bound open slots, legacy escrow call for allowed partner factories; notes/ai/tasks/registry-finalizer-only-creation.md";
+
+/** The fork test runs that a sender-registered declaration rests on. */
+const SIGNER_CONDITIONS_SENDER_REGISTERED = {
+  reviewedAt: "2026-11-11",
+  reviewReference:
+    "packages/document-signing/src/server/senderBoundRegistry.fork.test.ts passed 2026-11-11 on pinned forks of each declaring runtime (Base Sepolia block 57388000, Base block 56046000, Ethereum block 26391900, Arbitrum One block 523287000, Robinhood Chain block 111729000, Ethereum Sepolia block 12111900): non-party creation, signContractFor by a third account through finalization, Multicall3 misbinding, creator-bound ids, solo void by parties[0], expiry",
+};
+const FINALIZER_ONLY_SENDER_REGISTERED = {
+  reviewedAt: "2026-12-01",
+  reviewReference:
+    "packages/document-signing/src/server/senderBoundRegistry.fork.test.ts passed 2026-12-01 on pinned forks of the finalizer-only runtime (Ethereum Sepolia block 12254800, Base Sepolia block 66329000): non-party creation, signContractFor by a third account through finalization, Multicall3 misbinding, creator-bound ids, solo void by parties[0], expiry, open-slot bound creation",
+};
+const FINALIZER_ONLY_MAINNET_SENDER_REGISTERED = {
+  reviewedAt: "2026-12-03",
+  reviewReference:
+    "packages/document-signing/src/server/senderBoundRegistry.fork.test.ts passed 2026-12-03 on pinned forks of the finalizer-only mainnet runtime (Ethereum block 26550377, Base block 65598925, Arbitrum One block 529805036, Robinhood Chain block 129085748): non-party creation, signContractFor by a third account through finalization, Multicall3 misbinding, creator-bound ids, solo void by parties[0], expiry, open-slot bound creation",
+};
+
 /**
  * Sender-registered creation (an account that is not a party sends the
  * unsigned `createBoundContract`; each party's signature is recorded with
@@ -143,13 +207,13 @@ const signerConditionsReview = (
  */
 const withSenderRegistered = (
   review: ReviewedRegistryRuntime,
+  evidence: {
+    reviewedAt: string;
+    reviewReference: string;
+  } = SIGNER_CONDITIONS_SENDER_REGISTERED,
 ): ReviewedRegistryRuntime => ({
   ...review,
-  senderRegistered: {
-    reviewedAt: "2026-11-11",
-    reviewReference:
-      "packages/document-signing/src/server/senderBoundRegistry.fork.test.ts passed 2026-11-11 on pinned forks of each declaring runtime (Base Sepolia block 57388000, Base block 56046000, Ethereum block 26391900, Arbitrum One block 523287000, Robinhood Chain block 111729000, Ethereum Sepolia block 12111900): non-party creation, signContractFor by a third account through finalization, Multicall3 misbinding, creator-bound ids, solo void by parties[0], expiry",
-  },
+  senderRegistered: evidence,
 });
 
 /**
@@ -162,12 +226,21 @@ export const GOVERNANCE_DOCUMENT_REGISTRY_MATRIX: RegistryCompatibilityMatrix =
     [mainnet.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0x3EEEDcCdDdaB393541901E90B1b43a0b511d69Cf",
-          "0xc4b4b7cf9eacf24c90f52ac40c1d860264d10ee9ddce0e2d05470ef85657bd61",
+        finalizerOnlyReview(
+          "0xAC56D0BC3E1bE97d41a643809DB0f8664A422dEa",
+          "0xfe1418b6e517205f7e5eb79a7751f1361b2c5e8ab168aad7f80849de5242b7c3",
+          "2026-12-03",
+          MAINNET_FINALIZER_ONLY_REVIEW_REFERENCE,
         ),
+        FINALIZER_ONLY_MAINNET_SENDER_REGISTERED,
       ),
       retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0x3EEEDcCdDdaB393541901E90B1b43a0b511d69Cf",
+            "0xc4b4b7cf9eacf24c90f52ac40c1d860264d10ee9ddce0e2d05470ef85657bd61",
+          ),
+        ),
         creatorBoundReview(
           "0x28fCe50351F9A76edb4Ff3625B1DAe65B60B5523",
           "0xb7958de09f067b7ffdcc7b944fcc102372395c1b5d1edb9639b290d6213eddd8",
@@ -181,12 +254,21 @@ export const GOVERNANCE_DOCUMENT_REGISTRY_MATRIX: RegistryCompatibilityMatrix =
     [arbitrum.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0x62dF59551c9251AE900b1d888938CF5246f7d262",
-          "0x920adfca4f8cb629d9e08107801f1d0dcb5269e97fd9c2aa1ea9b3ba282da14b",
+        finalizerOnlyReview(
+          "0x62aC314Be94B68F1D47c4b8e947c9D3E226a74A4",
+          "0xbb486779fb4709dcc32ad8326a47dce627f5724f39f40e417a88eeab1ad4deba",
+          "2026-12-03",
+          MAINNET_FINALIZER_ONLY_REVIEW_REFERENCE,
         ),
+        FINALIZER_ONLY_MAINNET_SENDER_REGISTERED,
       ),
       retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0x62dF59551c9251AE900b1d888938CF5246f7d262",
+            "0x920adfca4f8cb629d9e08107801f1d0dcb5269e97fd9c2aa1ea9b3ba282da14b",
+          ),
+        ),
         creatorBoundReview(
           "0x46C32a4a7fB22D4a03F41E19f84a65b0eA9bC032",
           "0x2346174f2575fd9025f5bb43289456ba0b0eb80e353c72cf5a0e0989717f0d60",
@@ -200,12 +282,19 @@ export const GOVERNANCE_DOCUMENT_REGISTRY_MATRIX: RegistryCompatibilityMatrix =
     [sepolia.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0xF60db03c3B69cA97ce45A6e49969B5db928ca5C1",
-          "0x040591789a30ea11bfe51c9adc27a59b9a1f2fff4659f90fcbdad8e04af4e0db",
+        finalizerOnlyReview(
+          "0x8aC11518a163858f10D7BA0288e6a743AbE1763C",
+          "0xa044968097e05a2c505e93c75f8663a179d74975c4d9841d51ac3ed912704a74",
         ),
+        FINALIZER_ONLY_SENDER_REGISTERED,
       ),
       retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0xF60db03c3B69cA97ce45A6e49969B5db928ca5C1",
+            "0x040591789a30ea11bfe51c9adc27a59b9a1f2fff4659f90fcbdad8e04af4e0db",
+          ),
+        ),
         v5Review(
           "0xcEc5C3908F65514d0E8a912eEb65CDF07eA6c809",
           "0x2e446a1f7b6041dee00a94a0a81a532a25ed4822bc0a32450c71d97721e40c51",
@@ -215,12 +304,21 @@ export const GOVERNANCE_DOCUMENT_REGISTRY_MATRIX: RegistryCompatibilityMatrix =
     [base.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0x239Ef1C2F037e0AE2ED4c2c9B4196d8ffe738ea9",
-          "0xe7ad8caff941cabcc190a4bc90ef24df6c56eff7147310d9f773b3a841675e6d",
+        finalizerOnlyReview(
+          "0xc831e929F72192959113Fb33EB49e9C6C212bE41",
+          "0xb1172ca3fb4e5627deb69d7e799fbd5535f7c4c9860d65a72ed706456687d25e",
+          "2026-12-03",
+          MAINNET_FINALIZER_ONLY_REVIEW_REFERENCE,
         ),
+        FINALIZER_ONLY_MAINNET_SENDER_REGISTERED,
       ),
       retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0x239Ef1C2F037e0AE2ED4c2c9B4196d8ffe738ea9",
+            "0xe7ad8caff941cabcc190a4bc90ef24df6c56eff7147310d9f773b3a841675e6d",
+          ),
+        ),
         creatorBoundReview(
           "0x04295Bc98728a972c9f3DdCEd5cCFF5C78760F34",
           "0xe0b97104613d8089c24e5fc62cd686b4316ade5c1b985323552f5107265e9e54",
@@ -234,21 +332,39 @@ export const GOVERNANCE_DOCUMENT_REGISTRY_MATRIX: RegistryCompatibilityMatrix =
     [robinhood.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0xeAbeda8E939D570456Ae2BAF8Bf2dD32c3810256",
-          "0xd515d31e8345d79d897e86e61a7854a31d4cafff5b2ab31c2c1d696a830f3409",
+        finalizerOnlyReview(
+          "0x3EEEDcCdDdaB393541901E90B1b43a0b511d69Cf",
+          "0xb5a9bad0738cf2170ccf034c6b9a6decb7755685130035654da8b1b169da90f6",
+          "2026-12-03",
+          MAINNET_FINALIZER_ONLY_REVIEW_REFERENCE,
         ),
+        FINALIZER_ONLY_MAINNET_SENDER_REGISTERED,
       ),
+      retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0xeAbeda8E939D570456Ae2BAF8Bf2dD32c3810256",
+            "0xd515d31e8345d79d897e86e61a7854a31d4cafff5b2ab31c2c1d696a830f3409",
+          ),
+        ),
+      ],
     },
     [baseSepolia.id]: {
       registryAddress: "0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134",
       review: withSenderRegistered(
-        signerConditionsReview(
-          "0xeA35a5b3Fa593Fe2f642a41D871a470bb4954ec5",
-          "0x0880591f9a40a7511083690ab5cee6d8a4ecbb8f20c5a5bd9bc41a2c7fefc178",
+        finalizerOnlyReview(
+          "0x1C3330141CbbAec5e7801F84E88423476d3cDdD6",
+          "0x2f4792aa5b640130bf0fb908eb5b5a7acdce45063b1d1e384deb76094b10d3cb",
         ),
+        FINALIZER_ONLY_SENDER_REGISTERED,
       ),
       retainedReviews: [
+        withSenderRegistered(
+          signerConditionsReview(
+            "0xeA35a5b3Fa593Fe2f642a41D871a470bb4954ec5",
+            "0x0880591f9a40a7511083690ab5cee6d8a4ecbb8f20c5a5bd9bc41a2c7fefc178",
+          ),
+        ),
         v5Review(
           "0x3586B7f707aeb662CbB5a30B6855aABBAA85d920",
           "0x86f4fe94be4895eafee62a6c87e27455f2a6e27dc98f4f497bf9356c09ac427e",

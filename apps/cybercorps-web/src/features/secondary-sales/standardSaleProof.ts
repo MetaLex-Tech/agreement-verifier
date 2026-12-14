@@ -89,6 +89,7 @@ export const saleProofEvidence = z.strictObject({
   settled: event,
   offerId: hash,
   agreementId: hash,
+  offerSide: z.union([z.literal(0), z.literal(1)]).optional(),
   offerSalt: uint,
   acceptanceIndex: uint,
   globals: z.array(z.string()).length(5),
@@ -169,8 +170,11 @@ export function reconstructSaleReading(input: unknown) {
     throw Error(
       "The registration differs from this verifier’s standard sale edition.",
     );
+  const isBuy = e.offerSide === 1;
+  const offeror = isBuy ? purchaser.wallet : seller.wallet;
+  const acceptor = isBuy ? seller.wallet : purchaser.wallet;
   const offer = {
-    offeror: seller.wallet,
+    offeror,
     templateId: edition.templateId,
     salt: BigInt(e.offerSalt),
     globalValues: e.globals,
@@ -181,7 +185,7 @@ export function reconstructSaleReading(input: unknown) {
     predictSettlementAgreementId({
       offer,
       dealManager: e.manager,
-      acceptor: purchaser.wallet,
+      acceptor,
       acceptanceCount: BigInt(e.acceptanceIndex),
     }) !== e.agreementId
   )
@@ -204,7 +208,8 @@ export function reconstructSaleReading(input: unknown) {
       e.settled.hash !== e.finalized.hash) ||
     BigInt(e.offerExpiry) < BigInt(e.accepted.timestamp) ||
     BigInt(e.settlementDeadline) <= BigInt(e.accepted.timestamp) ||
-    !BigInt(e.units)
+    !BigInt(e.units) ||
+    (isBuy && BigInt(e.tokenId) < 0n)
   )
     throw Error("The supplied settlement record is inconsistent.");
   const body = conformedSecondarySale(
@@ -214,16 +219,19 @@ export function reconstructSaleReading(input: unknown) {
         decimals: e.paymentDecimals,
         offer: {
           ...offer,
+          side: isBuy ? 1 : 0,
           spvAddress: e.issuer,
           paymentToken: e.paymentToken,
           certPrinter: e.printer,
-          tokenId: BigInt(e.tokenId),
+          tokenId: isBuy ? 0n : BigInt(e.tokenId),
           validUntil: BigInt(e.offerExpiry),
           counterpartyRestrictions: e.restrictions,
         },
       },
       {
         buyer: purchaser.wallet,
+        seller: seller.wallet,
+        tokenId: BigInt(e.tokenId),
         units: BigInt(e.units),
         payment: BigInt(e.payment),
         agreementId: e.agreementId,
@@ -247,11 +255,20 @@ export function reconstructSaleReading(input: unknown) {
       ...s.paragraphs.map(para),
     ]),
     heading("Conformed signature page"),
-    ...(
-      [
-        [seller, e.posted, "Seller", "when the seller’s offer was posted"],
-        [purchaser, e.accepted, "Purchaser", "when the purchase was accepted"],
-      ] as const
+    ...(isBuy
+      ? ([
+          [seller, e.accepted, "Seller", "when the buy bid was accepted"],
+          [purchaser, e.posted, "Purchaser", "when the buy bid was posted"],
+        ] as const)
+      : ([
+          [seller, e.posted, "Seller", "when the seller’s offer was posted"],
+          [
+            purchaser,
+            e.accepted,
+            "Purchaser",
+            "when the purchase was accepted",
+          ],
+        ] as const)
     ).flatMap(([party, event, role, timing]) => [
       heading(role),
       para("/s/ " + saleSignatureName(party.fields.map((f) => f.value))),

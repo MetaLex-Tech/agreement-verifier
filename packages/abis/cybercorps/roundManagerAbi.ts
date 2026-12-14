@@ -1,11 +1,3 @@
-/**
- * Generated from cybercorps-contracts `forge build` output of RoundManager
- * DEPLOY_VERSION "5.1" (develop 8463cd0). It is a strict superset of the
- * version 5 ABI: every version 5 item keeps its exact signature, and the
- * minimum-raise functions, events and errors are added. A version 5 Round
- * Manager does not implement the added items; check the version first
- * (features/roundMinimum).
- */
 export const roundManagerAbi = [
   {
     type: "constructor",
@@ -1549,6 +1541,34 @@ export const roundManagerAbi = [
   },
   {
     type: "function",
+    name: "renewEscrowedSignature",
+    inputs: [
+      { name: "roundId", type: "bytes32", internalType: "bytes32" },
+      { name: "signature", type: "bytes", internalType: "bytes" },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "restoreSignedEndTime",
+    inputs: [
+      {
+        name: "roundId",
+        type: "bytes32",
+        internalType: "bytes32",
+      },
+      {
+        name: "signedEndTime",
+        type: "uint256",
+        internalType: "uint256",
+      },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
     name: "roundExists",
     inputs: [
       {
@@ -2124,6 +2144,19 @@ export const roundManagerAbi = [
         type: "uint256",
         indexed: false,
         internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "EscrowedSignatureRenewed",
+    inputs: [
+      {
+        name: "roundId",
+        type: "bytes32",
+        indexed: true,
+        internalType: "bytes32",
       },
     ],
     anonymous: false,
@@ -2721,22 +2754,6 @@ export const roundManagerAbi = [
   },
   {
     type: "error",
-    name: "MinimumNotMet",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotCommitted",
-    inputs: [
-      {
-        name: "agreementId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-  },
-  {
-    type: "error",
     name: "NotCommitted",
     inputs: [
       {
@@ -2808,6 +2825,16 @@ export const roundManagerAbi = [
         internalType: "bytes32",
       },
     ],
+  },
+  {
+    type: "error",
+    name: "SignedEndTimeAlreadySet",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "SignedEndTimeMismatch",
+    inputs: [],
   },
   {
     type: "error",

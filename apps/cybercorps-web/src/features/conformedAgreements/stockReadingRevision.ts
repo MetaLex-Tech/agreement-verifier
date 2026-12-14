@@ -2,6 +2,6 @@
 export const stockAnnotationSha256 =
   "0x8c526582f4657a7a1d3fd3418eacea0d84fdb3188887df7c09765c652f18f0af";
 export const stockRendererSha256 =
-  "0x15af38a1a606b3fe91cff75248747876dff588b1f1c9708da673fa5681711a85";
+  "0x29fe6c0be7725962c130103c385b46e5f09334f2cb0e92a05991187ac5b5b08e";
 export const stockTicketRendererSha256 =
-  "0x664927b4e2ad92f03355bcf8b1f8b4b8a84958e4fb38af24f2405da1e24ef1a8";
+  "0xc22d9de507ca979f4b827ba3a13b267a473f7a3e5fba8f13968485c6bfff7415";

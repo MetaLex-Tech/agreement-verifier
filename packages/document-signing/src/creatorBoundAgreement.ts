@@ -2,8 +2,10 @@ import {
   type Address,
   encodeAbiParameters,
   type Hex,
+  isAddressEqual,
   keccak256,
   stringToHex,
+  zeroAddress,
 } from "viem";
 import {
   SIGNATUREDATA_DOMAIN,
@@ -277,6 +279,12 @@ export type CreatorBoundAgreementInput = Omit<
 > & {
   /** Optional per-party signer conditions (`conditions[i]` for `parties[i]`). */
   conditions?: SignerConditions;
+  /**
+   * Public records only: named parties followed by open slots (the zero
+   * address). Every open slot has an empty party-values row and no signer
+   * conditions, as the registry requires.
+   */
+  allowTrailingOpenSlots?: boolean;
 };
 
 /**
@@ -392,10 +400,27 @@ export const encodeSignerConditions = (conditions: SignerConditions) =>
 export const buildCreatorBoundAgreementPayload = (
   input: CreatorBoundAgreementInput,
 ) => {
-  validateStandaloneAgreementPayload({
-    ...input,
-    algorithm: "lifecycle-bound-v2",
-  });
+  const open = input.parties.map((party) => isAddressEqual(party, zeroAddress));
+  if (input.allowTrailingOpenSlots) {
+    // The shared checks count one row for each named party.
+    validateStandaloneAgreementPayload({
+      ...input,
+      algorithm: "lifecycle-bound-v2",
+      partyValues: input.partyValues.filter((_, i) => !open[i]),
+    });
+    if (
+      input.partyValues.some((row, i) => open[i] && row.length !== 0) ||
+      (input.conditions ?? []).some((list, i) => open[i] && list.length !== 0)
+    )
+      throw new StandaloneAgreementConstructionError(
+        "party_values_length_mismatch",
+        "An open slot has an empty party-values row and no signer conditions",
+      );
+  } else
+    validateStandaloneAgreementPayload({
+      ...input,
+      algorithm: "lifecycle-bound-v2",
+    });
   if (input.parties.length !== input.partyValues.length)
     throw new StandaloneAgreementConstructionError(
       "party_values_length_mismatch",

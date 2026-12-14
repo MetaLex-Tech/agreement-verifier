@@ -22,18 +22,17 @@ browser when you supply an `mtxe1` entry key or root-key backup.
 
 ## Get the page
 
-The page is pinned on IPFS. See [PUBLISHED.md](PUBLISHED.md) for every version.
+Save [the current verifier](packages/encryption/formats/verifier.html) with
+your evidence. Check its SHA-256 before you open it in your browser.
 
-Latest version (2026-11-26):
+- Version 2026-12-14
+- SHA-256 `a5a3f54c033a034968c4cfe18ea0c75ff74d41abed25fb354711bbc039469a23`
+- Size 1,374,035 bytes
 
-- IPFS address: `bafybeiex23hgyskt6eksjk2unllsxi33ltoih6apapweo627evscb45zcm`
-- SHA-256: `7642910d47a47ffcd1fc9380d728f1355d9383d0809943f8de7179bfe70bb4ad`
-
-Fetch it with an IPFS node (`ipfs get <address>`) or a public IPFS gateway that
-serves HTML, for example
-`https://ipfs.filebase.io/ipfs/bafybeiex23hgyskt6eksjk2unllsxi33ltoih6apapweo627evscb45zcm`.
-Save the file, check its SHA-256, and open it from your disk. The same file is
-in this repository at `packages/encryption/formats/verifier.html`.
+See [the release history](PUBLISHED.md) for earlier versions and their IPFS
+addresses. An older verifier can reject a newer agreement or registry. Use
+the version that came with the agreement and compare its digest with the
+release history. A digest match identifies the verifier only.
 
 ## Rebuild the page
 
@@ -47,7 +46,7 @@ sha256sum -c checksums.txt
 
 `bun run check` rebuilds the page from the sources in this repository and
 stops if the result differs from the committed `verifier.html` by one byte.
-`sha256sum -c` confirms that the committed file is the pinned version. A
+`sha256sum -c` confirms that the committed file is the listed version. A
 GitHub Actions job runs the same three commands on each push.
 
 ## Formats

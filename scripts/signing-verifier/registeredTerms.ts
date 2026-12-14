@@ -56,12 +56,17 @@ export function matchesRegisteredTerms(
   )
     return false;
   const sale = evidence.renderer === "standard-secondary-sale-v1";
+  const buySale = sale && evidence.offerSide === 1;
   const template = sale ? evidence.edition : evidence.receipts;
   const wallets = sale
-    ? [evidence.seller.wallet, evidence.purchaser.wallet]
+    ? buySale
+      ? [evidence.purchaser.wallet, evidence.seller.wallet]
+      : [evidence.seller.wallet, evidence.purchaser.wallet]
     : [evidence.receipts.officer, evidence.receipts.investor];
   const rows = sale
-    ? [evidence.seller.fields, evidence.purchaser.fields]
+    ? buySale
+      ? [evidence.purchaser.fields, evidence.seller.fields]
+      : [evidence.seller.fields, evidence.purchaser.fields]
     : [evidence.companyRow, evidence.investorRow];
   // A round officer approved terms before investors were known. That date is on the round receipt.
   const signed = sale

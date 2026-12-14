@@ -1,3 +1,4 @@
+import { aceSafeV2Editions } from "./aceSafeV2";
 import { publishedCyberFormsV2Editions } from "./cyberFormsV2Editions";
 import { publishedCyberFormsV2SiblingEditions } from "./cyberFormsV2SiblingEditions";
 import { publishedCyberFormsV21Editions } from "./cyberFormsV21Editions";
@@ -7,6 +8,7 @@ import { registeredStock } from "./registeredStock";
 // The registry ID, title and IPFS content address identify each registered paper.
 // The registered field order is checked before interpreting any signing values.
 export const standardFinancingEditions = [
+  ...aceSafeV2Editions,
   {
     id: "0x6d6c785f736166655f7265675f645f76315f3300000000000000000000000000",
     title: "mlx_safe_reg_d_v1_3",

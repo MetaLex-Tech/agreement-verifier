@@ -1,4 +1,3 @@
-/** Generated from cybercorps-contracts v5 `forge build` output. */
 export const ledgerEntryTokenAbi = [
   {
     type: "constructor",
@@ -1283,6 +1282,19 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "function",
+    name: "initializeHolderCount",
+    inputs: [
+      {
+        name: "holder",
+        type: "address",
+        internalType: "address",
+      },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
     name: "isApprovedForAll",
     inputs: [
       {
@@ -2057,6 +2069,19 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "function",
+    name: "setHolderTracker",
+    inputs: [
+      {
+        name: "tracker",
+        type: "address",
+        internalType: "address",
+      },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
     name: "setIssueTimestamp",
     inputs: [
       {
@@ -2479,6 +2504,25 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "event",
+    name: "AcquisitionTimestampSet",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "acquisitionTimestamp",
+        type: "uint64",
+        indexed: false,
+        internalType: "uint64",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "Approval",
     inputs: [
       {
@@ -2523,6 +2567,149 @@ export const ledgerEntryTokenAbi = [
         type: "bool",
         indexed: false,
         internalType: "bool",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CertLegendsChanged",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CertificateAssigned",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "newOwner",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "newOwnerName",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+      {
+        name: "issuerName",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CertificateCreated",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "investor",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "amount",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "cap",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CertificateDetailsUpdated",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CertificateEndorsed",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "endorser",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "endorsee",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "endorseeName",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+      {
+        name: "registry",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+      {
+        name: "agreementId",
+        type: "bytes32",
+        indexed: false,
+        internalType: "bytes32",
+      },
+      {
+        name: "index",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+      {
+        name: "timestamp",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
       },
     ],
     anonymous: false,
@@ -2586,6 +2773,38 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "event",
+    name: "Converted",
+    inputs: [
+      {
+        name: "oldTokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "newTokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "CyberCertPrinter_CertificateCreated",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "CyberCertTransfer",
     inputs: [
       {
@@ -2607,6 +2826,12 @@ export const ledgerEntryTokenAbi = [
         internalType: "uint256",
       },
     ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "DefaultLegendsChanged",
+    inputs: [],
     anonymous: false,
   },
   {
@@ -2650,10 +2875,130 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "event",
+    name: "HolderCountInitialized",
+    inputs: [
+      {
+        name: "holder",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "balance",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "HolderTrackerSet",
+    inputs: [
+      {
+        name: "tracker",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "HookStatusChanged",
+    inputs: [
+      {
+        name: "enabled",
+        type: "bool",
+        indexed: false,
+        internalType: "bool",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "Initialized",
     inputs: [
       {
         name: "version",
+        type: "uint64",
+        indexed: false,
+        internalType: "uint64",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "IssuanceManagerUpdated",
+    inputs: [
+      {
+        name: "issuanceManager",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "previousIssuanceManager",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "IssueTimestampSet",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "issueTimestamp",
+        type: "uint64",
+        indexed: false,
+        internalType: "uint64",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "LegalOwnerChanged",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "previousOwner",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "newOwner",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "newOwnerName",
+        type: "string",
+        indexed: false,
+        internalType: "string",
+      },
+      {
+        name: "acquisitionTimestamp",
         type: "uint64",
         indexed: false,
         internalType: "uint64",
@@ -2708,6 +3053,19 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "event",
+    name: "SeriesExtensionSet",
+    inputs: [
+      {
+        name: "extension",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
     name: "TokenLegalTransferableSet",
     inputs: [
       {
@@ -2718,6 +3076,25 @@ export const ledgerEntryTokenAbi = [
       },
       {
         name: "legalTransferable",
+        type: "bool",
+        indexed: false,
+        internalType: "bool",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "TokenTransferableSet",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "transferable",
         type: "bool",
         indexed: false,
         internalType: "bool",
@@ -2751,8 +3128,51 @@ export const ledgerEntryTokenAbi = [
     anonymous: false,
   },
   {
+    type: "event",
+    name: "UnitsReservedUpdated",
+    inputs: [
+      {
+        name: "tokenId",
+        type: "uint256",
+        indexed: true,
+        internalType: "uint256",
+      },
+      {
+        name: "unitsReserved",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "event",
+    name: "WhitelistUpdated",
+    inputs: [
+      {
+        name: "account",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "whitelisted",
+        type: "bool",
+        indexed: false,
+        internalType: "bool",
+      },
+    ],
+    anonymous: false,
+  },
+  {
     type: "error",
     name: "CertificateReserved",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "ConversionNotImplemented",
     inputs: [],
   },
   {
@@ -2881,7 +3301,27 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "error",
+    name: "EndorsementNotSignedOrInvalid",
+    inputs: [],
+  },
+  {
+    type: "error",
     name: "ExceedsAvailableUnits",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "ExceedsReservedUnits",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "ExtensionTypeNotSupported",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "HolderCountAlreadyInitialized",
     inputs: [],
   },
   {
@@ -2911,6 +3351,11 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "error",
+    name: "LegalOwnerNotTransferable",
+    inputs: [],
+  },
+  {
+    type: "error",
     name: "NotInitializing",
     inputs: [],
   },
@@ -2931,7 +3376,33 @@ export const ledgerEntryTokenAbi = [
   },
   {
     type: "error",
+    name: "TokenNotTransferable",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "TransferRestricted",
+    inputs: [
+      {
+        name: "reason",
+        type: "string",
+        internalType: "string",
+      },
+    ],
+  },
+  {
+    type: "error",
     name: "URIQueryForNonexistentToken",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "URISetForNonexistentToken",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "VoidCertificate",
     inputs: [],
   },
 ] as const;
