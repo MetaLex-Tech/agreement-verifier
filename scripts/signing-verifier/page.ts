@@ -49,6 +49,7 @@ import { matchingFinancingTemplates } from "../../packages/legal-documents/src/s
 import { confirmFinancingReceipts, financingReceiptRows } from "./financing";
 import {
   confirmRegisteredTerms,
+  conflictsWithSaleForm,
   type ReadingEvidence,
 } from "./registeredTerms";
 import {
@@ -454,6 +455,14 @@ el("read-sale").onclick = async () => {
       fragment.append(element);
     }
     el("reading-result").replaceChildren(fragment);
+    if (conflictsWithSaleForm(evidence)) {
+      status(
+        "reading-status",
+        "Agreement terms unconfirmed. The registered form is for sell offers only. It names the seller as the first party, but this buy bid puts the purchaser first. The text below reproduces the supplied evidence for review only. Check the original and the recorded parties separately.",
+        true,
+      );
+      return;
+    }
     offerNetworkChecks(evidence);
     status("reading-status", lines.join("\n"));
   } catch (error) {

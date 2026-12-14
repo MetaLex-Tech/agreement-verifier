@@ -15,7 +15,8 @@ in your browser. Your files stay on your computer.
   or compare it against a commitment recorded onchain. This works offline.
 - **A completed agreement.** Select the evidence attached to a completed PDF.
   The page rebuilds the reading of the agreement and checks it against the
-  original template.
+  original template. If a buy bid names the buyer first but uses the sell-only
+  form, the page flags the conflict and leaves the terms unconfirmed.
 
 The page never signs or sends transactions. Decryption runs locally in your
 browser when you supply an `mtxe1` entry key or root-key backup.
@@ -26,8 +27,8 @@ Save [the current verifier](packages/encryption/formats/verifier.html) with
 your evidence. Check its SHA-256 before you open it in your browser.
 
 - Version 2026-12-14
-- SHA-256 `a5a3f54c033a034968c4cfe18ea0c75ff74d41abed25fb354711bbc039469a23`
-- Size 1,374,035 bytes
+- SHA-256 `51d5e49d4ebdafaa5609297d968ff48389dcfc5d673d482eda43d6ac7ed92e05`
+- Size 1,374,360 bytes
 
 See [the release history](PUBLISHED.md) for earlier versions and their IPFS
 addresses. An older verifier can reject a newer agreement or registry. Use

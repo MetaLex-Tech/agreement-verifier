@@ -43,6 +43,15 @@ function sameStrings(actual: readonly string[], expected: readonly string[]) {
   );
 }
 
+// The only standard sale original accepted by this verifier names the seller
+// as offeror and first party. A valid fingerprint can still describe a buy bid.
+export function conflictsWithSaleForm(evidence: ReadingEvidence) {
+  return (
+    evidence.renderer === "standard-secondary-sale-v1" &&
+    evidence.offerSide === 1
+  );
+}
+
 export function matchesRegisteredTerms(
   record: Agreement | null,
   evidence: ReadingEvidence,
@@ -56,17 +65,13 @@ export function matchesRegisteredTerms(
   )
     return false;
   const sale = evidence.renderer === "standard-secondary-sale-v1";
-  const buySale = sale && evidence.offerSide === 1;
+  if (conflictsWithSaleForm(evidence)) return false;
   const template = sale ? evidence.edition : evidence.receipts;
   const wallets = sale
-    ? buySale
-      ? [evidence.purchaser.wallet, evidence.seller.wallet]
-      : [evidence.seller.wallet, evidence.purchaser.wallet]
+    ? [evidence.seller.wallet, evidence.purchaser.wallet]
     : [evidence.receipts.officer, evidence.receipts.investor];
   const rows = sale
-    ? buySale
-      ? [evidence.purchaser.fields, evidence.seller.fields]
-      : [evidence.seller.fields, evidence.purchaser.fields]
+    ? [evidence.seller.fields, evidence.purchaser.fields]
     : [evidence.companyRow, evidence.investorRow];
   // A round officer approved terms before investors were known. That date is on the round receipt.
   const signed = sale
