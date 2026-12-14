@@ -27,6 +27,7 @@ Save [the current verifier](packages/encryption/formats/verifier.html) with
 your evidence. Check its SHA-256 before you open it in your browser.
 
 - Version 2026-12-14
+- IPFS address `ipfs://bafybeigabytuv72qr54rooyich5desueh53etwlhg32w4crcajnumgejna`
 - SHA-256 `51d5e49d4ebdafaa5609297d968ff48389dcfc5d673d482eda43d6ac7ed92e05`
 - Size 1,374,360 bytes
 
