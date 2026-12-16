@@ -63,7 +63,10 @@ export function salePurchaseTerms(
     expires: offerExpiry(sale.offer.validUntil),
     settlementWindowSeconds: String(window),
     pathway: exemptionPathwayLabel(fill.pathway),
-    namedBuyer: readNamedBuyerMetadata(sale.offer.counterpartyRestrictions),
+    namedBuyer:
+      isBuy && buyerValues.length === 8
+        ? purchaserWallet
+        : readNamedBuyerMetadata(sale.offer.counterpartyRestrictions),
   };
 }
 

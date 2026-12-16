@@ -1,6 +1,7 @@
 import {
   type AgreementField,
   customSaleFields22,
+  customSaleFields23,
   registeredFieldNames,
   secondarySaleRegistryVersion,
   signerValues,
@@ -22,8 +23,8 @@ export const standardSalePartyFields: readonly string[] = registeredFieldNames(
 );
 /** New customized offers use this edition. Offers already posted keep the
  * edition, title and party fields they were registered with. */
-export const customSaleVersion = "2.2.0";
-const customSaleVersions = ["2.0.0", "2.1.0", "2.2.0"] as const;
+export const customSaleVersion = "2.3.0";
+const customSaleVersions = ["2.0.0", "2.1.0", "2.2.0", "2.3.0"] as const;
 type CustomSaleVersion = (typeof customSaleVersions)[number];
 const isCustomSaleVersion = (version: string): version is CustomSaleVersion =>
   (customSaleVersions as readonly string[]).includes(version);
@@ -41,6 +42,8 @@ export const customSaleV22PartyFields: readonly string[] = registeredFieldNames(
 );
 /** The registered party fields of a MetaLeX sale paper, by its version. */
 export function salePartyFieldsFor(version: string): readonly string[] {
+  if (version === "2.3.0")
+    return registeredFieldNames(customSaleFields23.party);
   return version === "2.2.0"
     ? customSaleV22PartyFields
     : version === "2.1.0"
@@ -48,7 +51,7 @@ export function salePartyFieldsFor(version: string): readonly string[] {
       : standardSalePartyFields;
 }
 const customSaleTitle =
-  /^Cyber-Secondary Sale and Assignment Agreement v(2\.[012]\.0)(?= \(registration [1-9][0-9]*\)$|$)/;
+  /^Cyber-Secondary Sale and Assignment Agreement v(2\.[0123]\.0)(?= \(registration [1-9][0-9]*\)$|$)/;
 /** The customized edition named by a registered title, if any. */
 export function customSaleTitleVersion(title: string | undefined) {
   const version = title ? customSaleTitle.exec(title)?.[1] : undefined;
@@ -142,7 +145,7 @@ export function isStandardSaleTemplate(template: SalePartyTemplate) {
   if (!template.title || !template.legalContractUri) return false;
   // Keep the v1 input convention for existing offers when only the clause revision changes.
   const match =
-    /^(?:Cyber-)?Secondary Sale and Assignment Agreement v(2\.[012]\.0|1\.0\.0-[a-f0-9]{12})(?: \(registration ([1-9][0-9]*)\))?$/.exec(
+    /^(?:Cyber-)?Secondary Sale and Assignment Agreement v(2\.[0123]\.0|1\.0\.0-[a-f0-9]{12})(?: \(registration ([1-9][0-9]*)\))?$/.exec(
       template.title,
     );
   if (!match) return false;
@@ -166,6 +169,8 @@ export function salePartyDeclarations(
   template: SalePartyTemplate,
 ): readonly AgreementField[] | undefined {
   if (!isStandardSaleTemplate(template)) return undefined;
+  if (customSaleTitleVersion(template.title) === "2.3.0")
+    return customSaleFields23.party;
   return customSaleTitleVersion(template.title) === "2.2.0"
     ? customSaleFields22.party
     : standardSaleFields.party;
@@ -174,13 +179,26 @@ export function salePartyValues(
   template: SalePartyTemplate,
   values: Record<string, string>,
   requireType = false,
+  role: "seller" | "buyer" = "buyer",
 ) {
   // The declarations set the values that an individual is not asked for.
   const declarations = salePartyDeclarations(template);
-  if (declarations)
-    return signerValues(declarations, values, {
-      check: requireType,
-    });
+  if (declarations) {
+    const answers =
+      role === "seller" && declarations === customSaleFields23.party
+        ? { ...values, 7: "Not applicable" }
+        : values;
+    const row = signerValues(declarations, answers, { check: requireType });
+    // Preserve the exact signed bytes of the dedicated receipt. Eligibility
+    // and the current issuer acknowledgment are checked at the action.
+    if (
+      requireType &&
+      declarations === customSaleFields23.party &&
+      (!row[7] || row[7] !== answers[7] || /^declined?$/i.test(row[7]))
+    )
+      throw Error("Complete the Disclosure receipt before signing.");
+    return row;
+  }
   return template.partyFields.map((_, index) => values[index]?.trim() ?? "");
 }
 

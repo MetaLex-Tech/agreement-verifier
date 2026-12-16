@@ -127,3 +127,20 @@ const customParty22: readonly AgreementField[] = [
 export const customSaleFields22 = {
   party: assertAgreementFields(customParty22),
 };
+
+// This switch labels synthetic signatures. It never selects a live edition.
+export const localSaleFork =
+  typeof process !== "undefined" &&
+  process.env.NODE_ENV === "test" &&
+  process.env.CYBERTRADE_LOCAL_FORK === "1";
+export const customSaleFields23 = {
+  party: assertAgreementFields([
+    ...customParty22,
+    {
+      key: "disclosureReceipt",
+      registered: "Disclosure receipt",
+      question: { label: "Disclosure receipt" },
+      check: { required: true },
+    },
+  ]),
+};
