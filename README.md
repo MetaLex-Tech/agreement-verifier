@@ -26,10 +26,9 @@ browser when you supply an `mtxe1` entry key or root-key backup.
 Save [the current verifier](packages/encryption/formats/verifier.html) with
 your evidence. Check its SHA-256 before you open it in your browser.
 
-- Version 2026-12-14
-- IPFS address `ipfs://bafybeigabytuv72qr54rooyich5desueh53etwlhg32w4crcajnumgejna`
-- SHA-256 `51d5e49d4ebdafaa5609297d968ff48389dcfc5d673d482eda43d6ac7ed92e05`
-- Size 1,374,360 bytes
+- Version 2026-12-16
+- SHA-256 `051371ac27cd186c4d44f244b9e95e63c5636fb2eb5b371668fb6ec52b67939e`
+- Size 1,375,341 bytes
 
 See [the release history](PUBLISHED.md) for earlier versions and their IPFS
 addresses. An older verifier can reject a newer agreement or registry. Use
