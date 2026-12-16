@@ -8,5 +8,6 @@ export {
 export { secondarySaleRegistryVersion } from "../../packages/legal-documents/src/generated/secondarySaleRevision";
 export {
   customSaleFields22,
+  customSaleFields23,
   standardSaleFields,
 } from "../../packages/legal-documents/src/standardSaleFields";

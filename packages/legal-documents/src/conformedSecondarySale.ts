@@ -5,6 +5,7 @@ import {
   notApplicableEntityValue,
 } from "./entityDescription";
 import { secondarySaleRegistryVersion } from "./generated/secondarySaleRevision";
+import { customSaleFields23 } from "./standardSaleFields";
 
 export { standardSaleAnnotations } from "./standardSaleReferences";
 
@@ -32,7 +33,11 @@ export function isConformedSaleSource(uri: string) {
 
 type Party = { wallet: string; values: readonly (string | null)[] };
 
-function partyDescription(role: "Seller" | "Purchaser", party: Party) {
+function partyDescription(
+  role: "Seller" | "Purchaser",
+  party: Party,
+  acknowledgment?: string,
+) {
   const [type, name, signer, capacity, contact, entityType, jurisdiction] =
     party.values;
   const unavailable = (value: string | null | undefined, label: string) =>
@@ -98,16 +103,39 @@ function partyDescription(role: "Seller" | "Purchaser", party: Party) {
     );
   }
   sentences.push(
-    contact
+    contact && contact !== acknowledgment
       ? `Send notices to ${contact}.`
       : unavailable(contact, "its notice contact"),
   );
+  if (
+    party.values.length === 8 &&
+    acknowledgment &&
+    party.values.includes(acknowledgment)
+  ) {
+    sentences.push(
+      `The Purchaser’s disclosure receipt reads “${acknowledgment}”.`,
+    );
+    const fields = party.values.flatMap((value, i) =>
+      value === acknowledgment && i !== 7
+        ? [customSaleFields23.party[i]!.registered]
+        : [],
+    );
+    if (fields.length)
+      sentences.push(
+        `The Purchaser recorded that acknowledgment in ${fields.map((f) => "“" + f + "”").join(" and ")}. The “Disclosure receipt” field reads “${party.values[7]}”.`,
+      );
+  } else if (party.values.length === 8)
+    sentences.push(
+      party.values[7]
+        ? `The ${role}’s disclosure receipt reads “${party.values[7]}”.`
+        : unavailable(party.values[7], "its disclosure receipt"),
+    );
   return sentences.join(" ");
 }
 
 // Five party values through edition 2.1.0 of the customized sale and in the
 // standard sale; seven from edition 2.2.0. Both parties use the same paper.
-const partyValueCounts = [5, 7];
+const partyValueCounts = [5, 7, 8];
 
 type SaleTerms = {
   globals: readonly string[];
@@ -125,6 +153,7 @@ type SaleTerms = {
   settlementWindowSeconds: string;
   pathway?: string;
   namedBuyer?: string;
+  acknowledgment?: string;
 };
 
 export function salePaymentText(amount: string) {
@@ -146,6 +175,7 @@ export function conformedSecondarySale(
   if (
     input.globals.length !== (fixedTermsInPaper ? 0 : 5) ||
     !partyValueCounts.includes(input.seller.values.length) ||
+    (input.seller.values.length === 8 && paper !== "verified-custom") ||
     (!posting && input.purchaser.values.length !== input.seller.values.length)
   )
     throw new Error("The sale does not match the registered agreement schema.");
@@ -153,6 +183,9 @@ export function conformedSecondarySale(
   const issuerDescription = fixedTermsInPaper
     ? `The issuer uses wallet ${input.issuerWallet}`
     : `The issuer at ${input.issuerWallet}${issuer?.trim() ? ` is identified as ${issuer}` : " has no registered name on this offer"}`;
+  // Preserve the historical reading text of prior editions.
+  const punctuation = (text: string) =>
+    input.seller.values.length === 8 && /[.!?]$/u.test(text.trim()) ? "" : ".";
   const standard = paper
     ? undefined
     : standardSaleText({
@@ -179,17 +212,17 @@ export function conformedSecondarySale(
         ? input.namedBuyer
           ? `[Purchaser] is the person identified by wallet ${input.namedBuyer}. The Purchaser supplies its identity, signing details and notice contact when it accepts. The issuer's purchaser-approval condition must permit the purchase.`
           : "[Purchaser] is the eligible buyer who accepts all or part of the offer and supplies its identity, signing details and notice contact at acceptance."
-        : partyDescription("Purchaser", input.purchaser),
+        : partyDescription("Purchaser", input.purchaser, input.acknowledgment),
     ],
     purchase: [
       ...(standard?.front ?? []),
-      `${issuerDescription}. ${posting ? "The Seller offers up to" : "The Purchaser agrees to acquire"} ${input.units} ${input.units === "1" ? "unit" : "units"} of ${instrument?.trim() ? instrument : "the security identified by the source position"} from position ${input.tokenId} at ${input.printer}.`,
+      `${issuerDescription}${punctuation(issuerDescription)} ${posting ? "The Seller offers up to" : "The Purchaser agrees to acquire"} ${input.units} ${input.units === "1" ? "unit" : "units"} of ${instrument?.trim() ? instrument : "the security identified by the source position"} from position ${input.tokenId} at ${input.printer}.`,
       posting
         ? `The total price for all offered units is ${salePaymentText(input.payment)} of the payment asset at ${input.paymentToken}. For a partial purchase, the contract calculates the total price due for all units accepted so far, rounds down to the smallest payment unit and deducts the amounts charged on earlier purchases.`
         : `The Purchaser agrees to pay ${salePaymentText(input.payment)} of the payment asset at ${input.paymentToken} for this purchase. The Offer Record and the Settlement Record identify this fill even if its status later changes.`,
       fixedTermsInPaper
         ? ""
-        : `${documents?.trim() ? `The Parties identify these governing documents for this purchase. ${documents}` : "The Parties did not record a reference to the governing documents."} A reference to a document does not deliver it or authorize its public disclosure. The required approvals, disclosures and closing conditions apply.`,
+        : `${documents?.trim() ? `The Parties identify these governing documents for this purchase. ${documents}${input.seller.values.length === 8 ? punctuation(documents) : ""}` : "The Parties did not record a reference to the governing documents."} A reference to a document does not deliver it or authorize its public disclosure. The required approvals, disclosures and closing conditions apply.`,
       posting
         ? `The offer expires at ${input.expires}. ${input.pathway ? `Each purchase must use ${input.pathway}.` : "The Purchaser chooses an eligible pathway the issuer has enabled."} The settlement period is set at acceptance. The period currently in effect is ${input.settlementWindowSeconds} seconds.`
         : `The offer expires at ${input.expires}. ${input.namedBuyer ? `The offer names wallet ${input.namedBuyer} as purchaser.` : "The offer does not name a specific purchaser."} The Purchaser elects ${input.pathway}. The settlement period is ${input.settlementWindowSeconds} seconds from acceptance.`,
