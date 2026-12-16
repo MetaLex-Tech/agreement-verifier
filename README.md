@@ -30,7 +30,6 @@ your evidence. Check its SHA-256 before you open it in your browser.
 - SHA-256 `051371ac27cd186c4d44f244b9e95e63c5636fb2eb5b371668fb6ec52b67939e`
 - Size 1,375,341 bytes
 
-
 See [the release history](PUBLISHED.md) for earlier versions and their IPFS
 addresses. An older verifier can reject a newer agreement or registry. Use
 the version that came with the agreement and compare its digest with the
