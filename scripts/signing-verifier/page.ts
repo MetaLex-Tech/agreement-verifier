@@ -1,5 +1,13 @@
 import { sha256 } from "viem";
 import {
+  financingReadingProof,
+  reconstructFinancing,
+} from "../../apps/cybercorps-web/src/features/conformedAgreements/financingReading";
+import {
+  financingAnnotationSha256,
+  financingRendererSha256,
+} from "../../apps/cybercorps-web/src/features/conformedAgreements/financingReadingRevision";
+import {
   stockAnnotationSha256,
   stockRendererSha256,
   stockTicketRendererSha256,
@@ -299,6 +307,59 @@ el("read-sale").onclick = async () => {
       status(
         "reading-status",
         "The registered PDF matches. The reconstructed stock purchase terms and signature page match the fingerprint supplied with this copy. Anyone can compute that fingerprint. Private values come from the party download. You can check the registered terms and transaction receipts below.",
+      );
+      return;
+    }
+    if (decoded?.evidence?.renderer === "completed-standard-financing-v1") {
+      if (
+        decoded.evidence.rendererSha256 !== financingRendererSha256 ||
+        decoded.evidence.annotationsSha256 !== financingAnnotationSha256
+      )
+        throw Error(
+          "The reading uses a different revision. Open the verifier supplied with the completed agreement.",
+        );
+      const proof = financingReadingProof.safeParse(decoded);
+      if (!proof.success)
+        throw Error(
+          "The file does not contain complete standard financing evidence.",
+        );
+      const { evidence, readingSha256 } = proof.data;
+      if (bytes) {
+        const original = await pdfFingerprint(new Uint8Array(bytes));
+        if (run !== readingRun) return;
+        if (
+          !original.uris.has(
+            evidence.receipts.legalContractUri.replace(
+              /^ipfs:\/\//i,
+              "ipfs://",
+            ),
+          )
+        )
+          throw Error(
+            "The original PDF differs from the registered agreement template.",
+          );
+      }
+      const { nodes, digest } = reconstructFinancing(evidence);
+      if (digest !== readingSha256)
+        throw Error(
+          "The supplied evidence and the reconstructed wording disagree.",
+        );
+      const fragment = document.createDocumentFragment();
+      for (const node of nodes) {
+        const element = document.createElement(
+          node.kind === "heading" ? "h3" : "p",
+        );
+        element.textContent = node.text;
+        fragment.append(element);
+      }
+      el("reading-result").replaceChildren(fragment);
+      offerNetworkChecks(evidence, evidence.receipts);
+      status(
+        "reading-status",
+        (bytes
+          ? "The registered PDF matches. "
+          : "The original PDF was not checked. Add it to compare the template. ") +
+          "The reconstructed purchase terms and signature page match the fingerprint supplied with this copy. Anyone can compute that fingerprint. Private values and certificate terms come from the party download. You can check the registered terms and transaction receipts below.",
       );
       return;
     }

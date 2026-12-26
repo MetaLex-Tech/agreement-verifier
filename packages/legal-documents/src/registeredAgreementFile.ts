@@ -25,9 +25,15 @@ export async function* registeredFileUris(bytes: Uint8Array) {
   }
 }
 
+export function isFlatRegisteredFile(uri: string): boolean {
+  return /^ipfs:\/\/(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{20,100})$/.test(
+    uri,
+  );
+}
+
 /** A flat PDF can prove a file CID directly. A nested path requires the directory links. */
 export async function verifyRegisteredFile(uri: string, bytes: Uint8Array) {
-  if (/^ipfs:\/\/(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{20,100})$/.test(uri)) {
+  if (isFlatRegisteredFile(uri)) {
     for await (const candidate of registeredFileUris(bytes)) {
       if (candidate === uri) return;
       if (uri.startsWith("ipfs://Qm")) break; // Only the first profile produces a CIDv0.
@@ -135,4 +141,38 @@ async function readArchiveFile(
   }
   if (offset !== output.length) throw invalid();
   return output;
+}
+
+/** Check each local PDF against the independently selected references, in
+ * issuance order. A single combined PDF may fill several positions. */
+export async function verifyRegisteredFinancingFiles(
+  expected: { agreement: string; certificates: readonly string[] },
+  selected: { agreement: Blob; certificates: readonly Blob[] },
+): Promise<void> {
+  const refs = [expected.agreement, ...expected.certificates];
+  const files = [selected.agreement, ...selected.certificates];
+  if (
+    refs.length < 2 ||
+    refs.length !== files.length ||
+    !refs.every(isFlatRegisteredFile)
+  )
+    throw Error("Select the agreement and all configured certificate PDFs.");
+  const checked = new Map<Blob, string>();
+  for (const [i, ref] of refs.entries()) {
+    const file = files[i];
+    const role = i === 0 ? "Agreement" : "Certificate " + i;
+    if (
+      !file?.size ||
+      file.size > 25 * 1024 * 1024 ||
+      (await file.slice(0, 5).text()) !== "%PDF-"
+    )
+      throw Error(role + " requires a PDF of up to 25 MiB.");
+    if (checked.get(file) === ref) continue;
+    try {
+      await verifyRegisteredFile(ref, new Uint8Array(await file.arrayBuffer()));
+    } catch {
+      throw Error(role + " could not be matched to its IPFS address.");
+    }
+    checked.set(file, ref);
+  }
 }

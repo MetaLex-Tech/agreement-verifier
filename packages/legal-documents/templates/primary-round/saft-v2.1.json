@@ -1,0 +1,1277 @@
+{
+  "edition": "2.1",
+  "blocks": [
+    {
+      "regD": [
+        {
+          "kind": "running",
+          "text": "MetaLeX cyberSAFT Reg D raise v2.1"
+        }
+      ],
+      "regS": [
+        {
+          "kind": "running",
+          "text": "MetaLeX cyberSAFT Reg S raise v2.1"
+        }
+      ]
+    },
+    {
+      "kind": "legend",
+      "text": [
+        "THIS SAFT AND THE LEDGER ENTRY TOKEN MAY BE SUBJECT TO ANY OR ALL OF THE RESTRICTIVE LEGENDS SET FORTH AT THE END OF THIS SAFT. PLEASE CHECK THE “`restrictiveLegends`” METADATA FIELD OF THE LEDGER ENTRY TOKEN FOR THE CURRENTLY APPLICABLE RESTRICTIVE LEGENDS."
+      ]
+    },
+    {
+      "kind": "title",
+      "text": "SAFT"
+    },
+    {
+      "kind": "subtitle",
+      "text": "(Simple Agreement for Future Tokens)"
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "THIS CERTIFIES THAT in exchange for the payment to the Company of the Purchase Amount at the original issuance of this SAFT, under a Cyber-Securities Purchase Agreement, the Company issues to the Investor the right to certain Protocol Tokens to be issued by the Token Issuer, on the terms set forth in this Simple Agreement for Future Tokens (this “",
+        {
+          "defined": "SAFT"
+        },
+        "”)."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "This SAFT is represented by a non-fungible blockchain token issued by the Company (the “",
+        {
+          "defined": "Ledger Entry Token"
+        },
+        "”). The Ledger Entry Token is uniquely associated with the Mapping and the related records identified herein, which together constitute an entry in the Company’s official ledger records for this SAFT, recording its issuance, record ownership, and governing economic and legal terms."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Ledger Entry Token was issued by the Company’s instance of the MetaLeX ledger entry token protocol at https://github.com/MetaLex-Tech/cybercorps-contracts/, including an instance of `LedgerEntryToken.sol` or its predecessor `CyberCertPrinter.sol` (such instance, the “",
+        {
+          "defined": "Ledger Entry Smart Contract"
+        },
+        "”). Specific details of this SAFT are stored in a mapping from the `tokenId` of the Ledger Entry Token to the `CertificateDetails` struct in the storage of the Ledger Entry Smart Contract (the “",
+        {
+          "defined": "Mapping"
+        },
+        "”), including the following details providing the meanings of certain capitalized terms herein:"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Acquisition Agreement"
+        },
+        "” means ",
+        {
+          "registered": "the agreement, if any, recorded under the `agreementId` value (if that value is not zero) of the first `Endorsement` stored for the `tokenId` in the Ledger Entry Smart Contract (the `Endorsement` that the `getEndorsementHistory(tokenId, 0)` function returns), in the agreement registry at the `registry` value of that `Endorsement` or, if that value is the zero address, in the MetaLeX deployment of `CyberAgreementRegistry.sol` on the same blockchain system",
+          "reference": "acquisitionAgreement"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Company"
+        },
+        "” means ",
+        {
+          "registered": "the entity identified by the values of the `cyberCORPName`, `cyberCORPType` and `cyberCORPJurisdiction` variables of the CyberCorp Smart Contract",
+          "reference": "certificateCompany"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Company Address"
+        },
+        "” means ",
+        {
+          "registered": "the contact details recorded in the `cyberCORPContactDetails` variable of the CyberCorp Smart Contract at the time the notice is given",
+          "reference": "companyContact"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "CyberCorp Smart Contract"
+        },
+        "” means ",
+        {
+          "registered": "the instance of `CyberCorp.sol` at the address that the `CORP()` function returns when called on the smart contract at the address that the `issuanceManager()` function of the Ledger Entry Smart Contract returns",
+          "reference": "certificateCorpContract"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Governing Jurisdiction"
+        },
+        "” means ",
+        {
+          "registered": "the jurisdiction identified by the value labeled “`Governing law`” in the `legalDetails` variable stored in the Mapping",
+          "reference": "certificateLaw"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Investor"
+        },
+        "” means, at any time: (a) except as provided in clause (b), ",
+        {
+          "registered": "the person recorded at that time in the Ledger Entry Smart Contract as the holder of record of the Ledger Entry Token, being the person identified by the `name` and `ownerAddress` values of the `OwnerDetails` struct stored for the `tokenId` (the `ownerAddress` value being the address that the `legalOwnerOf(tokenId)` function returns), while the Ledger Entry Token is not void",
+          "reference": "holderOfRecord"
+        },
+        "; and (b) if the Company has set the status of the Ledger Entry Token to “void” and represents this SAFT by a paper certificate or in book-entry form, the person recorded as the holder of this SAFT in the books and records of the Company at that time."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Investor Address"
+        },
+        "” means: ",
+        {
+          "registered": "(a) the contact details that the Investor most recently gave the Company in a written notice of its notice address; or (b) if the Investor has given no such notice and there is an Acquisition Agreement, the value recorded for the Investor in the Acquisition Agreement in the `contactDetails` party field or, if the Acquisition Agreement has no party field of that name, in the `Address` and `Contact email` party fields",
+          "reference": "investorContact"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Issue Date"
+        },
+        "” means the date, in Pacific Time, on which the Issue Time falls."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Issue Time"
+        },
+        "” means ",
+        {
+          "registered": "the time recorded as the `timestamp` value of the first `Endorsement` stored for the `tokenId` in the Ledger Entry Smart Contract (the `Endorsement` that the `getEndorsementHistory(tokenId, 0)` function returns) or, if no `Endorsement` is stored for the `tokenId`, the time at which the Ledger Entry Token was issued; provided that, if the Ledger Entry Token has a Prior Ledger Entry Token, the Issue Time is the Issue Time of the Prior Ledger Entry Token",
+          "reference": "issueDate"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Prior Ledger Entry Token"
+        },
+        "” means, where the Ledger Entry Token was issued on a transfer or division of another Ledger Entry Token, ",
+        {
+          "registered": "that other Ledger Entry Token, being the token identified as `sellerTokenId` in the `SecondaryTransferExecuted` event of the Company’s issuance manager smart contract in which the Ledger Entry Token is identified as `buyerTokenId`",
+          "reference": "priorLot"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Protocol Valuation Cap"
+        },
+        "” means ",
+        {
+          "registered": "the amount of U.S. dollars: (a) identified by the value labeled “`Protocol Valuation Cap`” in the `legalDetails` variable stored in the Mapping at the time the Ledger Entry Token was issued; or (b) if the `legalDetails` variable contains no value so labeled, equal to the value of the `issuerUSDValuationAtTimeOfInvestment` variable stored in the Mapping at that time or, if the Ledger Entry Token has a Prior Ledger Entry Token, the Protocol Valuation Cap of the Prior Ledger Entry Token",
+          "reference": "protocolValuationCap"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Purchase Amount"
+        },
+        "” means ",
+        {
+          "registered": "an amount of U.S. dollars equal to the current value of the `unitsRepresented` variable stored in the Mapping, using 18-decimal-place precision",
+          "reference": "certificateUnits"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Unlocking Cliff Percentage"
+        },
+        "” means the percentage of the Investor Tokens that unlock (i.e., cease to be Transfer-restricted under Section 3) at the Unlocking Cliff, identified by ",
+        {
+          "registered": "the value of the `unlockingCliffPercentage` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract",
+          "reference": "cliffPercent"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Unlocking Cliff Period"
+        },
+        "” means the number of time units of the Unlocking Interval Type from and after the Unlocking Start Time after which some number of Tokens first become unlocked (i.e., cease to be Transfer-restricted under Section 3), identified by ",
+        {
+          "registered": "the value of the `unlockingCliffPeriod` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract",
+          "reference": "cliffPeriod"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Unlocking Interval Type"
+        },
+        "” means the type of time interval defining each Token unlocking event (i.e., event of ceasing to be Transfer-restricted under Section 3) within the Unlocking Period, identified by ",
+        {
+          "registered": "the value of the `unlockingIntervalType` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract",
+          "reference": "interval"
+        },
+        ", which value may be `secondly` (i.e., each second), `hourly`, `daily`, `monthly`, or `blockly` (i.e., a Token unlock occurs once in each block of the applicable blockchain system)."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Unlocking Period"
+        },
+        "” means the number of time units of the Unlocking Interval Type from and after the Unlocking Start Time required for all of the Investor Tokens to become fully unlocked (i.e., ceasing to be Transfer-restricted under Section 3), identified by ",
+        {
+          "registered": "the value of the `unlockingPeriod` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract",
+          "reference": "period"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "“",
+        {
+          "defined": "Unlocking Start Time"
+        },
+        "” means the starting time from which the unlock period of the Tokens (i.e., the period of time over which Transfer restrictions under Section 3 lapse) is calculated, identified by ",
+        {
+          "registered": "the value of the `unlockStartTimeType` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract (`tokenWarrantTime`, which the applicable extension smart contract renders as `agreementExecutionTime`, for the Issue Time, `tgeTime` for the time of the Token Launch Event, or `setTime` for a particular specified time) and the value of the `unlockStartTime` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract",
+          "reference": "unlockStart"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "Where the Ledger Entry Smart Contract records a value in encoded or encrypted form, or records a hash of, or other commitment to, a value, the value for purposes of this SAFT is the value so encoded, encrypted, hashed or committed to."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": ["See Section 2 for certain additional defined terms."]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Company has certain administrative controls over the Ledger Entry Token, including controls over the transferability of the Ledger Entry Token and the power to set the status of the Ledger Entry Token to “void” for any reason or no reason, in its sole discretion. In the event that the Company sets the status of the Ledger Entry Token to “void” the Company will either issue the Investor a new Ledger Entry Token or a paper certificate representing this SAFT, or will provide for representation of this SAFT in book-entry form on the books and records of the Company. A Ledger Entry Token whose status is “void” (for which the `isVoided(tokenId)` function of the Ledger Entry Smart Contract returns true) represents no SAFT from the time its status is so set. A new Ledger Entry Token that the Company issues to the Investor in its place is the Ledger Entry Token from the time it is issued, and each term of this SAFT that is determined by reference to the issuance of the Ledger Entry Token, to its first `Endorsement` or to a Prior Ledger Entry Token is determined as it was for the Ledger Entry Token that it replaces. In the event of a persistent “contentious hardfork” (as commonly understood in the blockchain industry) of any of the relevant blockchain systems that results in copies of the Ledger Entry Token on each such blockchain system, the Company shall determine which copy of the Ledger Entry Token is canonical in its sole and absolute discretion, and the Company may void, and shall not be required to honor any claims on, or afford any rights to, the copy of the Ledger Entry Token determined by the Company to be non-canonical. In the event that the blockchain system determined by the Company to be canonical following a contentious hardfork itself subsequently undergoes its own contentious hardfork, this provision shall likewise apply to such contentious hardfork, ",
+        {
+          "italic": "mutatis mutandis"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "Ledger Administration. The Company shall administer the Ledger Entry Smart Contract and the Mapping consistently with this SAFT and shall not create, void, update, alter, migrate or exercise administrative control over the Ledger Entry Token, the Ledger Entry Smart Contract or the Mapping in a manner intended or reasonably likely to avoid or materially impair the Investor’s rights."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "1",
+      "title": "Events"
+    },
+    {
+      "kind": "section",
+      "number": "1.1",
+      "text": ["Token Launch Event."]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "If there is a Token Launch Event before the termination of this SAFT, this SAFT will automatically convert into the right of the Investor to receive from the Company or another Token Issuer, upon the terms and subject to the conditions set forth in this SAFT, a number of Protocol Tokens equal to the greater of: (i) the Purchase Amount divided by the lowest price per Protocol Token sold by the Company or another Token Issuer in a priced financing round prior to or in connection with the Token Launch Event; or (ii) the Purchase Amount divided by the SAFT Price. The Protocol Tokens to be received by the Investor hereunder are referred to herein as the “",
+        {
+          "defined": "Investor Tokens"
+        },
+        "”."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "The Investor acknowledges and agrees that the use cases and other properties of the Protocol Tokens are still under development; accordingly, conversion of this instrument into Protocol Tokens may (at the election of the Company or another Token Issuer) require the Investor’s execution of certain additional agreements, which may include governance terms and conditions, transfer restrictions, use commitments and other matters, in each case, as reasonably determined by the Company in good faith to be necessary"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.2",
+      "text": [
+        "Dissolution Event. If there is a Dissolution Event before the termination of this instrument, the Investor will automatically be entitled (subject to the liquidation priority set forth in Section 1.3 below) to receive, out of the cash and other assets that are proceeds from the Dissolution Event and legally available for distribution, the Purchase Amount, due and payable to the Investor immediately prior to the consummation of the Dissolution Event. If immediately prior to the consummation of the Dissolution Event, the assets of the Company that remain legally available for distribution to the Investor and all holders of all other SAFTs (the “",
+        {
+          "defined": "Dissolving Investors"
+        },
+        "”), as determined in good faith by the Company’s board of directors, are insufficient to permit the payment to the Dissolving Investors of their respective purchase amounts under their respective SAFTs, then the remaining assets of the Company legally available for distribution will be distributed in U.S. Dollars or dollar-equivalent stablecoins in accordance with Section 1.3 hereof."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.3",
+      "text": [
+        "Liquidation Priority. In a Dissolution Event, the Investor’s right to receive its Purchase Amount shall be:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "on par with payment of outstanding indebtedness and creditor claims, (including contractual claims for payment or other SAFTs); and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "senior to payments for the capital stock, membership interests, and other equity securities of the Company, as applicable."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "If the applicable proceeds are insufficient to permit full payments to the Investor and such other holders of SAFTs and creditors of the Company, the applicable proceeds will be distributed pro rata to the Investor and the holders of such other SAFTs and/or other creditors in proportion to the full payments that would otherwise be due."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.4",
+      "text": [
+        "Termination. This SAFT will automatically terminate (without relieving any party of any obligations arising from a prior breach of or non-compliance with this instrument) immediately following the earliest to occur of (i) the completion of delivery of all Investor Tokens; or (ii) the payment, or setting aside for payment, of amounts due the Investor pursuant to Section 1.2. Terms of this SAFT which are by their nature intended to survive termination (including without limitation the Company’s representations pursuant to Section 4) shall remain in force after termination."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.5",
+      "text": [
+        "Conditions. As a condition precedent to the issuance to the Investor of any Tokens pursuant to Section 1.1 or payments pursuant to Section 1.2, the representations and warranties of the Investor set forth in Section 5 must be true and correct in all material respects as of immediately prior to such issuance or payment, as the case may be. The Investor shall notify the Company in writing as promptly as practicable (and in any event prior to any such issuance) if the Investor becomes aware that any of the representations and warranties in Section 5 become inaccurate during the term of this SAFT."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "2",
+      "title": "Definitions"
+    },
+    {
+      "kind": "section",
+      "number": "2.1",
+      "text": [
+        "“",
+        {
+          "defined": "Affiliate"
+        },
+        "” means, with respect to any specified individual or entity, any other individual or entity that, directly or indirectly, controls, is controlled by, or is under common control with such individual or entity, including without limitation any general partner, managing member, officer, Founder, director or trustee of such individual or entity."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.2",
+      "text": [
+        "“",
+        {
+          "defined": "Allocable Protocol Tokens"
+        },
+        "” means the total maximum number of Protocol Tokens that have been, are or will be sold, used, transferred, awarded, granted, distributed, created, generated, minted or otherwise come into existence, whether temporarily or permanently, by, at the direction of, on behalf of or with the affirmative participation, consent or approval of the Company or a Token Issuer. Without limiting the generality of the foregoing, “Allocable Protocol Tokens” shall exclude Protocol Tokens that meet any one or more of the following conditions:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "such Protocol Tokens are Representational Protocol Tokens, are Collectible NFTs, were created for testing purposes only, or at the time of their creation could not reasonably be expected to have or acquire material value;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "such Protocol Tokens are in excess of the Initial Protocol Tokens and were created primarily as a result of an irregular state change, reorganization, fork, liveness failure, consensus failure or hack, attack or exploit of a Protocol Instance or blockchain system on which a Protocol Instance is deployed, provided that the foregoing was not initiated by, at the direction of, on behalf of or with the affirmative participation, consent or approval of the Company;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "such Protocol Tokens are primarily associated with a Third-Party Protocol Instance;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(d)",
+      "level": 2,
+      "text": [
+        "such Protocol Tokens are in excess of the Initial Protocol Tokens and were minted by, at the direction of or with the approval of a DAO comprising holders of Protocol Tokens (and not at the direction of the Company, Company Representatives, or a Token Issuer); or"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(e)",
+      "level": 2,
+      "text": [
+        "it is beyond the commercially reasonable ability of the Company or a Token Issuer to stop such Protocol Tokens from being created or to obtain a portion of such Protocol Tokens which could be distributed to Investor."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "For the avoidance of doubt, the Allocable Protocol Tokens shall initially be the maximum number of Protocol Tokens that, as of the Token Launch Event, exist or are expressly permitted by the applicable Protocol Instance to come into existence (the “",
+        {
+          "defined": "Initial Protocol Token"
+        },
+        "s”)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.3",
+      "text": [
+        "“",
+        {
+          "defined": "Collectible NFTs"
+        },
+        "” means non-fungible tokens (and all associated metadata) having primarily artistic, souvenir or community-building purposes and not essential to the governance or use of the Protocol."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.4",
+      "text": [
+        "“",
+        {
+          "defined": "Company Representatives"
+        },
+        "” means the Company’s investors, stockholders, Founders, employees, officers, directors and advisors or other consultants."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.5",
+      "text": [
+        "“",
+        {
+          "defined": "Dissolution Event"
+        },
+        "” means (i) a voluntary termination of operations of the Company, (ii) a general assignment for the benefit of the Company’s creditors or (iii) any other liquidation, dissolution or winding up of the Company, whether voluntary or involuntary."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.6",
+      "text": [
+        "“",
+        {
+          "defined": "Founder"
+        },
+        "” means each employee, independent contractor, service provider, director, officer, or holder of equity securities of the Company or Token Issuer who: (a) made material contributions to the Company’s or a Token Issuer’s intellectual property (including business plans or strategies) or material business relationships; (b) receives or is entitled to receive at least five percent of the Allocable Protocol Tokens or 5% of the equity securities of the Company or a Token Issuer; and (c) has been identified as or would otherwise reasonably be considered to be a founder of the Company or a Token Issuer."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.7",
+      "text": [
+        "“",
+        {
+          "defined": "Insider"
+        },
+        "” means any current or former investors, stockholders, Founders, employees, officers, directors and advisors or other consultants of the Company and any Token Issuer (if other than the Company)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.8",
+      "text": [
+        "“",
+        {
+          "defined": "Majority-in-Interest"
+        },
+        "” means the investors under SAFTs having the same Protocol Valuation Cap whose SAFTs have a total Purchase Amount greater than 50% of the aggregate Purchase Amounts of all of such SAFTs."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.9",
+      "text": [
+        "“",
+        {
+          "defined": "Protocol"
+        },
+        "” means"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "any protocol based on or embodying the distinctive ideas or mechanisms proposed or developed by the Company or any Token Issuer; and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "all protocols, software and technology based on, incorporating or derived in whole or in part from any protocol, software or technology described in the preceding clause ‘(a)’; and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "any blockchain-based network protocol, platform or application (including any blockchain-based network of smart contracts or smart contract participants) created, developed, operated or managed by, or based upon, or incorporating material portions of any intellectual property developed, owned or exclusively licensed by the Company or any Token Issuer."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.10",
+      "text": [
+        "“",
+        {
+          "defined": "Protocol Instance"
+        },
+        "” means:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "any implementation of the Protocol in software (whether in the form of source code, bytecode, machine code or otherwise); or"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "any copy of an implementation referred to in the preceding clause ‘(a)’ that is associated with a unique network address and memory/storage state on a blockchain system or otherwise available for runtime operation on a blockchain system."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.11",
+      "text": [
+        "“",
+        {
+          "defined": "Protocol Tokens"
+        },
+        "” means all blockchain tokens that (i) would reasonably be expected to have material pecuniary value; and (ii) have or confer or are intended or generally understood to have or to confer any rights, powers or benefits that govern or control, or capture, track or correlate with the value or adoption of, any Protocol or Protocol Instance (other than solely a Third-Party Protocol Instance) or any funding, personnel or resources dedicated or reserved primarily for maintenance, development, marketing, operation or improvement of any Protocol or Protocol Instance (other than solely a Third-Party Protocol Instance) (including any Blockchain Tokens conferring any rights, powers or benefits with respect to a DAO for governing the Protocol or a Protocol Instance (other than a Third-Party Protocol Instance) or any similar entity, fund or set, group or association of persons)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.12",
+      "text": [
+        "“",
+        {
+          "defined": "Representational Protocol Tokens"
+        },
+        "” means any type of Protocol Token that:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "without reduction or dilution of the value of or economic, governance or other powers and benefits of the type Protocol Tokens issued pursuant to this Agreement, is intrinsically derived from, designed to represent or be convertible with the type of Protocol Tokens issued pursuant to this Agreement;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "cannot be minted, generated, credited, assigned or otherwise come into existence without staking, converting, depositing, locking, burning or otherwise removing from circulation a proportional amount of the type of Protocol Tokens issued pursuant to this Agreement; and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "cannot remain in circulation except while the proportional amount referred to in the preceding clause ‘(b)’ remains out of circulation."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.13",
+      "text": [
+        "“",
+        {
+          "defined": "SAFT"
+        },
+        "” means a Simple Agreement for Future Tokens or other agreement between the Company and an investor providing the investor with the right to receive Protocol Tokens in exchange for a purchase price, in each case, that is entered into prior to the expiration or termination of this instrument."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.14",
+      "text": [
+        "“",
+        {
+          "defined": "SAFT Price"
+        },
+        "” means the price per Protocol Token equal to the Protocol Valuation Cap divided by the number of Allocable Protocol Tokens as of the time of the Token Launch Event."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.15",
+      "text": [
+        "“",
+        {
+          "defined": "Third-Party Protocol Instance"
+        },
+        "” means a Protocol Instance that:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "insofar as it differs from other Protocol Instances, was not directly or indirectly developed or deployed by, on behalf of, at the direction of or with the affirmative participation, consent or approval of, or using any resources of, the Company or a Token Issuer; and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "is not directly or indirectly endorsed or supported by or on behalf of the Company."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.16",
+      "text": [
+        "“",
+        {
+          "defined": "Token Launch Event"
+        },
+        "” means the time that any Token Issuer first issues any Allocable Protocol Tokens to non-Insiders (other than any other Token Issuer)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.17",
+      "text": [
+        "“",
+        {
+          "defined": "Token Issuer(s)"
+        },
+        "” means (i) the Company, (ii) the Company’s present and future parent(s), subsidiaries and Affiliates, and their respective successors and assigns, (iii) any foundation, trust or similar entity that (x) has entered or will enter into a services contract, agreement, relationship, understanding or arrangement with the Company or an Affiliate of the Company to develop a blockchain protocol or smart contracts associated with the Tokens or (y) issues, distributes, creates, generates, mints, or produces Protocol Tokens and is related to, or formed by, the Company, or its present or future parent(s) or subsidiaries with respect to software code developed by the Company or any of the Company’s present and future Founders, parents, subsidiaries and Affiliates, and (iv) to the extent issuing Tokens materially related to the Company’s business, any current or future Company Representative or Affiliate thereof."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.18",
+      "text": [
+        "“",
+        {
+          "defined": "Transfer"
+        },
+        "” means (A) the direct or indirect sale, assignment, delegation, pledge, charge, lending, hypothecation, encumbrance, creation of a swap or other derivative with respect to, or transfer or disposition of this instrument, any Investor Token or any interest, right, claim, obligation or liability under this instrument or with respect to any Investor Token; or (B) the Investor entering into or becoming subject to a contract or agreement, written or oral, that would cause any of the foregoing to occur. Without limiting the generality of the foregoing, “",
+        {
+          "defined": "Transfer"
+        },
+        "” shall include entering into any short position, any “put equivalent position” or “call equivalent position”, option or contract to sell or purchase, or swap or other arrangement that transfers to another, in whole or in part, any of the economic or other consequences of ownership of any Investor Tokens or this instrument, in each case, whether any such transaction is to be settled by delivery of such Investor Tokens, other virtual currencies or virtual mediums of exchange, in cash, or otherwise. Notwithstanding the foregoing, it shall not be deemed a “",
+        {
+          "defined": "Transfer"
+        },
+        "” of Investor Tokens for the Investor to stake Investor Tokens for the Investor’s own account in accordance with the mechanisms enabled by the Protocol (if any); ",
+        {
+          "italic": "provided, however,"
+        },
+        " that any use of a staking services provider to assist with the foregoing must comply with all of the following conditions:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "if the service provider will, at any time, have custody over or any power to effect or prevent transactions in any Investor Tokens (e.g., because the service provider holds one or more private keys associated with any public key address(es) of the Investor Tokens or has authority or power to call functions in a “smart contract” in which any Investor Tokens are held), such custody or power must be in the capacity of a fiduciary, trustee, escrow agent or bailment agent for the Investor and not that of a borrower, purchaser or counterparty to a futures or swap arrangement;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "the service provider must be under contract with the Investor to return the Investor Tokens (other than any Investor Tokens lost due to “slashing penalties” incurred by the staking protocol) upon demand (except for any mandatory un-staking delays imposed by the staking protocol); and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "if, pursuant to a “liquid staking” arrangement or otherwise, the service provider provides to or for the Investor or the Investor otherwise creates or receives any tokens, certificates of deposit or other derivatives or instruments representing the staked Investor Tokens, no Transfer is made of such tokens, certificates of deposits or other derivatives or instruments except to the extent that the corresponding Investor Tokens have become unlocked in accordance with the preceding clause ‘(b)’."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "3",
+      "title": "Lockup."
+    },
+    {
+      "kind": "section",
+      "number": "3.1",
+      "text": [
+        "The Investor Tokens shall be subject to the restrictions on Transfer set forth in this Section 3 (the “",
+        {
+          "defined": "Transfer Restrictions"
+        },
+        "”). The Investor shall not, without the prior written consent of the Company, Transfer any Investor Token, except to the extent such Investor Token has become unlocked pursuant to Section 3.2 as modified by Section 3.3 and Section 3.4."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.2",
+      "text": [
+        "Subject to Section 3.3 and Section 3.4, the Investor Tokens shall become Transferable (“",
+        {
+          "defined": "unlock"
+        },
+        "”) ratably in accordance with the Unlocking Interval Type during the period beginning at the Unlocking Start Time and ending at the end of the Unlocking Period, except that: (a) such ratable unlocking shall be delayed from the Unlocking Start Time until the end of the Unlocking Cliff Period; and (b) the Unlocking Cliff Percentage of the Investor Tokens shall unlock at the end of the Unlocking Cliff Period."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.3",
+      "text": ["Notwithstanding Section 3.2, but subject to Section 3.4:"]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "The Company may (but shall have no obligation to), in whole or in part, waive, shorten or terminate the Unlocking Period, accelerate the unlocking of Investor Tokens or reduce the Transfer restrictions applying during the Unlocking Period, provided that each such waiver, shortening, termination, acceleration or reduction applies on a pro rata, pari passu basis to all holders of SAFTs."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "The Company may extend the Unlocking Period or the Unlocking Cliff Period, or reduce the Unlocking Cliff Percentage, or modify the Unlocking Interval Type, in each case:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(i)",
+      "level": 3,
+      "text": [
+        "to the extent required by applicable law, as determined by the Board of Directors (or equivalent governing authority) of the Company in good faith and on the advice of external legal counsel; or"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(ii)",
+      "level": 3,
+      "text": ["as approved by both the Company and the Majority-in-Interest."]
+    },
+    {
+      "kind": "section",
+      "number": "3.4",
+      "text": [
+        "Notwithstanding Section 3.2 and Section 3.3: (i) no Transfer Restrictions shall apply to Investor unless all Tokens that are issued (directly or indirectly) to any current or former investors, securities holders, Founders, employees, officers, directors and advisors and other consultants of the Company and any Token Issuer are subject to the Transfer Restrictions at least as onerous as those applicable to the Investor; (ii) any discretionary waiver or termination of any Transfer restrictions that are approved by the Board of Directors (or equivalent governing authority) of the Company or any Token Issuer with respect to any Insider shall apply to each holder similar SAFTs or other rights to receive Allocable Protocol Tokens from the Company or another Token Issuer, pro rata, based on the number of Allocable Protocol Tokens such holder will be entitled to; and (iii) except to the extent prohibited by applicable law (determined in accordance with clause (a)(i) above), during any period any Investor Tokens are subject to Transfer Restrictions, each such holder may: (A) Transfer any Tokens to any Affiliate of such holder and (B) exercise the voting and other governance rights linked to such Tokens or deploy them towards staking in accordance with the governance and other rules of the Protocol."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.5",
+      "text": [
+        "If the Company or any Token Issuer determines that it is necessary or desirable to impose programmatic Transfer Restrictions on the Tokens, then the Company and the Majority-in-Interest shall work in good faith to identify a mutually agreed (such agreement not to be unreasonably conditioned, withheld or delayed) smart contract through which the Transfer Restrictions set forth in this Section 3 can be programmatically enforced, provided that such smart contract shall be immutable (or subject to mutual governance by the Company and Majority-in-Interest) and not be controlled by the Company, any Token Issuer or any Affiliate thereof and shall otherwise comply with the terms of this SAFT."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.6",
+      "text": [
+        "Any attempted or purported Transfer that would breach, violate or fail to comply with this Section 3 shall be null and void ",
+        {
+          "italic": "ab initio"
+        },
+        ". Forfeiture and relinquishment of all Investor Tokens, and rights to Investor Tokens and other rights under this SAFT, shall be deemed liquidated damages for any attempted or actual breach of the Transfer Restrictions, and the Company or any Token Issuer may freeze, refuse to issue, blacklist under the relevant Protocol Instances, or otherwise seek to claim, reclaim, or limit the rights, benefits, or powers with respect to, such Investor Tokens without any consent of the Investor or court order."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.7",
+      "text": [
+        "For the avoidance of doubt, Tokens purchased after the Token Launch Event or received by Investor as a reward for staking Investor Tokens shall not be subject to the Transfer restrictions described in this Section 3."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "4",
+      "title": "Company Representations."
+    },
+    {
+      "kind": "paragraph",
+      "level": 1,
+      "text": [
+        "The Company hereby represents and warrants, to and for the benefit of the Investor, as of the Issue Date and as of each date on which this instrument is converted, expires or terminates, as applicable, as follows:"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.1",
+      "text": [
+        "The Company is duly formed, validly existing and in good standing under the laws of its jurisdiction of formation, and has the power and authority to own, lease and operate its properties and carry on its business as now conducted."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.2",
+      "text": [
+        "The execution, delivery and performance by the Company of this instrument is within the power of the Company and has been duly authorized by all necessary actions on the part of the Company (subject to the exceptions set forth in Section 4.4). This SAFT constitutes a legal, valid and binding obligation of the Company, enforceable against the Company in accordance with its terms, except as limited by bankruptcy, insolvency or other laws of general application relating to or affecting the enforcement of creditors’ rights generally and general principles of equity. To its knowledge, the Company is not in violation of (i) its current certificate of incorporation and bylaws, memorandum and articles of association, operating agreement or equivalent governing documents; (ii) any material statute, rule or regulation applicable to the Company or (iii) any material debt or contract to which the Company is a party or by which it is bound, where, in each case, such violation or default, individually, or together with all such violations or defaults, could reasonably be expected to have a material adverse effect on the Company."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.3",
+      "text": [
+        "The performance and consummation of the transactions contemplated by this instrument do not and will not: (i) violate any material judgment, statute, rule or regulation applicable to the Company; (ii) result in the acceleration of any material debt or contract to which the Company is a party or by which it is bound; or (iii) result in the creation or imposition of any lien on any property, asset or revenue of the Company or the suspension, forfeiture, or nonrenewal of any material permit, license or authorization applicable to the Company, its business or operations."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.4",
+      "text": [
+        "No consents or approvals are required in connection with the performance of this instrument, other than: (i) the Company’s board of directors, manager or similar entity governance approvals or approvals of holders of equity securities (in each case, as applicable); and (ii) any qualifications or filings under applicable securities laws."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.5",
+      "text": [
+        "To its knowledge, the Company owns or possesses (or can obtain on commercially reasonable terms) sufficient legal rights to all patents, trademarks, service marks, trade names, copyrights, trade secrets, licenses, information, processes and other intellectual property rights necessary for its business as now conducted and as currently proposed to be conducted, without any conflict with, or infringement of the rights of, others."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "5",
+      "title": "Investor Representations."
+    },
+    {
+      "regD": [
+        {
+          "kind": "paragraph",
+          "level": 1,
+          "text": [
+            "By accepting registration as the holder of record of the Ledger Entry Token, each person who becomes the Investor agrees to be bound by this SAFT and represents and warrants, to and for the benefit of the Company, as of the time that person becomes the Investor and as of each date on which this instrument is converted, expires or terminates, as applicable, as follows:"
+          ]
+        }
+      ],
+      "regS": [
+        {
+          "kind": "paragraph",
+          "level": 1,
+          "text": [
+            "By accepting registration as the holder of record of the Ledger Entry Token, each person who becomes the Investor agrees to be bound by this SAFT and represents and warrants, to and for the benefit of the Company, as of the time that person becomes the Investor and as of each date on which this instrument is converted, expires or terminates, as applicable, as follows:"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.1",
+      "text": [
+        "The Investor has full legal capacity, power and authority to execute and deliver this instrument and to perform its obligations hereunder. This instrument constitutes valid and binding obligation of the Investor, enforceable in accordance with its terms, except as limited by bankruptcy, insolvency or other laws of general application relating to or affecting the enforcement of creditors’ rights generally and general principles of equity."
+      ]
+    },
+    {
+      "regD": [
+        {
+          "kind": "section",
+          "number": "5.2",
+          "text": [
+            "The Investor is an accredited investor as defined in Rule 501(a) of Regulation D promulgated under the Securities Act of 1933, and all information and certifications set forth in the accredited investor questionnaire provided by the Investor to the Company are accurate and complete. The Investor is acquiring this instrument and the Protocol Tokens for its own account, not as a nominee or agent, and not with a view to, or for resale of this instrument or the Protocol Tokens in connection with, the distribution thereof, and the Investor has no present intention of selling, granting any participation in, or otherwise distributing any of the foregoing. The Investor has been advised that this instrument is a security and that the offers and sales of this instrument have not been registered under any country’s securities laws and, therefore, cannot be resold except in compliance with the applicable country’s laws. If the Protocol Tokens or subsequent sales of the Protocol Tokens are deemed to be or to represent securities, then, since the Protocol Tokens have not been registered under any country’s securities laws and, the Protocol Tokens will not be permitted to be resold except in compliance with registration or exemption requirements under the applicable securities laws. The Investor understands that this instrument is and any Protocol Tokens may be a “restricted security” under applicable U.S. federal and state securities laws and that, pursuant to these laws, the Investor must hold this instrument (and, if securities laws apply to the Protocol Tokens, the Protocol Tokens) indefinitely unless this instrument or the Protocol Tokens, as the case may be are registered with the Securities and Exchange Commission and qualified by state authorities, or an exemption from such registration and qualification requirements is available. The Investor acknowledges and agrees that the Company has no obligation to register or qualify for resale this instrument (or the Protocol Tokens). The Investor further acknowledges that if an exemption from registration is available, it may be conditioned on various requirements including, but not limited to, the time and manner of sale, the holding period, and on requirements relating to the Company which are outside of the Investor’s control, and which the Company is under no obligation and may not be able to satisfy. The restrictions on Transfer described in this Section 5.2 are in addition to, and may last longer than, the Unlocking Period restrictions set forth in Section 3.1. The Investor understands that no public market now exists for this instrument (or the Protocol Tokens), and that the Company has made no assurances that a public market will ever exist for this instrument (or the Protocol Tokens). If the Investor is an entity, the Investor has not been formed for the specific purpose of acquiring this instrument or the Protocol Tokens. Neither the Investor nor, if the Investor is an entity, any of its officers, directors, employees, agents, shareholders or partners has either directly or indirectly, including, through a broker or finder (i) engaged in any general solicitation, or (ii) published any advertisement, in each case, in connection with the offer and sale of this instrument or the Protocol Tokens. If the Investor is not a United States person, the Investor hereby represents that it has satisfied itself as to the full observance of the laws of its jurisdiction in connection with this instrument and the issuance Protocol Tokens hereunder."
+          ]
+        }
+      ],
+      "regS": [
+        {
+          "kind": "section",
+          "number": "5.2",
+          "text": [
+            "The Investor is not a “U.S. person” as that term is defined under Rule 902 of Regulation S under the Securities Act, is not acquiring this SAFT for the account of, or benefit of, any “U.S. person,” has submitted and shall submit to the Company such further assurances of such status as may be reasonably requested by the Company and (i) agrees to assign, sell or transfer this SAFT and the Ledger Entry Token only in accordance with the provisions of Regulation S, pursuant to registration under applicable securities laws, or pursuant to an available exemption from registration and agrees not to engage in hedging transactions with regard to this SAFT unless in compliance with applicable securities laws, (ii) agrees that this SAFT and the Ledger Entry Token shall contain a legend to the effect that transfer is prohibited except in accordance with the provisions of Regulation S, pursuant to registration under applicable securities laws or pursuant to an available exemption from registration and that hedging transactions involving this Agreement and the Tokens may not be conducted unless in compliance with applicable securities laws, and (iii) agrees that the Company may refuse to consent to any assignment of this Agreement not made in accordance with the provisions of Regulation S, pursuant to registration under applicable securities laws or pursuant to an available exemption from registration."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.3",
+      "text": [
+        "If the Investor is an individual, then the Investor resides in the state or province identified in the Investor Address. If the Investor is a partnership, corporation, limited liability company or other entity, then the office or offices of the Investor in which its principal place of business is identified in the Investor Address. All information provided to the Company and/or its third-party designees for purposes of the Company’s KYC (Know-Your-Customer) and AML (Anti-Money-Laundering) checks, including its address and social security number or tax ID number, is accurate and complete. The funds the Investor used to acquire this SAFT were not and are not directly or indirectly derived from any activities that contravene any law, rule, regulation or order (including anti-money laundering laws and regulations) applicable to the Investor. None of: (i) the Investor; (ii) any person controlling or controlled by the Investor; (iii) any person having a beneficial interest in the Investor; or (iv) any person for whom the Investor is acting as agent or nominee in connection with this instrument is: (A) a country, territory, entity or individual named on an OFAC list as provided at http://www.treas.gov/ofac, or a person or entity prohibited under the OFAC Programs, regardless of whether or not they appear on the OFAC list; or (B) a senior foreign political figure, or any immediate family member or close associate of a senior foreign political figure."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.4",
+      "text": [
+        "Other than the representations and warranties of the Company expressly set forth in Section 4, neither the Investor nor any of its representatives or affiliates has relied on any statement, information, representation or warranty (including oral statements, due diligence presentations, etc.), or any omission of any statement, information, representation or warranty, made by the Company or any representative of the Company, in determining to enter into or perform this instrument or any of the transactions contemplated by this instrument. The Company is not making and has not made any representation, warranty or other statement intended to be relied upon or to give rise to any claim, obligation or liability based on the accuracy or completeness thereof, other than the representations and warranties of the Company expressly set forth in Section 4."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.5",
+      "text": [
+        "The Investor understands and agrees that Protocol Tokens have a limited function and purpose and may be difficult to sell or liquidate for money, monetary equivalents or other property and that the Company does not intend to establish or facilitate any secondary market to encourage or ensure any liquidity or other avenue for the disposition of Protocol Tokens. The Investor wishes to acquire and use Protocol Tokens for their intended purposes. The Investor is not seeking to acquire Protocol Tokens for any investment purpose beyond the efforts of the Company to bring about the Token Launch Event. The Investor understands that the uses of Protocol Tokens are still under development by the Company, that the terms and conditions of Protocol Tokens as they relate to the Company and its products, services and protocols are subject to the discretion of the Company and that Protocol Tokens may be governed by terms or service or other contracts and agreements to which the Investor and other Protocol Tokens holders may be become subject and which may be subject to change at the discretion of the Company."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "6",
+      "title": "Miscellaneous"
+    },
+    {
+      "kind": "section",
+      "number": "6.1",
+      "text": [
+        "Entire Agreement. This instrument sets forth the entire agreement and understanding of the parties relating to the subject matter herein and supersedes all prior or contemporaneous disclosures, discussions, understandings and agreements, whether oral of written, between them."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.2",
+      "text": [
+        "Use of Proceeds. The Purchase Amount paid at the original issuance of this SAFT shall be used to support research, product development, expansion of sales and marketing efforts, working capital and general corporate purposes."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.3",
+      "text": [
+        "Notices. All notices and other communications given or made pursuant to this instrument shall be in writing and shall be deemed effectively given upon the earlier of actual receipt, or: (i) personal delivery to the party to be notified, (ii) when sent, if sent by electronic mail during normal business hours of the recipient, and if not sent during normal business hours, then on the recipient’s next business day, (iii) five days after having been sent by registered or certified mail, return receipt requested, postage prepaid, or (iv) one business day after deposit with a nationally recognized overnight courier, freight prepaid, specifying next business day delivery, with written verification of receipt. All communications shall be sent to the respective parties at: (a) in the case of the Company, the Company Address; and (b) in the case of the Investor, the Investor Address, or to such e-mail address, facsimile number or address as subsequently modified by written notice given in accordance with this Section 6.3. The Investor may change the Investor Address by written notice to the Company at the Company Address."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "Blockchain Notices. Each current holder bound by this instrument in respect of any security, contractual investment right or related scrip (a ",
+        {
+          "defined": "“Notice Recipient”"
+        },
+        ") hereby consents to receiving notices and other communications concerning such security, right or scrip at any blockchain address at which a ledger entry token or related scrip token associated with that Notice Recipient’s interest is held directly by that Notice Recipient. This consent applies to the current holding address from time to time. For custodial holdings, notices directed to an address shall instead be sent to the Notice Recipient’s separate notice contact designated under the foregoing notice provision."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "The Company may give such notice through a transaction or other electronic communication directed to the applicable address that identifies the Company or its authorized agent as the sender and contains either the notice itself or a persistent link to the notice. The notice and any accompanying documents must be accessible to the Notice Recipient in a form that can be retained, retrieved, reviewed and reproduced. The Company may also give notice by posting the notice, or a persistent link to it, in metadata uniquely associated with the applicable ledger entry token or related scrip token, without a separate communication to the holding address."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "A notice complying with this provision is deemed effectively given upon the earlier of actual receipt or the third business day after both (i) the communication has been successfully delivered or, in the case of notice through metadata, the posting has been made, and (ii) the notice and accompanying documents have become accessible as described above. The Notice Recipient shall monitor the applicable addresses or arrange for them to be monitored on its behalf. A subsequent transfer of a token does not invalidate a notice already effectively given."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "This provision supplements other permitted methods of notice. It does not change ownership of any security or investment right, confer additional rights on a scrip holder, or alter any applicable record date. Mandatory requirements of applicable law governing notice, consent, revocation of consent and failed delivery remain applicable."
+      ]
+    },
+    {
+      "regD": [
+        {
+          "kind": "section",
+          "number": "6.4",
+          "text": [
+            "Assignments. Neither this instrument nor the rights contained herein may be assigned or otherwise Transferred, by operation of law or otherwise, by either party without the prior written consent of the other; ",
+            {
+              "italic": "provided, however"
+            },
+            ", that this instrument and/or the rights contained herein may be assigned without the Company’s consent by the Investor: (i) to the Investor’s estate, heirs, executors, administrators, guardians and/or successors in the event of Investor’s death or disability, or (ii) any other entity who directly or indirectly, controls, is controlled by or is under common control with the Investor, including, without limitation, any general partner, managing member, officer or director of the Investor, or any venture capital fund now or hereafter existing which is controlled by one or more general partners or managing members of, or shares the same management company with, the Investor, provided, in each case, that each assignee first, as a condition precedent to the effectiveness of such assignment, enters into a joinder agreement, in form and substance reasonably satisfactory to the Company, personally making the representations set forth in Section 5 and agreeing to be bound by this instrument (including the lockup provisions of Section 3) and any and all documents and agreements described in Section 1.1(b)); and ",
+            {
+              "italic": "provided, further"
+            },
+            ", that the Company may assign this instrument in whole, without the consent of the Investor, in connection with a reorganization to change the Company’s domicile, or to a parent entity of the Company. Any attempted or purported assignment, conveyance or transfer in breach or violation of this Section 6.4 or any other applicable restriction shall be null and void ",
+            {
+              "italic": "ab initio"
+            },
+            ". The Company may give its consent to a transfer or assignment by enabling its registration in the Ledger Entry Smart Contract. Except for a transfer or assignment by operation of law, a transfer or assignment of this SAFT or of any rights in this SAFT is made when the Ledger Entry Smart Contract registers the transferee or assignee as the holder of record of a Ledger Entry Token that represents the transferred or assigned interest. That Ledger Entry Token is a new Ledger Entry Token issued for that interest (in which case the `unitsRepresented` value of the transferor’s Ledger Entry Token is reduced by the amount transferred or assigned, and the transferor’s Ledger Entry Token may be voided when no amount remains) or the Ledger Entry Token itself. If the Company has voided the Ledger Entry Token and represents this SAFT by a paper certificate or in book-entry form, the transfer or assignment is made when the Company registers the transferee or assignee as the holder of this SAFT in its books and records. On a transfer or assignment of part of this SAFT, this SAFT divides into two SAFTs on the same terms as this SAFT, one for the part transferred or assigned and one for the balance, each represented by its own Ledger Entry Token or, if this SAFT is then represented by a paper certificate or in book-entry form, in that form. A change in possession of the Ledger Entry Token that does not change the holder of record is not by itself a Transfer; a pledge, loan or other encumbrance of this SAFT remains a Transfer. With respect to any transfer or assignment of this SAFT that is permitted under clause ‘(i)’ or clause ‘(ii)’ of the first sentence of this Section 6.4 without the Company’s consent, or to which the Company has otherwise consented in writing, the Company shall, promptly following receipt of written notice from the Investor identifying the transferee or assignee and its notice contact details, the network address at which the transferee or assignee is to hold the Ledger Entry Token and, in the case of a transfer or assignment of part of this SAFT, the part transferred or assigned, and satisfaction of the applicable joinder requirements of this Section 6.4, take such actions on the applicable blockchain system, or in its books and records, as are necessary to register the transferee or assignee as the holder of the transferred or assigned interest in the manner described in this Section 6.4 (or, at the Company’s election, void the Ledger Entry Token and issue a new Ledger Entry Token to such transferee or assignee). In the case of a transfer or assignment of this SAFT by operation of law or that is otherwise involuntary, or with respect to which the transferee or assignee does not wish to or cannot be registered as the holder of record of the Ledger Entry Token, the Investor and the transferee or assignee shall notify the Company as far in advance as reasonably practicable (if advance notice is possible) or as promptly as reasonably practicable after such transfer or assignment (if advance notice is not possible), and the Company may register the transferee or assignee as the holder of record of the Ledger Entry Token, void the Ledger Entry Token, issue a new Ledger Entry Token, switch this SAFT to book-entry-only, or take any other reasonable good faith action to avoid any duplication of this SAFT and the Ledger Entry Token or any rights hereunder or thereunder and to ensure the accuracy of the books and records of the Company and outstanding Ledger Entry Tokens in light of the transfer or assignment."
+          ]
+        }
+      ],
+      "regS": [
+        {
+          "kind": "section",
+          "number": "6.4",
+          "text": [
+            "Assignments. Neither this instrument nor the rights contained herein may be assigned or otherwise Transferred, by operation of law or otherwise, by either party without the prior written consent of the other; ",
+            {
+              "italic": "provided, however"
+            },
+            ", that this instrument and/or the rights contained herein may be assigned without the Company’s consent by the Investor: (i) to the Investor’s estate, heirs, executors, administrators, guardians and/or successors in the event of Investor’s death or disability, or (ii) any other entity who directly or indirectly, controls, is controlled by or is under common control with the Investor, including, without limitation, any general partner, managing member, officer or director of the Investor, or any venture capital fund now or hereafter existing which is controlled by one or more general partners or managing members of, or shares the same management company with, the Investor, provided, in each case, that each assignee first, as a condition precedent to the effectiveness of such assignment, enters into a joinder agreement, in form and substance reasonably satisfactory to the Company, personally making the representations set forth in Section 5 and agreeing to be bound by this instrument (including the lockup provisions of Section 3) and any and all documents and agreements described in Section 1.1(b)); and ",
+            {
+              "italic": "provided, further"
+            },
+            ", that the Company may assign this instrument in whole, without the consent of the Investor, in connection with a reorganization to change the Company’s domicile, or to a parent entity of the Company. Any attempted or purported assignment, conveyance or transfer in breach or violation of this Section 6.4 or any other applicable restriction shall be null and void ",
+            {
+              "italic": "ab initio"
+            },
+            ". The Company may give its consent to a transfer or assignment by enabling its registration in the Ledger Entry Smart Contract. Except for a transfer or assignment by operation of law, a transfer or assignment of this SAFT or of any rights in this SAFT is made when the Ledger Entry Smart Contract registers the transferee or assignee as the holder of record of a Ledger Entry Token that represents the transferred or assigned interest. That Ledger Entry Token is a new Ledger Entry Token issued for that interest (in which case the `unitsRepresented` value of the transferor’s Ledger Entry Token is reduced by the amount transferred or assigned, and the transferor’s Ledger Entry Token may be voided when no amount remains) or the Ledger Entry Token itself. If the Company has voided the Ledger Entry Token and represents this SAFT by a paper certificate or in book-entry form, the transfer or assignment is made when the Company registers the transferee or assignee as the holder of this SAFT in its books and records. On a transfer or assignment of part of this SAFT, this SAFT divides into two SAFTs on the same terms as this SAFT, one for the part transferred or assigned and one for the balance, each represented by its own Ledger Entry Token or, if this SAFT is then represented by a paper certificate or in book-entry form, in that form. A change in possession of the Ledger Entry Token that does not change the holder of record is not by itself a Transfer; a pledge, loan or other encumbrance of this SAFT remains a Transfer. With respect to any transfer or assignment of this SAFT that is permitted under clause ‘(i)’ or clause ‘(ii)’ of the first sentence of this Section 6.4 without the Company’s consent, or to which the Company has otherwise consented in writing, the Company shall, promptly following receipt of written notice from the Investor identifying the transferee or assignee and its notice contact details, the network address at which the transferee or assignee is to hold the Ledger Entry Token and, in the case of a transfer or assignment of part of this SAFT, the part transferred or assigned, and satisfaction of the applicable joinder requirements of this Section 6.4, take such actions on the applicable blockchain system, or in its books and records, as are necessary to register the transferee or assignee as the holder of the transferred or assigned interest in the manner described in this Section 6.4 (or, at the Company’s election, void the Ledger Entry Token and issue a new Ledger Entry Token to such transferee or assignee), subject to Section 5.2. In the case of a transfer or assignment of this SAFT by operation of law or that is otherwise involuntary, or with respect to which the transferee or assignee does not wish to or cannot be registered as the holder of record of the Ledger Entry Token, the Investor and the transferee or assignee shall notify the Company as far in advance as reasonably practicable (if advance notice is possible) or as promptly as reasonably practicable after such transfer or assignment (if advance notice is not possible), and the Company may register the transferee or assignee as the holder of record of the Ledger Entry Token, void the Ledger Entry Token, issue a new Ledger Entry Token, switch this SAFT to book-entry-only, or take any other reasonable good faith action to avoid any duplication of this SAFT and the Ledger Entry Token or any rights hereunder or thereunder and to ensure the accuracy of the books and records of the Company and outstanding Ledger Entry Tokens in light of the transfer or assignment."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.5",
+      "text": [
+        "Amendments. This instrument is one of a series of similar instruments entered into by the Company from time to time. Any provision of this instrument may be amended, waived or modified by written consent of the Company and either (i) the Investor or (ii) investors representing a Majority-in-Interest; ",
+        {
+          "italic": "provided"
+        },
+        {
+          "italic": ", however"
+        },
+        " that with respect to clause ‘(ii)’: (A) the Purchase Amount may not be amended, waived or modified in this manner and (B) such amendment, waiver or modification treats all such holders in the same manner as the consenting majority-in-interest. The Investor hereby agrees that, if any amendment, waiver or modification of this instrument is (A) approved by the written consents required for such amendment, waiver or modification, the Investor shall promptly (and in any event within one business day of the Company’s written request, accompanied by the relevant written consent of other Investors) execute and deliver to the Company such amendment or a written agreement setting forth such waiver or modification. The Investor hereby constitutes and appoints as the proxies of the Investor, and hereby grants a power of attorney to: (A) the Company, and (B) the President, Chief Executive Officer, or similar executive of the Company, and each of them, with full power and substitution, to execute any amendment, modification or waiver the Investor is required to execute pursuant to this Section 6.5 and fails to deliver within the required period of time. Each of the proxy and power of attorney granted in this Section 6.5 is being given in consideration of the agreements and covenants of the parties in connection with the transactions contemplated by this instrument and, as such, each is coupled with an interest, secures the proprietary interest of such donee and the performance of obligations owed to such donee and shall be irrevocable until this instrument terminates pursuant to its terms or is amended to remove or terminate the proxy and power of attorney. The Investor hereby revokes any and all previous proxies or powers of attorney with respect to the matters contemplated herein that may conflict or be inconsistent with the foregoing provisions and shall not hereafter, until this instrument terminates pursuant to its terms or is amended to remove or terminate the proxy and power of attorney, grant, or purport to grant, any other proxy or power of attorney which may conflict or be inconsistent with the foregoing provisions."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.6",
+      "text": [
+        "Delays and Omissions. No delay or omission to exercise any right, power, or remedy accruing to any party under this instrument, upon any breach or default of any other party under this instrument, shall impair any such right, power, or remedy of such nonbreaching or non-defaulting party, nor shall it be construed to be a waiver of or acquiescence to any such breach or default, or to any similar breach or default thereafter occurring, nor shall any waiver of any single breach or default be deemed a waiver of any other breach or default theretofore or thereafter occurring."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.7",
+      "text": [
+        "No Equity Rights. The Investor is not entitled, as a holder of this instrument, to vote on, or receive equity-based rights (including dividend or voting rights), or be deemed the holder of shares of the Company for any purpose, nor will anything contained herein be construed to confer on the Investor, as such, any of the rights of a shareholder of the Company or any right to vote for the election of directors or upon any matter submitted to shareholders at any meeting thereof, or to give or withhold consent to any corporate action or to receive notice of meetings, or to receive subscription rights or otherwise."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.8",
+      "text": [
+        "Governing Law. All rights and obligations hereunder will be governed by the laws of the Governing Jurisdiction, without regard to the conflicts of law provisions of such jurisdiction."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.9",
+      "text": [
+        "Remedies Cumulative. All remedies, whether under this instrument or by law or otherwise afforded to any party, shall be cumulative and not alternative."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.10",
+      "text": [
+        "Severability. In the event any one or more of the provisions of this instrument is for any reason held to be invalid, illegal or unenforceable, in whole or in part or in any respect, or in the event that any one or more of the provisions of this instrument operate or would prospectively operate to invalidate this instrument, then and in any such event, such provision(s) only will be deemed null and void and will not affect any other provision of this instrument and the remaining provisions of this instrument will remain operative and in full force and effect and will not be affected, prejudiced, or disturbed thereby."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.11",
+      "text": [
+        "Captions. The headings and captions used in this instrument are used only for convenience and are not to be considered in construing or interpreting this instrument."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.12",
+      "text": [
+        "Signature Counterparts. This SAFT may be executed in any number of counterparts, each of which shall be deemed an original, but all of which together shall constitute one and the same instrument. Counterparts may be delivered via facsimile, electronic mail or other transmission method, including blockchain systems records of private key signatures, and any counterpart so delivered shall be deemed to have been duly and validly delivered and be valid and effective for all purposes, including that the parties shall be entitled to rely on any such electronic signature for the purposes of any applicable electronic signature laws."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6.13",
+      "text": [
+        "Decimal Precision and Truncation. Unit amounts and U.S. dollar values in the smart contracts referred to herein are represented as `uint256` integers with 18-decimal-place precision (10¹⁸), and an amount of a payment token is represented with that token’s own decimal precision and normalized to 18 decimals for calculation. Percentages, multipliers and rates are stored with 4-decimal-place precision (10⁴). Precision of mathematic operations will be normalized to 18 decimals of precision (10¹⁸) and any operations exceeding that will be truncated."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "7",
+      "title": "Custom Provisions"
+    },
+    {
+      "kind": "paragraph",
+      "level": 1,
+      "text": [
+        "The text stored as the value of the `customProvisions` variable decoded from `extensionData` in the Mapping by the applicable extension smart contract, if any, is hereby incorporated by reference as provisions hereof."
+      ]
+    },
+    {
+      "kind": "pagebreak"
+    },
+    {
+      "regD": [
+        {
+          "kind": "running",
+          "text": "MetaLeX cyberSAFT Reg D raise v2.1"
+        }
+      ],
+      "regS": [
+        {
+          "kind": "running",
+          "text": "MetaLeX cyberSAFT Reg S raise v2.1"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "text": "RESTRICTIVE LEGENDS"
+    },
+    {
+      "kind": "legend",
+      "text": [
+        "RIA COMPLIANCE LEGEND. THE LEDGER ENTRY TOKEN MAY NOT BE USED TO EFFECT A TRANSFER OR TO OTHERWISE FACILITATE A CHANGE IN BENEFICIAL OWNERSHIP OF THIS SAFT WITHOUT THE PRIOR CONSENT OF THE COMPANY."
+      ]
+    },
+    {
+      "regD": [
+        {
+          "kind": "legend",
+          "text": [
+            "RESTRICTED SECURITIES LEGEND. THIS INSTRUMENT, THE LEDGER ENTRY TOKEN, AND ANY SECURITIES ISSUABLE PURSUANT HERETO OR THERETO ARE “RESTRICTED SECURITIES” AS DEFINED IN SEC RULE 144."
+          ]
+        },
+        {
+          "kind": "legend",
+          "text": [
+            "UNREGISTERED SECURITIES LEGEND. THIS INSTRUMENT, THE LEDGER ENTRY TOKEN AND ANY SECURITIES ISSUABLE PURSUANT HERETO OR THERETO HAVE NOT BEEN REGISTERED UNDER THE SECURITIES ACT OF 1933, AS AMENDED (THE “SECURITIES ACT”), OR UNDER THE SECURITIES LAWS OF CERTAIN STATES. THESE SECURITIES MAY NOT BE OFFERED, SOLD OR OTHERWISE TRANSFERRED, PLEDGED OR HYPOTHECATED EXCEPT AS PERMITTED IN THIS SAFT AND UNDER THE SECURITIES ACT AND APPLICABLE STATE SECURITIES LAWS PURSUANT TO AN EFFECTIVE REGISTRATION STATEMENT OR AN EXEMPTION THEREFROM."
+          ]
+        }
+      ],
+      "regS": [
+        {
+          "kind": "legend",
+          "text": [
+            "REGULATION S LEGEND. THIS SAFT AND THE LEDGER ENTRY TOKEN HAVE NOT BEEN, AND WILL NOT BE, REGISTERED UNDER ANY SECURITIES LAWS, INCLUDING THOSE OF THE UNITED STATES OF AMERICA. THIS SAFT AND THE LEDGER ENTRY TOKEN ARE ONLY BEING OFFERED FOR SALE OUTSIDE THE UNITED STATES OF AMERICA TO PERSONS OTHER THAN U.S. PERSONS IN OFFSHORE TRANSACTIONS MEETING THE REQUIREMENTS OF REGULATION S UNDER THE SECURITIES ACT OF 1933, AS AMENDED (THE “SECURITIES ACT”) (“REGULATION S”). AS USED HEREIN, THE TERMS “OFFSHORE TRANSACTIONS” AND “U.S. PERSON” HAVE THE MEANINGS GIVEN TO THEM IN REGULATION S. THIS SAFT AND THE LEDGER ENTRY TOKEN ARE NOT PERMITTED TO BE OFFERED OR SOLD (INCLUDING OPENING A SHORT POSITION IN SUCH SECURITIES) IN THE UNITED STATES OR TO U.S. PERSONS AS DEFINED BY RULE 902(k) ADOPTED UNDER THE SECURITIES ACT, UNLESS THEY ARE REGISTERED UNDER THE SECURITIES ACT, OR AN EXEMPTION FROM THE REGISTRATION REQUIREMENTS OF THE SECURITIES ACT IS AVAILABLE. YOU MAY RESELL SUCH SECURITIES ONLY PURSUANT TO AN EXEMPTION FROM REGISTRATION UNDER THE SECURITIES ACT OR OTHERWISE IN ACCORDANCE WITH THE PROVISIONS OF REGULATION S UNDER THE SECURITIES ACT, OR IN TRANSACTIONS EFFECTED OUTSIDE OF THE UNITED STATES PROVIDED YOU DO NOT SOLICIT (AND NO ONE ACTING ON YOUR BEHALF SOLICITS) PURCHASERS IN THE UNITED STATES OR OTHERWISE ENGAGE(S) IN SELLING EFFORTS IN THE UNITED STATES AND PROVIDED THAT HEDGING TRANSACTIONS INVOLVING THESE SECURITIES MAY NOT BE CONDUCTED UNLESS IN COMPLIANCE WITH THE SECURITIES ACT AND ALL OTHER APPLICABLE SECURITIES LAWS. A HOLDER OF THE SECURITIES WHO IS A DISTRIBUTOR, DEALER, SUB-UNDERWRITER OR OTHER SECURITIES PROFESSIONAL, IN ADDITION, CANNOT RESELL THE SECURITIES TO A U.S. PERSON AS DEFINED BY RULE 902(k) OF REGULATION S UNLESS THE SECURITIES ARE REGISTERED UNDER THE SECURITIES ACT OR AN EXEMPTION FROM REGISTRATION UNDER THE SECURITIES ACT IS AVAILABLE."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "legend",
+      "text": [
+        "CONTENTIOUS HARDFORK LEGEND. IN THE EVENT THAT THE BLOCKCHAIN SYSTEM ON WHICH THE LEDGER ENTRY TOKEN WAS ORIGINALLY ISSUED UNDERGOES A PERSISTENT “CONTENTIOUS HARDFORK” (AS COMMONLY UNDERSTOOD IN THE BLOCKCHAIN INDUSTRY, RESULTING IN TWO INDEPENDENT BLOCKCHAIN SYSTEMS THAT ARE BOTH REASONABLY EXPECTED TO HAVE INDEPENDENT PERSISTENT COMMERCIAL VALUE), NO COPY OF THE LEDGER ENTRY TOKEN MAY BE OFFERED, SOLD, OR OTHERWISE TRANSFERRED, PLEDGED, OR HYPOTHECATED UNTIL THE COMPANY HAS DETERMINED, IN ITS SOLE AND ABSOLUTE DISCRETION, WHICH BLOCKCHAIN SYSTEM (AND WHICH LEDGER ENTRY TOKENS) TO TREAT AS CANONICAL, AND THEN ONLY THE LEDGER ENTRY TOKEN THUS DETERMINED BY THE COMPANY TO BE CANONICAL MAY BE OFFERED, SOLD, OR OTHERWISE TRANSFERRED, PLEDGED, OR HYPOTHECATED (TO THE EXTENT OTHERWISE PERMITTED). IN THE EVENT THAT THE BLOCKCHAIN SYSTEM DETERMINED BY THE COMPANY TO BE CANONICAL FOLLOWING A CONTENTIOUS HARDFORK ITSELF SUBSEQUENTLY UNDERGOES ANOTHER CONTENTIOUS HARDFORK, THIS RESTRICTIVE LEGEND SHALL LIKEWISE APPLY TO SUCH OTHER CONTENTIOUS HARDFORK, MUTATIS MUTANDIS."
+      ]
+    }
+  ]
+}

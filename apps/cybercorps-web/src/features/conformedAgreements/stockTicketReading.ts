@@ -31,7 +31,8 @@ const unsigned = round.expiry;
 const address = cert.printer;
 const text = cert.legalDetails;
 const hash = round.secretHash;
-const rowField = z.union([
+/** One party value: disclosed to this party, or withheld from the copy. */
+export const readingRowField = z.union([
   round.companyRow.element,
   z.strictObject({
     source: z.literal("withheld-ciphertext"),
@@ -60,8 +61,8 @@ const schema = z.strictObject({
   company: round.company,
   officerWallet: address,
   investorWallet: address,
-  companyRow: z.array(rowField).length(5),
-  investorRow: z.array(rowField).length(5),
+  companyRow: z.array(readingRowField).length(5),
+  investorRow: z.array(readingRowField).length(5),
   globals: round.globals,
   secretHash: hash,
   registryExpiry: unsigned,

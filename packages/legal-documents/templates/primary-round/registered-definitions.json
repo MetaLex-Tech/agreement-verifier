@@ -1,0 +1,568 @@
+{
+  "ace": {
+    "adoption": [
+      "5.1 “Adoption Procedures” means that this Agreement has been entered into by or on behalf of the Parties, as follows:",
+      {
+        "text": "(a) the Company, by calling or causing to be called the the proposeAndSignDeal() or proposeDeal() function of the Deal Manager Smart Contract or the allocate() function of the Round Manager Smart Contract, in each case, with reference to the Agreement Template, has created or caused to be created a data structure representing and setting forth the details of this Agreement (the “Registered Deal Data”) in the Agreement Registry Smart Contract, and the Agreement Registry Smart Contract has stored a unique agreementId associated with that data structure (such uniquely identifiable data structure, the “Registered Deal”);",
+        "references": [
+          {
+            "start": 60,
+            "key": "proposal"
+          },
+          {
+            "start": 149,
+            "key": "allocate"
+          },
+          {
+            "start": 500,
+            "key": "agreementId"
+          }
+        ]
+      },
+      {
+        "text": "(b) the Company has electronically signed this Agreement with the Company’s private key by calling or causing to be called the signContractWithEscrow() function of the Round Manager Smart Contract, in each case, with reference to the Agreement Template, Registered Deal, and Registered Deal Data;",
+        "references": [
+          {
+            "start": 127,
+            "key": "escrowSignature"
+          }
+        ]
+      },
+      {
+        "text": "(c) the Investor, by calling or causing to be called the signAndFinalizeDeal() function of the Deal Manager Smart Contract or the submitEOI() function of the Round Manager Smart Contract and has added or cause to be added to the Registered Deal Data any necessary details regarding the Investor that are required by the Agreement Template that were not previously supplied by the Company; and",
+        "references": [
+          {
+            "start": 57,
+            "key": "settle"
+          },
+          {
+            "start": 130,
+            "key": "interest"
+          }
+        ]
+      },
+      {
+        "text": "(d) the Investor has electronically signed this Agreement with the Investor’s private key by calling or causing to be called the signContractFor() function of the Deal Manager Smart Contract or the Round Manager Smart Contract with reference to the Agreement Template, Registered Deal, and Registered Deal Data.",
+        "references": [
+          {
+            "start": 129,
+            "key": "partySignature"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "text": "5.3 “Agreement Registry Smart Contract” means the official MetaLeX deployment of CyberAgreementRegistry.sol on the Designated Blockchain System, being the Smart Contract at address 0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134 on the Designated Blockchain System.",
+        "references": [
+          {
+            "start": 81,
+            "key": "registryContract"
+          }
+        ]
+      },
+      {
+        "text": "5.4 “Agreement Template” means a data structure stored in the Agreement Registry Smart Contract setting forth (as its legalContractUri string variable) an IPFS URI of this Agreement (the “Legal Template”), a template ID for unique identification of the Legal Template, and (as its globalFields variable and partyFields variables) a specification of the types of data (such as party names) needed to fill in the details of the Legal Template in order to create a legal agreement between particular parties.",
+        "references": [
+          {
+            "start": 111,
+            "key": "paperField"
+          },
+          {
+            "start": 152,
+            "key": "paperLink"
+          },
+          {
+            "start": 206,
+            "key": "templateId"
+          },
+          {
+            "start": 274,
+            "key": "schemas"
+          }
+        ]
+      },
+      "5.5 “Blockchain” means a distributed data structure consisting of hashlinked sets (‘blocks’) of transactions that is directly or indirectly produced, maintained and/or secured by the automated consensus of a network of independent nodes operating a byzantine-fault-tolerant protocol.",
+      "5.6 “Blockchain System” means the combination of:",
+      "(a) a Blockchain; and",
+      "(b) a network of one or more devices operating software clients or software applications that jointly or individually store, validate, process transactions with respect to, update, resolve forks with respect to or otherwise maintain, validate, read from, store data with respect to, create public proofs with respect to, or write to such Blockchain.",
+      "5.7 “Blockchain Tokens” means any virtual currency, token, or other unit of account or medium of exchange that is implemented exclusively or primarily on a Blockchain System, regardless of whether transferable, non-transferable, fungible or non-fungible.",
+      "5.8 “Consensus Attack” means an attack that: (A) is undertaken by or on behalf of a person or group that controls a preponderance of the means of block production on the Designated Blockchain System or Ethereum; and (B) a change to the Ethereum Protocol Rules or the consensus rules of the Designated Blockchain System that has the actual or intended effect of: (1) reversing any transaction made to or by any Designated Smart Contract, including any “double spend” attack having or intended to have such effect; or (2) preventing inclusion in blocks or confirmation or finalization of any transaction made to or by any Designated Smart Contract, including any “censorship attack,” “transaction withholding attack” or “block withholding attack” having or intended to have such effect.",
+      {
+        "text": "5.9 “Deal Manager Smart Contract” means the instance of DealManager.sol deployed by or on behalf of the Company.",
+        "references": [
+          {
+            "start": 56,
+            "key": "dealManager"
+          }
+        ]
+      },
+      "5.10 “Designated Blockchain System” means the Blockchain System selected by the Parties for executing and performing this Agreement and the Security(ies) Purchase. Such Blockchain System shall include the relevant Deal Manager Smart Contract or Round Manager Smart Contract selected by the Parties for this Agreement and the Security(ies) Purchase, and may be Ethereum or an Ethereum “layer-2”/“L2” such as Arbitrum, Base, Optimism, or ZKsync.",
+      "5.11 “Designated Smart Contracts” means the Deal Manager Smart Contract or Round Manager Smart Contract, Agreement Registry Smart Contract and any other Smart Contracts constituting an instance of all or any portion of the MetaLeX Protocol that are used in connection with the execution, delivery, or performance of this Agreement or the transactions contemplated by this Agreement.",
+      "5.12 “Dispute” means any dispute, suit, action or other Legal Proceeding arising out of or based upon this Agreement or the matters contemplated by this Agreement.",
+      "5.13 “Dispute Resolution Method” means:",
+      {
+        "text": "(a) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) is “bindingArbitration”, the dispute resolution procedures set forth on Exhibit A;",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          },
+          {
+            "start": 93,
+            "key": "arbitration"
+          }
+        ]
+      },
+      {
+        "text": "(b) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) is “courtResolution”, the dispute resolution procedures set forth on Exhibit B; and",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          },
+          {
+            "start": 93,
+            "key": "court"
+          }
+        ]
+      },
+      {
+        "text": "(c) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) sets forth or refers to another dispute resolution procedure, such other dispute resolution procedure.",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          }
+        ]
+      },
+      "5.14 “Ethereum” means, at any time, the canonical blockchain network (including its Ethereum Virtual Machine (EVM) execution environment) commonly referred to as “Ethereum Mainnet” that is recognized by at least a supermajority (two-thirds or more, by aggregate effective balance of staked ETH as of such time as defined by the Ethereum Protocol Rules) of active validators participating in Ethereum’s proof-of-stake consensus and running Ethereum-Protocol-Compatible Validator Software, provided that such validators are operating in good faith in the ordinary course of the network. As of the date hereof, the canonical Ethereum network is Ethereum Mainnet (network ID 1, chain ID 1) with a genesis block hash of 0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa. Notwithstanding the foregoing, in the event of a persistent “contentious hardfork” of Ethereum, the Parties shall mutually determine which resulting version of Ethereum is canonical for purposes hereof, and, if they cannot so determine within 45 days of the applicable contentious hardfork, will treat such failure of agreement as a Dispute hereunder.",
+      "5.15 “Ethereum-Protocol-Compatible Validator Software” means a combination of (i) consensus- layer client software and (ii) execution-layer client software (and, where applicable, validator software) that implements the Ethereum Protocol Rules and is generally used in production operation of Ethereum. As of the date of formation of the Company, such clients include the following Ethereum client implementations:",
+      "(a) execution-layer clients: Geth, Nethermind, Besu, Erigon, and Reth; and",
+      "(b) consensus-layer clients: Lighthouse, Prysm, Teku, Nimbus, and Lodestar.",
+      "5.16 “Ethereum Protocol Rules” means, at any given time, the consensus-layer and execution-layer rules applicable to Ethereum Mainnet, as specified in, and amended from time to time by, the most up-to-date versions of:",
+      {
+        "text": "(a) the Ethereum Proof-of-Stake consensus specifications endorsed by the Ethereum Foundation (available at https://github.com/ethereum/consensus-specs or any generally recognized successor repository); and",
+        "references": [
+          {
+            "start": 107,
+            "key": "consensus"
+          }
+        ]
+      },
+      {
+        "text": "(b) the Ethereum execution client specifications endorsed by the Ethereum Foundation (available at https://github.com/ethereum/execution-specs or any generally recognized successor repository).",
+        "references": [
+          {
+            "start": 99,
+            "key": "execution"
+          }
+        ]
+      },
+      "5.17 “Legal Proceeding” means any private or governmental action, suit, litigation, arbitration, claim, proceeding (including any civil, criminal, administrative, investigative or appellate proceeding), hearing, inquiry, audit, examination or investigation commenced, brought, conducted or heard by or before, or otherwise involving, any court or other governmental entity or any arbitrator or arbitration panel.",
+      "5.18 “Legal Requirement” means any federal, state, local, municipal, foreign or other law, statute, legislation, constitution, principle of common law, resolution, ordinance, code, edict, decree, proclamation, treaty, convention, rule, regulation, ruling, directive, pronouncement, requirement, specification, determination, decision, opinion or interpretation issued, enacted, adopted, passed, approved, promulgated, made, implemented or otherwise put into effect by or under the authority of any governmental body.",
+      "5.19 “MetaLeX” means MetaLeX Labs, Inc., a Delaware corporation.",
+      {
+        "text": "5.20 “MetaLeX Protocol” means the Smart Contract and Blockchain Systems source code at https://github.com/MetaLex-Tech and its repositories.",
+        "references": [
+          {
+            "start": 87,
+            "key": "protocol"
+          }
+        ]
+      },
+      {
+        "text": "5.21 “MetaLeX Web App” means https://www.metalex.tech/, https://www.app.metalex.tech/ and all subpages.",
+        "references": [
+          {
+            "start": 29,
+            "key": "site"
+          },
+          {
+            "start": 56,
+            "key": "app"
+          }
+        ]
+      },
+      {
+        "text": "5.22 “MetaLeX Web App Terms of Service” means the most current version of the terms of service of the MetaLeX Web App, typically published at https://github.com/MetaLex- Tech/publicDocs/tree/main/MetaLeX%20Legal%20Docs as well as on the MetaLeX Web App.",
+        "references": [
+          {
+            "start": 142,
+            "key": "wrappedLegal"
+          }
+        ]
+      },
+      "5.23 “Order” means any restraining order, preliminary or permanent injunction, stay or other order, writ, injunction, judgment or decree that either: (a) is issued by a court of competent jurisdiction, or (b) arises by operation of applicable law as if issued by a court of competent jurisdiction, including, in the case of clause ‘(b)’ an automatic stay imposed by applicable law upon the filing of a petition for bankruptcy.",
+      "5.24 “Parties” means the Company and the Investor.",
+      {
+        "text": "5.25 “Round Manager Smart Contract” means the instance of RoundManager.sol deployed by or on behalf of the Company.",
+        "references": [
+          {
+            "start": 58,
+            "key": "roundManager"
+          }
+        ]
+      },
+      "5.26 “Security(ies) Purchase” has the meaning set forth in Section 1.1.",
+      "5.27 “Smart Contract” means any executable bytecode (commonly known as ‘smart contracts’) deployed to a Blockchain System for operation by node operators running validators, sequencers or similar network operators on such Blockchain System."
+    ]
+  },
+  "legacy": {
+    "adoption": [
+      "5.1 “Adoption Procedures” means that this Agreement has been entered into by or on behalf of the Parties, as follows:",
+      {
+        "text": "(a) the Company, by calling or causing to be called the allocate() function of the Round Manager Smart Contract with reference to the Agreement Template, has created or caused to be created a data structure representing and setting forth the details of this Agreement (the “Registered Deal Data”) in the Agreement Registry Smart Contract, and the Agreement Registry Smart Contract has stored a unique agreementId associated with that data structure (such uniquely identifiable data structure, the “Registered Deal”);",
+        "references": [
+          {
+            "start": 56,
+            "key": "allocate"
+          },
+          {
+            "start": 392,
+            "key": "agreementId"
+          }
+        ]
+      },
+      {
+        "text": "(b) the Company has electronically signed this Agreement with the Company’s private key by calling or causing to be called the signContractWithEscrow() function of the Round Manager Smart Contract with reference to the Agreement Template, Registered Deal, and Registered Deal Data;",
+        "references": [
+          {
+            "start": 127,
+            "key": "escrowSignature"
+          }
+        ]
+      },
+      {
+        "text": "(c) the Investor, by calling or causing to be called the submitEOI() function of the Round Manager Smart Contract and has added or cause to be added to the Registered Deal Data any necessary details regarding the Investor that are required by the Agreement Template that were not previously supplied by the Company; and",
+        "references": [
+          {
+            "start": 57,
+            "key": "interest"
+          }
+        ]
+      },
+      {
+        "text": "(d) the Investor has electronically signed this Agreement with the Investor’s private key by calling or causing to be called the signContractFor() function of the Round Manager Smart Contract with reference to the Agreement Template, Registered Deal, and Registered Deal Data.",
+        "references": [
+          {
+            "start": 129,
+            "key": "partySignature"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "text": "5.3 “Agreement Registry Smart Contract” means the official MetaLeX deployment of CyberAgreementRegistry.sol on the Designated Blockchain System, being the Smart Contract at address 0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134 on the Designated Blockchain System.",
+        "references": [
+          {
+            "start": 81,
+            "key": "registryContract"
+          }
+        ]
+      },
+      {
+        "text": "5.4 “Agreement Template” means a data structure stored in the Agreement Registry Smart Contract setting forth (as its legalContractUri string variable) an IPFS URI of this Agreement (the “Legal Template”), a template ID for unique identification of the Legal Template, and (as its globalFields variable and partyFields variables) a specification of the types of data (such as party names) needed to fill in the details of the Legal Template in order to create a legal agreement between particular parties.",
+        "references": [
+          {
+            "start": 111,
+            "key": "paperField"
+          },
+          {
+            "start": 152,
+            "key": "paperLink"
+          },
+          {
+            "start": 206,
+            "key": "templateId"
+          },
+          {
+            "start": 274,
+            "key": "schemas"
+          }
+        ]
+      },
+      "5.5 “Blockchain” means a distributed data structure consisting of hashlinked sets (‘blocks’) of transactions that is directly or indirectly produced, maintained and/or secured by the automated consensus of a network of independent nodes operating a byzantine-fault-tolerant protocol.",
+      "5.6 “Blockchain System” means the combination of:",
+      "(a) a Blockchain; and",
+      "(b) a network of one or more devices operating software clients or software applications that jointly or individually store, validate, process transactions with respect to, update, resolve forks with respect to or otherwise maintain, validate, read from, store data with respect to, create public proofs with respect to, or write to such Blockchain.",
+      "5.7 “Blockchain Tokens” means any virtual currency, token, or other unit of account or medium of exchange that is implemented exclusively or primarily on a Blockchain System, regardless of whether transferable, non-transferable, fungible or non-fungible.",
+      "5.8 “Consensus Attack” means an attack that: (A) is undertaken by or on behalf of a person or group that controls a preponderance of the means of block production on the Designated Blockchain System or Ethereum; and (B) has the actual or intended effect of: (1) reversing any transaction made to or by any Designated Smart Contract, including any “double spend” attack having or intended to have such effect; or (2) preventing inclusion in blocks or Confirmation of any transaction made to or by any Designated Smart Contract, including any “censorship attack,” “transaction withholding attack” or “block withholding attack” having or intended to have such effect.",
+      "5.9 “Designated Blockchain System” means the Blockchain System selected by the Parties for executing and performing this Agreement and the Security(ies) Purchase. Such Blockchain System shall include the relevant Round Manager Smart Contract selected by the Parties for this Agreement and the Security(ies) Purchase, and may be Ethereum or an Ethereum “layer-2”/“L2” such as Arbitrum, Base, Optimism, or ZKsync.",
+      "5.10 “Designated Smart Contracts” means the Round Manager Smart Contract, Agreement Registry Smart Contract and any other Smart Contracts constituting an instance of all or any portion of the MetaLeX Protocol that are used in connection with the execution, delivery, or performance of this Agreement or the transactions contemplated by this Agreement.",
+      "5.11 “Dispute” means any dispute, suit, action or other Legal Proceeding arising out of or based upon this Agreement or the matters contemplated by this Agreement.",
+      "5.12 “Dispute Resolution Method” means:",
+      {
+        "text": "(a) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) is “bindingArbitration”, the dispute resolution procedures set forth on Exhibit B;",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          },
+          {
+            "start": 93,
+            "key": "arbitration"
+          }
+        ]
+      },
+      {
+        "text": "(b) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) is “courtResolution”, the dispute resolution procedures set forth on Exhibit C; and",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          },
+          {
+            "start": 93,
+            "key": "court"
+          }
+        ]
+      },
+      {
+        "text": "(c) if the value of the disputeResolutionMethod variable referred to in Section 5.2(a)(v) sets forth or refers to another dispute resolution procedure, such other dispute resolution procedure.",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeLegacy"
+          }
+        ]
+      },
+      "5.13 “Ethereum” means, at any time, the canonical Blockchain System of the Ethereum Mainnet ‘mainnet’, as recognized by at least a majority of the validators running correct versions of the go- Ethereum client (‘geth’) then being operated in good faith in the ordinary course of the network.",
+      "5.14 “Legal Proceeding” means any private or governmental action, suit, litigation, arbitration, claim, proceeding (including any civil, criminal, administrative, investigative or appellate proceeding), hearing, inquiry, audit, examination or investigation commenced, brought, conducted or heard by or before, or otherwise involving, any court or other governmental entity or any arbitrator or arbitration panel.",
+      "5.15 “Legal Requirement” means any federal, state, local, municipal, foreign or other law, statute, legislation, constitution, principle of common law, resolution, ordinance, code, edict, decree, proclamation, treaty, convention, rule, regulation, ruling, directive, pronouncement, requirement, specification, determination, decision, opinion or interpretation issued, enacted, adopted, passed, approved, promulgated, made, implemented or otherwise put into effect by or under the authority of any governmental body.",
+      "5.16 “MetaLeX” means MetaLeX Labs, Inc., a Delaware corporation.",
+      {
+        "text": "5.17 “MetaLeX Protocol” means the Smart Contract and Blockchain Systems source code at https://github.com/MetaLex-Tech and its repositories.",
+        "references": [
+          {
+            "start": 87,
+            "key": "protocol"
+          }
+        ]
+      },
+      {
+        "text": "5.18 “MetaLeX Web App” means https://www.metalex.tech/, https://www.app.metalex.tech/ and all subpages.",
+        "references": [
+          {
+            "start": 29,
+            "key": "site"
+          },
+          {
+            "start": 56,
+            "key": "app"
+          }
+        ]
+      },
+      {
+        "text": "5.19 “MetaLeX Web App Terms of Service” means the most current version of the terms of service of the MetaLeX Web App, typically published at https://github.com/MetaLex- Tech/publicDocs/tree/main/MetaLeX%20Legal%20Docs as well as on the MetaLeX Web App.",
+        "references": [
+          {
+            "start": 142,
+            "key": "wrappedLegal"
+          }
+        ]
+      },
+      "5.20 “Order” means any restraining order, preliminary or permanent injunction, stay or other order, writ, injunction, judgment or decree that either: (a) is issued by a court of competent jurisdiction, or (b) arises by operation of applicable law as if issued by a court of competent jurisdiction, including, in the case of clause ‘(b)’ an automatic stay imposed by applicable law upon the filing of a petition for bankruptcy.",
+      "5.21 “Parties” means the Company and the Investor.",
+      {
+        "text": "5.22 “Round Manager Smart Contract” means the instance of RoundManager.sol deployed by or on behalf of the Company.",
+        "references": [
+          {
+            "start": 58,
+            "key": "roundManager"
+          }
+        ]
+      },
+      "5.23 “Security(ies) Purchase” has the meaning set forth in Section 1.1.",
+      "5.24 “Smart Contract” means any executable bytecode (commonly known as ‘smart contracts’) deployed to a Blockchain System for operation by node operators running validators, sequencers or similar network operators on such Blockchain System."
+    ]
+  },
+  "standard": {
+    "adoption": [
+      "5.1 “Adoption Procedures” means that this Agreement has been entered into by or on behalf of the Parties, as follows:",
+      {
+        "text": "(a) the Company, by calling or causing to be called the proposeAndSignDeal() or proposeDeal() function of the Deal Manager Smart Contract or the allocate() function of the Round Manager Smart Contract, in each case, with reference to the Agreement Template, has created or caused to be created a data structure representing and setting forth the details of this Agreement (the “Registered Deal Data”) in the Agreement Registry Smart Contract, and the Agreement Registry Smart Contract has stored a unique agreementId associated with that data structure (such uniquely identifiable data structure, the “Registered Deal”);",
+        "references": [
+          {
+            "start": 56,
+            "key": "proposal"
+          },
+          {
+            "start": 145,
+            "key": "allocate"
+          },
+          {
+            "start": 496,
+            "key": "agreementId"
+          }
+        ]
+      },
+      {
+        "text": "(b) the Company has electronically signed this Agreement with the Company’s private key by calling or causing to be called the signContractWithEscrow() function of the Round Manager Smart Contract, in each case, with reference to the Agreement Template, Registered Deal, and Registered Deal Data;",
+        "references": [
+          {
+            "start": 127,
+            "key": "escrowSignature"
+          }
+        ]
+      },
+      {
+        "text": "(c) the Investor has called or caused to be called the signAndFinalizeDeal() function of the Deal Manager Smart Contract or the submitEOI() function of the Round Manager Smart Contract and has added or caused to be added to the Registered Deal Data any necessary details regarding the Investor that are required by the Agreement Template that were not previously supplied by the Company; and",
+        "references": [
+          {
+            "start": 55,
+            "key": "settle"
+          },
+          {
+            "start": 128,
+            "key": "interest"
+          }
+        ]
+      },
+      {
+        "text": "(d) the Investor has electronically signed this Agreement with the Investor’s private key by calling or causing to be called the signContractFor() function of the Deal Manager Smart Contract or the Round Manager Smart Contract with reference to the Agreement Template, Registered Deal, and Registered Deal Data.",
+        "references": [
+          {
+            "start": 129,
+            "key": "partySignature"
+          }
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "text": "5.3 “Agreement Registry Smart Contract” means the official MetaLeX deployment of CyberAgreementRegistry.sol on the Designated Blockchain System, being the Smart Contract at address 0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134 on the Designated Blockchain System.",
+        "references": [
+          {
+            "start": 81,
+            "key": "registryContract"
+          }
+        ]
+      },
+      {
+        "text": "5.4 “Agreement Template” means a data structure stored in the Agreement Registry Smart Contract setting forth (as its legalContractUri string variable) an IPFS URI of this Agreement (the “Legal Template”), a template ID for unique identification of the Legal Template, and (as its globalFields variable and partyFields variables) a specification of the types of data (such as party names) needed to fill in the details of the Legal Template in order to create a legal agreement between particular parties.",
+        "references": [
+          {
+            "start": 111,
+            "key": "paperField"
+          },
+          {
+            "start": 152,
+            "key": "paperLink"
+          },
+          {
+            "start": 206,
+            "key": "templateId"
+          },
+          {
+            "start": 274,
+            "key": "schemas"
+          }
+        ]
+      },
+      "5.5 “Blockchain” means a distributed data structure consisting of hashlinked sets (‘blocks’) of transactions that is directly or indirectly produced, maintained and/or secured by the automated consensus of a network of independent nodes operating a byzantine-fault-tolerant protocol.",
+      "5.6 “Blockchain System” means the combination of:",
+      "(a) a Blockchain; and",
+      "(b) a network of one or more devices operating software clients or software applications that jointly or individually store, validate, process transactions with respect to, update, resolve forks with respect to or otherwise maintain, validate, read from, store data with respect to, create public proofs with respect to, or write to such Blockchain.",
+      "5.7 “Blockchain Tokens” means any virtual currency, token, or other unit of account or medium of exchange that is implemented exclusively or primarily on a Blockchain System, regardless of whether transferable, non-transferable, fungible or non-fungible.",
+      "5.8 “Consensus Attack” means an attack that: (A) is undertaken by or on behalf of a person or group that controls a preponderance of the means of block production on the Designated Blockchain System or Ethereum; and (B) has the actual or intended effect of: (1) reversing any transaction made to or by any Designated Smart Contract, including any “double spend” attack having or intended to have such effect; or (2) preventing inclusion in blocks or Confirmation of any transaction made to or by any Designated Smart Contract, including any “censorship attack,” “transaction withholding attack” or “block withholding attack” having or intended to have such effect.",
+      {
+        "text": "5.9 “Deal Manager Smart Contract” means the instance of DealManager.sol deployed by or on behalf of the Company.",
+        "references": [
+          {
+            "start": 56,
+            "key": "dealManager"
+          }
+        ]
+      },
+      "5.10 “Designated Blockchain System” means the Blockchain System selected by the Parties for executing and performing this Agreement and the Security(ies) Purchase. Such Blockchain System shall include the relevant Deal Manager Smart Contract or Round Manager Smart Contract selected by the Parties for this Agreement and the Security(ies) Purchase, and may be Ethereum or an Ethereum “layer-2”/“L2” such as Arbitrum, Base, Optimism, or ZKsync.",
+      "5.11 “Designated Smart Contracts” means the Deal Manager Smart Contract or Round Manager Smart Contract, Agreement Registry Smart Contract and any other Smart Contracts constituting an instance of all or any portion of the MetaLeX Protocol that are used in connection with the execution, delivery, or performance of this Agreement or the transactions contemplated by this Agreement.",
+      "5.12 “Dispute” means any dispute, suit, action or other Legal Proceeding arising out of or based upon this Agreement or the matters contemplated by this Agreement.",
+      "5.13 “Dispute Resolution Method” means:",
+      {
+        "text": "(a) if the value of the disputeResolution field referred to in Section 5.2(a)(v) is “bindingArbitration”, the dispute resolution procedures set forth on Exhibit B;",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeCurrent"
+          },
+          {
+            "start": 84,
+            "key": "arbitration"
+          }
+        ]
+      },
+      {
+        "text": "(b) if the value of the disputeResolution field referred to in Section 5.2(a)(v) is “courtResolution”, the dispute resolution procedures set forth on Exhibit C; and",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeCurrent"
+          },
+          {
+            "start": 84,
+            "key": "court"
+          }
+        ]
+      },
+      {
+        "text": "(c) if the value of the disputeResolution field referred to in Section 5.2(a)(v) sets forth or refers to another dispute resolution procedure, such other dispute resolution procedure.",
+        "references": [
+          {
+            "start": 7,
+            "key": "disputeCurrent"
+          }
+        ]
+      },
+      "5.14 “Ethereum” means, at any time, the canonical Blockchain System of the Ethereum Mainnet ‘mainnet’, as recognized by at least a majority of the validators running correct versions of the go- Ethereum client (‘geth’) then being operated in good faith in the ordinary course of the network.",
+      "5.15 “Legal Proceeding” means any private or governmental action, suit, litigation, arbitration, claim, proceeding (including any civil, criminal, administrative, investigative or appellate proceeding), hearing, inquiry, audit, examination or investigation commenced, brought, conducted or heard by or before, or otherwise involving, any court or other governmental entity or any arbitrator or arbitration panel.",
+      "5.16 “Legal Requirement” means any federal, state, local, municipal, foreign or other law, statute, legislation, constitution, principle of common law, resolution, ordinance, code, edict, decree, proclamation, treaty, convention, rule, regulation, ruling, directive, pronouncement, requirement, specification, determination, decision, opinion or interpretation issued, enacted, adopted, passed, approved, promulgated, made, implemented or otherwise put into effect by or under the authority of any governmental body.",
+      "5.17 “MetaLeX” means MetaLeX Labs, Inc., a Delaware corporation.",
+      {
+        "text": "5.18 “MetaLeX Protocol” means the Smart Contract and Blockchain Systems source code at https://github.com/MetaLex-Tech and its repositories.",
+        "references": [
+          {
+            "start": 87,
+            "key": "protocol"
+          }
+        ]
+      },
+      {
+        "text": "5.19 “MetaLeX Web App” means https://www.metalex.tech/, https://www.app.metalex.tech/ and all subpages.",
+        "references": [
+          {
+            "start": 29,
+            "key": "site"
+          },
+          {
+            "start": 56,
+            "key": "app"
+          }
+        ]
+      },
+      {
+        "text": "5.20 “MetaLeX Web App Terms of Service” means the most current version of the terms of service of the MetaLeX Web App, typically published at https://github.com/MetaLex-Tech/publicDocs/tree/main/MetaLeX%20Legal%20Docs as well as on the MetaLeX Web App.",
+        "references": [
+          {
+            "start": 142,
+            "key": "legal"
+          }
+        ]
+      },
+      "5.21 “Order” means any restraining order, preliminary or permanent injunction, stay or other order, writ, injunction, judgment or decree that either: (a) is issued by a court of competent jurisdiction, or (b) arises by operation of applicable law as if issued by a court of competent jurisdiction, including, in the case of clause ‘(b)’ an automatic stay imposed by applicable law upon the filing of a petition for bankruptcy.",
+      "5.22 “Parties” means the Company and the Investor.",
+      {
+        "text": "5.23 “Round Manager Smart Contract” means the instance of RoundManager.sol deployed by or on behalf of the Company.",
+        "references": [
+          {
+            "start": 58,
+            "key": "roundManager"
+          }
+        ]
+      },
+      "5.24 “Security(ies) Purchase” has the meaning set forth in Section 1.1.",
+      "5.25 “Smart Contract” means any executable bytecode (commonly known as ‘smart contracts’) deployed to a Blockchain System for operation by node operators running validators, sequencers or similar network operators on such Blockchain System."
+    ]
+  }
+}

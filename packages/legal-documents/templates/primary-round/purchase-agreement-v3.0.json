@@ -1,0 +1,1384 @@
+{
+  "edition": "3.0",
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "CYBER-SECURITIES PURCHASE AGREEMENT"
+    },
+    {
+      "kind": "subtitle",
+      "text": "(simultaneous sign/close)"
+    },
+    {
+      "kind": "subtitle",
+      "text": "V3.0"
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "This Cyber-Securities Purchase Agreement (this “",
+        {
+          "defined": "Agreement"
+        },
+        "”) is being entered into by the Company and the Investor (together, the “",
+        {
+          "defined": "Parties"
+        },
+        "” and each a “",
+        {
+          "defined": "Party"
+        },
+        "”) with the intention of completing a potential Security(ies) Purchase wherein the Investor will purchase from the Company the security or securities of the Company set forth on Exhibit A (the “",
+        {
+          "defined": "Security(ies)"
+        },
+        "”) for the Purchase Amount, paid by the Investor in Blockchain Tokens, with the Security(ies) being represented by one or more non-fungible Blockchain Tokens (each, a “",
+        {
+          "defined": "Ledger Entry Token"
+        },
+        "”) to be issued to the Investor on the Designated Blockchain System. Each Ledger Entry Token is uniquely associated with the entry in the Company’s official ledger records for the Security(ies) it represents, as provided in the applicable instrument attached hereto."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "Certain capitalized terms used in this Agreement are defined in Section 5."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Agreement Template for this Agreement, and certain of the Deal Management Technologies assisting with the execution and delivery of this Agreement and the consummation of the Security(ies) Purchase, were authored and deployed by MetaLeX. MetaLeX is not a Party and is not the issuer, seller, broker, dealer, underwriter, agent, fiduciary or counterparty in respect of the Security(ies). By entering into or using this Agreement or any of the Deal Management Technologies, you also acknowledge and agree to the MetaLeX Terms, License and Disclaimers set forth on Exhibit D. Additionally, if you are using the MetaLeX Web App in connection with the foregoing, you agree to the MetaLeX Web App Terms of Service."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "1",
+      "title": "Security(ies) Purchase."
+    },
+    {
+      "kind": "section",
+      "number": "1.1",
+      "caption": "Security(ies) Purchase Terms.",
+      "text": [
+        "The Company hereby sells and issues the Security(ies) (represented as one or more Ledger Entry Tokens on the Designated Blockchain System) to the Investor, and the Investor hereby purchases the Security(ies) by paying the Purchase Amount (represented as certain Blockchain Tokens on the Designated Blockchain System (the “",
+        {
+          "defined": "Purchase Amount Tokens"
+        },
+        "”)) to the Company (such sale, issuance, and purchase, the “",
+        {
+          "defined": "Security(ies) Purchase"
+        },
+        "”)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.2",
+      "caption": "Effectiveness; Rounds."
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "Except for Section 1.3, this Agreement takes effect at the Closing and is effective as of the Closing Time. Section 1.3, and Sections 4.1 and 4.2 as they apply to Section 1.3, bind each Party from the time that Party signs this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "If the Registered Deal is created under a Round, the Company acknowledges and agrees that the signature of the terms of that Round by or on behalf of the Company is the Company’s signature of this Agreement, given as of the creation of the Registered Deal, and that the Round Manager Smart Contract records that signature in the Registered Deal on the Company’s behalf."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "Each Party acknowledges and agrees that the other Party supplied the Registered Deal Data recorded for the other Party, and accepts that data as recorded."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.3",
+      "caption": "Escrow."
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "Each Party acknowledges and agrees that, until the Closing, the Blockchain Tokens that Party deposits with the Deal Manager Smart Contract or the Round Manager Smart Contract remain that Party’s property and the Security(ies) are not issued."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "Each Party is entitled to the return of the Blockchain Tokens it deposited if, before the Closing, (i) the Expiry Time passes, (ii) the Company rejects the Registered Deal or (iii) the Parties cancel the Registered Deal."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "The Investor shall not withdraw its signature of this Agreement or the Blockchain Tokens it deposited before the Expiry Time."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(d)",
+      "level": 2,
+      "text": [
+        "The Company may reject the Registered Deal at any time before the Closing."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "1.4",
+      "caption": "Platform Fee.",
+      "text": [
+        "The Company hereby directs the Deal Manager Smart Contract or the Round Manager Smart Contract to pay the Platform Fee to MetaLeX at the Closing out of the Purchase Amount Tokens. Each Party acknowledges and agrees that the Platform Fee does not reduce the Purchase Amount."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "2",
+      "title": "Representations/Warranties."
+    },
+    {
+      "kind": "paragraph",
+      "level": 1,
+      "text": [
+        "Each Party hereby represents and warrants, to and for the benefit of the other Party and MetaLeX (as third-party beneficiary of this Section 2), as follows:"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.1",
+      "caption": "Security(ies) Representations/Warranties.",
+      "text": [
+        "Each Party hereby makes the representations and warranties set forth in the Security(ies) that are applicable to such Party (based on whether such Party is the Investor or the Company), as if set forth herein."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.2",
+      "caption": "Authorization."
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "If such Party is an entity, all actions necessary to be taken by such Party’s directors, managers, officers, members, stockholders, shareholders, debtholders, other holders of equity or debt securities, and other persons with a direct or indirect authority over or economic, beneficial or voting interest in such Party in order to authorize such Party to enter into, and perform such Party’s obligations under, this Agreement have been taken and such Party has full power and authority to enter into this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "If such Party is a natural person, such Party is fully authorized to enter into this Agreement on such Party’s own behalf, has the legal capacity to do so, is of the legal age of majority in the jurisdiction of their primary residence, and is of sound mind."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.3",
+      "caption": "Enforceability.",
+      "text": [
+        "This Agreement, when executed and delivered by such Party and the other Party, shall constitute a valid and legally binding obligation of such Party, enforceable against such Party in accordance with its terms, except as limited by: (a) applicable bankruptcy, insolvency, reorganization, moratorium, fraudulent conveyance, or other laws of general application relating to or affecting the enforcement of creditors’ rights generally or (b) laws relating to the availability of specific performance, injunctive relief, or other equitable remedies."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.4",
+      "caption": "Compliance with Other Agreements, Etc.",
+      "text": [
+        "The execution, delivery and performance of this Agreement and the consummation of the transactions contemplated by this Agreement by such Party will not result in a breach or violation of or default under, or otherwise be in conflict with, any instrument, judgment, order, writ, decree, contract or agreement to which such Party is a party or by which such Party or any of the Blockchain Tokens to be delivered by such Party pursuant to this Agreement are bound."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.5",
+      "caption": "Local Law Compliance.",
+      "text": [
+        "Such Party hereby represents that such Party’s execution, delivery and performance of this Agreement complies in all material respects with all laws applicable to such Party."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.6",
+      "caption": "Private Key Ownership.",
+      "text": [
+        "Based on the knowledge of such Party, such Party is the sole and exclusive holder, knower and owner of the private key(s) controlling all blockchain addresses of such Party referred to in or necessary for the performance of this Agreement and of the “seed(s)” used to generate the pairing of such private key(s) with such address(es)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.7",
+      "caption": "AML Compliance.",
+      "text": [
+        "Based on the knowledge of such Party, none of the Blockchain Tokens to be utilized by such Party in connection with this Agreement are derived from or related to any unlawful activities, including money laundering, terrorist financing or proliferation financing. Based on the knowledge of such Party, neither such Party nor any person for whom such Party is acting as agent or nominee in connection with the Security(ies) Purchase is the subject of (or is subject to) sanctions administered or enforced by any applicable intergovernmental organization or governmental authority, or is organized or residing in a country or territory that is the subject of country-wide or territory-wide sanctions administered or enforced by any applicable intergovernmental organization or governmental authority."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.8",
+      "caption": "Purchase Amount Tokens.",
+      "text": [
+        "The Investor represents and warrants to the Company that the Purchase Amount Tokens are solely owned by and constitute the property of the Investor, free and clear of all liens, claims, encumbrances, and transfer restrictions."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.9",
+      "caption": "Recorded Data.",
+      "text": [
+        "The Notice Details of such Party are accurate and, if such Party is the Investor, the Registered Deal Data that identifies the Investor is accurate."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2.10",
+      "caption": "No Other Representations.",
+      "text": [
+        "In entering into and performing its obligations under this Agreement, such Party is not relying on any statement, representation or warranty, or omission of any statement, representation or warranty (whether express or implied, or arising by operation of any law, principle of equity or statute, or otherwise), other than the representations and warranties of the other Party expressly set forth in this Section 2. Except to the extent solely based on a breach of the representations and warranties of the other Party expressly set forth in this Section 2 made within the applicable statute of limitations, the other Party will have no liability or other obligation to such Party resulting from any statement, information, representation or warranty, or omission of any statement, information, representation or warranty (whether express or implied, or arising by operation of any law, principle of equity or statute, or otherwise) given to or made to such Party in connection with or relating directly or indirectly to the subject matter of this Agreement."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "3",
+      "title": "Agreements Regarding Use of the Deal Management Technologies."
+    },
+    {
+      "kind": "section",
+      "number": "3.1",
+      "caption": "Agreement to Use and Presumption of Correctness of Deal Management Technologies.",
+      "text": [
+        "By entering into this Agreement, the Parties are agreeing to automate certain aspects of the execution, delivery, and performance of this Agreement and the Security(ies) by means of the Blockchain Systems, Blockchain Tokens, and Smart Contracts referred to in this Agreement (the “",
+        {
+          "defined": "Deal Management Technologies"
+        },
+        "”). To best secure the benefits of the Deal Management Technologies (including increased efficiency, reduced counterparty performance risk, transparency, reduction of transaction costs, and finality), the Parties hereby agree that in any Dispute, the results of operation of the Deal Management Technologies shall be presumed to be consistent with this Agreement and the Security(ies), to reflect the understanding and intentions of the Parties, and to be final, binding and determinative on the Parties, except to the extent materially adversely affected by any of the following events occurring or being reasonably expected to occur (each, a “",
+        {
+          "defined": "Material Adverse Exception Event"
+        },
+        "”):"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "a Consensus Attack adversely affecting the results or operations of such Designated Smart Contract;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "a change to the consensus rules of the Designated Blockchain System or Ethereum that could reasonably be expected to adversely affect the results or operations of such Designated Smart Contract or could reasonably be expected to result in a “contentious hard fork” (as such term is commonly understood and used by software engineers expert in developing blockchain protocol software clients) of the Designated Blockchain System or Ethereum;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "a “reorganization” (as such term is commonly understood and used by software engineers expert in developing blockchain protocol software clients) of the Designated Blockchain System or Ethereum that could reasonably be expected to adversely affect the results or operations of such Designated Smart Contract;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(d)",
+      "level": 2,
+      "text": [
+        "such Designated Smart Contract having become inoperable, inaccessible or unusable, or any Blockchain Tokens under the control of such Designated Smart Contract having become permanently “frozen,” “stuck” or non-transferable (where such a condition shall be deemed “permanent” if such condition would persist except in the event of a change to the consensus rules of the Designated Blockchain System or Ethereum that is not reasonably expected to occur in the near future), including as the result of any code library or repository incorporated by reference into such Designated Smart Contract or any other smart contract or oracle on which such Designated Smart Contract depends in whole or in part having become inoperable, inaccessible or unusable or having itself suffered a Material Adverse Exception Event, ",
+        {
+          "italic": "mutatis mutandis"
+        },
+        ";"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(e)",
+      "level": 2,
+      "text": [
+        "a material and adverse effect on the use, functionality or performance of such Designated Smart Contract as the result of a clear and manifest bug, defect or error in such Designated Smart Contract, as evidenced by the failure of such Designated Smart Contract to function in accordance with provisions of this Agreement expressly pertaining to such Designated Smart Contract or by documentation or other evidence prepared contemporaneously with the Designated Smart Contract source code demonstrating that the intended functioning of such Designated Smart Contract differs materially from the actual functioning as a result of such bug, defect or error;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(f)",
+      "level": 2,
+      "text": [
+        "a person other than an intended counterparty participating in the Adoption Procedures or obtaining the Purchase Amount Tokens or the Ledger Entry Token(s) in a manner that enables them to participate in the transactions contemplated by this Agreement, including by misappropriating any secret that the Company set to restrict who may sign this Agreement as the Investor, impersonating an intended counterparty or otherwise providing false information during the Adoption Procedures, or depositing Blockchain Tokens into (or under the control of) the Deal Manager Smart Contract or Round Manager Smart Contract ahead of an intended counterparty;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(g)",
+      "level": 2,
+      "text": [
+        "such Designated Smart Contract or any of the Blockchain Tokens controlled by such Designated Smart Contract becomes subject to an Order or applicable Legal Requirement that permanently or temporarily prohibits or restrains such Designated Smart Contract (or that, if such Designated Smart Contract were a person, would prohibit or restrain such Designated Smart Contract) from executing any function or operation it would otherwise reasonably be expected to execute or permanently or temporarily orders or directs such Designated Smart Contract (or that, if such Designated Smart Contract were a person, would order or direct such Designated Smart Contract) to take an action or bring about a circumstance it would otherwise not reasonably be expected to take or bring about; or"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(h)",
+      "level": 2,
+      "text": [
+        "either Party becomes subject to an Order or applicable Legal Requirement requiring such Party to cause such Designated Smart Contract to take or refrain from taking any action or requiring such Party to take or refrain from taking any action with respect to any of the Blockchain Tokens of such Party that are subject to this Agreement, in each case, which it is not within the power of such Party to comply with in light of the nature of the Designated Smart Contracts; ",
+        {
+          "italic": "provided, however,"
+        },
+        " that to trigger this clause ‘(h)’ pursuant to an applicable Legal Requirement, a Party must obtain, and share with the other Party, from a reputable law firm of 15 lawyers or more in the jurisdiction of the relevant Legal Requirement a written legal opinion to the effect that both: (i) such Legal Requirement applies; and (ii) such Legal Requirement requires the specified action or inaction."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.2",
+      "caption": "Handling of Material Adverse Exception Events."
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "Exception Notice. If either Party becomes aware that there is a Material Adverse Exception Event, such Party (the “",
+        {
+          "defined": "Sending Party"
+        },
+        "”) shall deliver or cause to be delivered to the other Party (the “",
+        {
+          "defined": "Receiving Party"
+        },
+        "”) a written notice (an “",
+        {
+          "defined": "Exception Notice"
+        },
+        "”):"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(i)",
+      "level": 3,
+      "text": [
+        "certifying that the Sending Party believes in good faith that there is or has been a Material Adverse Exception Event;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(ii)",
+      "level": 3,
+      "text": [
+        "describing in reasonable detail the events, facts, circumstances and reasons forming the basis of such belief;"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(iii)",
+      "level": 3,
+      "text": [
+        "if so desired by the Sending Party, describing in reasonable detail a proposal by the Sending Party of the actions to be taken, the agreements to be entered into, and the remedies to be sought by the Parties in response to the Material Adverse Exception Event (an “",
+        {
+          "defined": "Exception Handling Proposal"
+        },
+        "”); and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(iv)",
+      "level": 3,
+      "text": [
+        "including copies of any written evidence or other material written information, and summaries of any other evidence, relevant to, and material for the consideration of, the Material Adverse Exception Event and the other matters referred to in the Exception Notice."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "Exception Standstill. During the period starting on the date of delivery of an Exception Notice and ending at the time an Exception Handling Determination is made (the “",
+        {
+          "defined": "Standstill Period"
+        },
+        "”), the Parties shall: (i) safeguard, set aside and hold in trust for the Parties any Blockchain Tokens that may have been received as a result of the Material Adverse Exception Event as described in the Exception Notice; and (ii) refrain from using the Deal Management Technologies in a manner that would reasonably be expected to be affected by, or would further the effects of or fail to mitigate the damages caused by, the Material Adverse Exception Event as described in the Exception Notice."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "Determination of Exception Handling. The term “",
+        {
+          "defined": "Exception Handling Determination"
+        },
+        "” means a determination by either: (i) mutual written consent signed by the Parties; or (ii) the final resolution of a Dispute in accordance with Section 4.2, as to: (A) the existence or non-existence of a Material Adverse Exception Event and (B) if a Material Adverse Exception Event has been determined to exist, the actions to be taken, the agreements to be entered into, and the remedies to be sought in response thereto. Each of the Parties shall act in accordance with the Exception Handling Determination. If any amendment to this Agreement is required by the Exception Handling Determination, the Parties shall promptly engage legal counsel to draft such amendment for execution by the Parties."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3.3",
+      "caption": "Key Management.",
+      "text": [
+        "Each Party is responsible for maintaining access to and securing against access by third parties any ‘wallet’ or private keys to be used by such Party in connection with this Agreement and the transactions contemplated thereby, including the use of such private keys to sign this Agreement and to execute transactions on the applicable Deal Management Technologies as may be required under this Agreement. Each Party assumes all risk of loss of access to or theft, misappropriation, unauthorized access or other exploitation of the foregoing by third parties. Each Party hereby acknowledges and accepts that if the foregoing occurs, the Security(ies) Purchase may nevertheless be executed and such Party may nevertheless receive Blockchain Tokens at the address controlled by such private keys and be unable to transact in such Blockchain Tokens or may have such Blockchain Tokens misappropriated, or may otherwise suffer damages in connection with this Agreement and the transactions contemplated hereby, and each Party hereby assumes all such risks and waives and releases all rights and remedies against the other Party, and MetaLeX, that may otherwise exist in connection with such losses."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "4",
+      "title": "Miscellaneous."
+    },
+    {
+      "kind": "section",
+      "number": "4.1",
+      "caption": "Governing Law.",
+      "text": [
+        "This Agreement shall be governed by and construed under the internal laws of the Governing Jurisdiction, regardless of the laws that might otherwise govern under applicable principles of conflicts of laws."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.2",
+      "caption": "Dispute Resolution.",
+      "text": [
+        "All Disputes shall be resolved in accordance with the Dispute Resolution Method."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.3",
+      "caption": "Notices.",
+      "text": [
+        "All notices and other communications required or permitted pursuant to this Agreement shall be in writing and shall be deemed effectively given upon the earlier of: (i) personal delivery to the Party to be notified; or (ii) the third business day after being sent, if sent in accordance with the Notice Details of the Party to be notified and the sending Party preserves clear and convincing evidence (such as a certified mail receipt, if the Notice Details included a physical mailing address that was used for the notice, or such as timestamped data records if the Notice Details included an email or digital messaging address that was used for the notice)."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "Blockchain Notices. Each current holder bound by this instrument in respect of any security, contractual investment right or related scrip (a “",
+        {
+          "defined": "Notice Recipient"
+        },
+        "”) hereby consents to receiving notices and other communications concerning such security, right or scrip at any blockchain address at which a ledger entry token or related scrip token associated with that Notice Recipient’s interest is held directly by that Notice Recipient. This consent applies to the current holding address from time to time. For custodial holdings, notices directed to an address shall instead be sent to the Notice Recipient’s separate notice contact designated under the foregoing notice provision."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "The Company may give such notice through a transaction or other electronic communication directed to the applicable address that identifies the Company or its authorized agent as the sender and contains either the notice itself or a persistent link to the notice. The notice and any accompanying documents must be accessible to the Notice Recipient in a form that can be retained, retrieved, reviewed and reproduced. The Company may also give notice by posting the notice, or a persistent link to it, in metadata uniquely associated with the applicable ledger entry token or related scrip token, without a separate communication to the holding address."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "A notice complying with this provision is deemed effectively given upon the earlier of actual receipt or the third business day after both (i) the communication has been successfully delivered or, in the case of notice through metadata, the posting has been made, and (ii) the notice and accompanying documents have become accessible as described above. The Notice Recipient shall monitor the applicable addresses or arrange for them to be monitored on its behalf. A subsequent transfer of a token does not invalidate a notice already effectively given."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 2,
+      "text": [
+        "This provision supplements other permitted methods of notice. It does not change ownership of any security or investment right, confer additional rights on a scrip holder, or alter any applicable record date. Mandatory requirements of applicable law governing notice, consent, revocation of consent and failed delivery remain applicable."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.4",
+      "caption": "Amendment; Waiver.",
+      "text": [
+        "This Agreement may be amended and provisions may be waived (either generally or in a particular instance and either retroactively or prospectively), only with the written consent of both of the Parties, including as stated in Section 3.2(c) herein. No waiver of any provision hereunder shall be deemed a waiver of any subsequent breach or default of the same or any other provision of this Agreement, unless so stated in writing by the waiving Party."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.5",
+      "caption": "Severability.",
+      "text": [
+        "Any term or provision of this Agreement that is found invalid or unenforceable in any situation in any jurisdiction shall not affect the validity or enforceability of the remaining terms and provisions hereof or the validity or enforceability of the offending term or provision in any other situation or in any other jurisdiction. If a final judgment of a court of competent jurisdiction declares that any term or provision hereof is invalid or unenforceable, the Parties agree that the court making such determination shall have the power to limit such term or provision, to delete specific words or phrases, or to replace any invalid or unenforceable term or provision with a term or provision that is valid and enforceable and that comes closest to expressing the intention of the invalid or unenforceable term or provision, and this Agreement shall be enforceable as so modified. In the event such court does not exercise the power granted to it in the prior sentence, the Parties agree to replace such invalid or unenforceable term or provision with a valid and enforceable term or provision that will achieve, to the extent possible, the economic, business and other purposes of such invalid or unenforceable term or provision."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.6",
+      "caption": "Entire Agreement.",
+      "text": [
+        "This Agreement, together with the other written agreements expressly referred to herein (including the Security(ies)), constitutes the entire agreement and understanding of the Parties with respect to the subject matter hereof, and supersedes any and all prior negotiations, correspondence, representations, warranties, agreements, understandings, duties or obligations between or involving the Parties with respect to the subject matter hereof."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.7",
+      "caption": "Further Assurances.",
+      "text": [
+        "At any time or from time to time after the Security(ies) Purchase, the Parties shall cooperate with one another, and, at the other’s request, each Party shall execute and deliver any further instruments or documents and take all such further actions as such other Party may reasonably request in order to carry out the intent of this Agreement."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.8",
+      "caption": "Delays or Omissions.",
+      "text": [
+        "No delay or omission to exercise any right, power, or remedy accruing to any Party under this Agreement, upon any breach or default of any other Party under this Agreement, shall impair any such right, power, or remedy of such non-breaching or non-defaulting Party, nor shall it be construed to be a waiver of or acquiescence to any such breach or default, or to any similar breach or default thereafter occurring, nor shall any waiver of any single breach or default be deemed a waiver of any other breach or default theretofore or thereafter occurring. Any waiver, permit, consent or approval of any kind or character on the part of any Party of any breach or default under this Agreement, or any waiver on the part of any Party of any provisions or conditions of this Agreement, must be in writing and shall be effective only to the extent specifically set forth in such writing. All remedies, whether under this Agreement or by law or otherwise afforded to any Party, shall be cumulative and not alternative."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.9",
+      "caption": "Signature; Counterparts.",
+      "text": [
+        "This Agreement may be executed in any number of counterparts, each of which shall be deemed an original, but all of which together shall constitute one and the same instrument. Counterparts may be delivered via facsimile, electronic mail or other transmission method, including Blockchain Systems records of private key signatures, and any counterpart so delivered shall be deemed to have been duly and validly delivered and be valid and effective for all purposes, including that the Parties shall be entitled to rely on any such electronic signature for the purposes of any electronic signature laws of the Governing Jurisdiction."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.10",
+      "caption": "Successors and Assigns.",
+      "text": [
+        "The terms and conditions of this Agreement shall inure to the benefit of and be binding upon the respective successors and assigns of the Parties and express beneficiaries hereof. MetaLeX shall be a third-party beneficiary of the provisions of this Agreement that relate to MetaLeX, including the representations and warranties set forth in Section 2 and the provisions of Section 3 and Exhibit D."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4.11",
+      "caption": "Rules of Construction."
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": [
+        "Gender; Etc. For purposes of this Agreement, whenever the context requires: the singular number shall include the plural, and vice versa; the masculine gender shall include the feminine and neuter genders; the feminine gender shall include the masculine and neuter genders; and the neuter gender shall include the masculine and feminine genders."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "Ambiguities. The Parties hereto agree that any rule of construction to the effect that ambiguities are to be resolved against the drafting Party shall not be applied in the construction or interpretation of this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 2,
+      "text": [
+        "No Limitation. As used in this Agreement, the words “include,” “including,” “such as” and variations thereof, shall not be deemed to be terms of limitation, but rather shall be deemed to be followed by the words “without limitation.” The word “or” shall mean the ‘non-exclusive’ “or” (e.g., if x and y are propositions, then “x or y is true” will be true where x is true but y is false, y is true but x is false, and both x and y are true)."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(d)",
+      "level": 2,
+      "text": [
+        "References. Except as otherwise indicated, all references in this Agreement to “Sections,” “Schedules” and “Exhibits” are intended to refer to Sections of this Agreement and Schedules and Exhibits to this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(e)",
+      "level": 2,
+      "text": [
+        "Hereof. The terms “hereof,” “herein,” “hereunder,” “hereby” and “herewith” and words of similar import will, unless otherwise stated, be construed to refer to this Agreement as a whole and not to any particular provision of this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(f)",
+      "level": 2,
+      "text": [
+        "Captions/Headings. The captions, headings and similar labels contained in this Agreement are for convenience of reference only, shall not be deemed to be a part of this Agreement and shall not be referred to in connection with the construction or interpretation of this Agreement."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(g)",
+      "level": 2,
+      "text": [
+        "Person. The term “person” refers to any natural born or legal person, entity, governmental body or incorporated or unincorporated association, partnership or joint venture."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(h)",
+      "level": 2,
+      "text": [
+        "Blockchain Finalization. Wherever this Agreement calls for a certain action to be completed on the Designated Blockchain System, such action must be “Finalized” to have the intended legal effect hereunder. “",
+        {
+          "defined": "Finalized"
+        },
+        "” means, with respect to a transaction on the Designated Blockchain System, that the block containing the transaction is final under the protocol rules of the Designated Blockchain System and, if the Designated Blockchain System records its transaction data or state on Ethereum, that each block of Ethereum on which that finality depends is final under the protocol rules of Ethereum."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(i)",
+      "level": 2,
+      "text": [
+        "Smart Contract Deposits. References to depositing assets into or with or inside a Smart Contract or assets being held by a Smart Contract refer to the Parties directly or indirectly effecting transactions on a Blockchain System such that the Smart Contract in question has certain controls over the relevant asset (e.g., that transfers of such assets can then be effected by calling certain functions on such Smart Contract)."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(j)",
+      "level": 2,
+      "text": [
+        "Decimal Precision and Truncation. Amounts of Securities and U.S. dollar values in the smart contracts referred to herein are represented as uint256 integers with 18-decimal-place precision (10¹⁸), and an amount of a payment token is represented with that token’s own decimal precision and normalized to 18 decimals for calculation. Percentages, multipliers and rates are stored with 4-decimal-place precision (10⁴). Precision of mathematic operations will be normalized to 18 decimals of precision (10¹⁸) and any operations exceeding that will be truncated."
+      ]
+    },
+    {
+      "kind": "article",
+      "number": "5",
+      "title": "Defined Terms."
+    },
+    {
+      "kind": "section",
+      "number": "5.1",
+      "text": [
+        "“",
+        {
+          "defined": "Adoption Procedures"
+        },
+        "” means the following steps: (a) the creation of the Registered Deal; (b) the recording in the Registered Deal of each Party’s signature of this Agreement; and (c) the Closing."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.2",
+      "text": [
+        "“",
+        {
+          "defined": "Agreement Registry Smart Contract"
+        },
+        "” means ",
+        {
+          "registered": "the official MetaLeX deployment of CyberAgreementRegistry.sol on the Designated Blockchain System, being the Smart Contract at address 0xa9E808B8eCBB60Bb19abF026B5b863215BC4c134 on the Designated Blockchain System, or any successor Smart Contract to which MetaLeX migrates the records of that Smart Contract",
+          "reference": "registryContract"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.3",
+      "text": [
+        "“",
+        {
+          "defined": "Agreement Template"
+        },
+        "” means a data structure stored in the Agreement Registry Smart Contract setting forth (as its legalContractUri string variable) an IPFS URI of this Agreement (the “",
+        {
+          "defined": "Legal Template"
+        },
+        "”), a template ID for unique identification of the Legal Template, and (as its globalFields variable and partyFields variables) a specification of the types of data (such as party names) needed to fill in the details of the Legal Template in order to create a legal agreement between particular parties."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.4",
+      "text": [
+        "“",
+        {
+          "defined": "Blockchain"
+        },
+        "” means a distributed data structure consisting of hashlinked sets (‘blocks’) of transactions that is directly or indirectly produced, maintained or secured by the automated consensus of a network of independent nodes operating a byzantine-fault-tolerant protocol."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.5",
+      "text": [
+        "“",
+        {
+          "defined": "Blockchain System"
+        },
+        "” means the combination of:"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 2,
+      "text": ["a Blockchain; and"]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 2,
+      "text": [
+        "a network of one or more devices operating software clients or software applications that jointly or individually store, validate, process transactions with respect to, update, resolve forks with respect to or otherwise maintain, validate, read from, store data with respect to, create public proofs with respect to, or write to such Blockchain."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.6",
+      "text": [
+        "“",
+        {
+          "defined": "Blockchain Tokens"
+        },
+        "” means any virtual currency, token, or other unit of account or medium of exchange that is implemented exclusively or primarily on a Blockchain System, regardless of whether transferable, non-transferable, fungible or non-fungible."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.7",
+      "text": [
+        "“",
+        {
+          "defined": "Closing"
+        },
+        "” means ",
+        {
+          "registered": "the change of the Registered Deal to the state in which the isFinalized() function of the Agreement Registry Smart Contract returns true for the Registered Deal, once the transaction making that change is Finalized",
+          "reference": "dealFinalized"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.8",
+      "text": [
+        "“",
+        {
+          "defined": "Closing Time"
+        },
+        "” means ",
+        {
+          "registered": "the timestamp of the block of the Designated Blockchain System in which the change described in the definition of “Closing” is recorded",
+          "reference": "closingTime"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.9",
+      "text": [
+        "“",
+        {
+          "defined": "Company"
+        },
+        "” means ",
+        {
+          "registered": "the entity identified, as of the creation of the Registered Deal, by the values of the cyberCORPName, cyberCORPType and cyberCORPJurisdiction variables of the CyberCorp Smart Contract",
+          "reference": "companyIdentity"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.10",
+      "text": [
+        "“",
+        {
+          "defined": "Consensus Attack"
+        },
+        "” means an attack that: (A) is undertaken by or on behalf of a person or group that controls a preponderance of the means of block production on the Designated Blockchain System or Ethereum; and (B) has the actual or intended effect of: (1) reversing any transaction made to or by any Designated Smart Contract, including any “double spend” attack having or intended to have such effect; or (2) preventing inclusion in blocks or confirmation of any transaction made to or by any Designated Smart Contract, including any “censorship attack,” “transaction withholding attack” or “block withholding attack” having or intended to have such effect."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.11",
+      "text": [
+        "“",
+        {
+          "defined": "CyberCorp Smart Contract"
+        },
+        "” means ",
+        {
+          "registered": "the instance of CyberCorp.sol with which the Deal Manager Smart Contract or the Round Manager Smart Contract is associated",
+          "reference": "corpContract"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.12",
+      "text": [
+        "“",
+        {
+          "defined": "Deal Manager Smart Contract"
+        },
+        "” means ",
+        {
+          "registered": "the instance of DealManager.sol, if any, recorded in the Registered Deal as its finalizer",
+          "reference": "dealManager"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.13",
+      "text": [
+        "“",
+        {
+          "defined": "Designated Blockchain System"
+        },
+        "” means ",
+        {
+          "registered": "the Blockchain System on which the Registered Deal is recorded",
+          "reference": "chain"
+        },
+        ". The Designated Blockchain System may be Ethereum or an Ethereum “layer-2”/“L2” such as Arbitrum, Base, Optimism, or ZKsync."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.14",
+      "text": [
+        "“",
+        {
+          "defined": "Designated Smart Contracts"
+        },
+        "” means the Deal Manager Smart Contract or Round Manager Smart Contract, Agreement Registry Smart Contract and any other Smart Contracts constituting an instance of all or any portion of the MetaLeX Protocol that are used in connection with the execution, delivery, or performance of this Agreement or the transactions contemplated by this Agreement."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.15",
+      "text": [
+        "“",
+        {
+          "defined": "Dispute"
+        },
+        "” means any dispute, suit, action or other Legal Proceeding arising out of or based upon this Agreement or the matters contemplated by this Agreement."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.16",
+      "text": [
+        "“",
+        {
+          "defined": "Dispute Resolution Method"
+        },
+        "” means: ",
+        {
+          "registered": "(a) if the Dispute Resolution Selection is “Binding Arbitration” or “bindingArbitration”, the dispute resolution procedures set forth on Exhibit B; (b) if the Dispute Resolution Selection is “Court Resolution” or “courtResolution”, the dispute resolution procedures set forth on Exhibit C; and (c) if the Dispute Resolution Selection sets forth or refers to another dispute resolution procedure, such other dispute resolution procedure",
+          "reference": "disputeCurrent"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.17",
+      "text": [
+        "“",
+        {
+          "defined": "Dispute Resolution Selection"
+        },
+        "” means ",
+        {
+          "registered": "the value labeled “Dispute resolution method” in the legalDetails variable that the Company recorded for the Security(ies)",
+          "reference": "disputeSelection"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.18",
+      "text": [
+        "“",
+        {
+          "defined": "Ethereum"
+        },
+        "” means, at any time, the canonical Blockchain System of the Ethereum mainnet, as recognized by at least a majority, by stake, of the validators running client software that implements the Ethereum protocol rules then being operated in good faith in the ordinary course of the network."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.19",
+      "text": [
+        "“",
+        {
+          "defined": "Expiry Time"
+        },
+        "” means ",
+        {
+          "registered": "the expiry time, if any, recorded in the Registered Deal",
+          "reference": "expiryTime"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.20",
+      "text": [
+        "“",
+        {
+          "defined": "Finalized"
+        },
+        "” has the meaning set forth in Section 4.11(h)."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.21",
+      "text": [
+        "“",
+        {
+          "defined": "Governing Jurisdiction"
+        },
+        "” means ",
+        {
+          "registered": "the jurisdiction identified by the value labeled “Governing law” in the legalDetails variable that the Company recorded for the Security(ies)",
+          "reference": "securityLaw"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.22",
+      "text": [
+        "“",
+        {
+          "defined": "Investor"
+        },
+        "” means ",
+        {
+          "registered": "the person identified by the values of the Registered Deal Data recorded for the Investor corresponding to the name field and, if that person is an entity, the investorType and investorJurisdiction fields",
+          "reference": "investorIdentity"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.23",
+      "text": [
+        "“",
+        {
+          "defined": "Legal Proceeding"
+        },
+        "” means any private or governmental action, suit, litigation, arbitration, claim, proceeding (including any civil, criminal, administrative, investigative or appellate proceeding), hearing, inquiry, audit, examination or investigation commenced, brought, conducted or heard by or before, or otherwise involving, any court or other governmental entity or any arbitrator or arbitration panel."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.24",
+      "text": [
+        "“",
+        {
+          "defined": "Legal Requirement"
+        },
+        "” means any federal, state, local, municipal, foreign or other law, statute, legislation, constitution, principle of common law, resolution, ordinance, code, edict, decree, proclamation, treaty, convention, rule, regulation, ruling, directive, pronouncement, requirement, specification, determination, decision, opinion or interpretation issued, enacted, adopted, passed, approved, promulgated, made, implemented or otherwise put into effect by or under the authority of any governmental body."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.25",
+      "text": [
+        "“",
+        {
+          "defined": "MetaLeX"
+        },
+        "” means MetaLeX Labs, Inc., a Delaware corporation."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.26",
+      "text": [
+        "“",
+        {
+          "defined": "MetaLeX Protocol"
+        },
+        "” means the Smart Contract and Blockchain Systems source code at https://github.com/MetaLex-Tech and its repositories."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.27",
+      "text": [
+        "“",
+        {
+          "defined": "MetaLeX Web App"
+        },
+        "” means https://www.metalex.tech/, https://www.app.metalex.tech/ and all subpages."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.28",
+      "text": [
+        "“",
+        {
+          "defined": "MetaLeX Web App Terms of Service"
+        },
+        "” means the most current version of the terms of service of the MetaLeX Web App, typically published at https://github.com/MetaLex-Tech/publicDocs/tree/main/MetaLeX%20Legal%20Docs as well as on the MetaLeX Web App."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.29",
+      "text": [
+        "“",
+        {
+          "defined": "Notice Details"
+        },
+        "” means: (a) with respect to the Company, ",
+        {
+          "registered": "the contact details recorded in the cyberCORPContactDetails variable of the CyberCorp Smart Contract at the time the notice is given",
+          "reference": "companyContact"
+        },
+        "; and (b) with respect to the Investor, ",
+        {
+          "registered": "the value of the Registered Deal Data recorded for the Investor corresponding to the contactDetails field",
+          "reference": "investorDealContact"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.30",
+      "text": [
+        "“",
+        {
+          "defined": "Order"
+        },
+        "” means any restraining order, preliminary or permanent injunction, stay or other order, writ, injunction, judgment or decree that either: (a) is issued by a court of competent jurisdiction, or (b) arises by operation of applicable law as if issued by a court of competent jurisdiction, including, in the case of clause ‘(b)’, an automatic stay imposed by applicable law upon the filing of a petition for bankruptcy."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.31",
+      "text": [
+        "“",
+        {
+          "defined": "Parties"
+        },
+        "” has the meaning set forth in the preamble."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.32",
+      "text": [
+        "“",
+        {
+          "defined": "Platform Fee"
+        },
+        "” means ",
+        {
+          "registered": "the amount that the computeFee() function of the Deal Manager Smart Contract or the Round Manager Smart Contract returns for the Purchase Amount Tokens at the Closing",
+          "reference": "platformFee"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.33",
+      "text": [
+        "“",
+        {
+          "defined": "Purchase Amount"
+        },
+        "” means ",
+        {
+          "registered": "the amount of U.S. dollars that the Investor pays for the Security(ies) at the Closing, being the amount recorded for the Security(ies) in the Ledger Entry Token(s) at their issuance",
+          "reference": "purchaseAmount"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.34",
+      "text": [
+        "“",
+        {
+          "defined": "Registered Deal"
+        },
+        "” means ",
+        {
+          "registered": "the record stored in the Agreement Registry Smart Contract that refers to the Agreement Template and in which the signatures of this Agreement are recorded",
+          "reference": "agreementId"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.35",
+      "text": [
+        "“",
+        {
+          "defined": "Registered Deal Data"
+        },
+        "” means ",
+        {
+          "registered": "the values recorded in the Registered Deal as its globalValues and partyValues variables, corresponding to the data fields specified in the globalFields and partyFields variables of the Agreement Template",
+          "reference": "registeredValues"
+        },
+        ". Registered Deal Data recorded for the first party in the parties variable of the Registered Deal is recorded for the Company, and Registered Deal Data recorded for the second party is recorded for the Investor. Where the Registered Deal records a value in encoded or encrypted form, or records a hash of, or other commitment to, a value, the Registered Deal Data is the value so encoded, encrypted, hashed or committed to."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.36",
+      "text": [
+        "“",
+        {
+          "defined": "Round"
+        },
+        "” means ",
+        {
+          "registered": "an offering by the Company, opened through the Round Manager Smart Contract, on terms that refer to the Agreement Template",
+          "reference": "round"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.37",
+      "text": [
+        "“",
+        {
+          "defined": "Round Manager Smart Contract"
+        },
+        "” means ",
+        {
+          "registered": "the instance of RoundManager.sol, if any, recorded in the Registered Deal as its finalizer",
+          "reference": "roundManager"
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.38",
+      "text": [
+        "“",
+        {
+          "defined": "Security(ies) Purchase"
+        },
+        "” has the meaning set forth in Section 1.1."
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5.39",
+      "text": [
+        "“",
+        {
+          "defined": "Smart Contract"
+        },
+        "” means any executable bytecode (commonly known as ‘smart contracts’) deployed to a Blockchain System for operation by node operators running validators, sequencers or similar network operators on such Blockchain System."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Parties are entering into this Agreement by completing the Adoption Procedures."
+      ]
+    },
+    {
+      "kind": "pagebreak"
+    },
+    {
+      "kind": "exhibit",
+      "label": "EXHIBIT A",
+      "title": "SECURITIES BEING SOLD"
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Security(ies) being sold pursuant to this Agreement are those set forth in the instrument(s) attached hereto."
+      ]
+    },
+    {
+      "kind": "pagebreak"
+    },
+    {
+      "kind": "exhibit",
+      "label": "EXHIBIT B",
+      "title": "BINDING CONFIDENTIAL ARBITRATION"
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 0,
+      "text": [
+        "To the extent that, notwithstanding clause ‘(c)’ of this Exhibit B, the use of courts of law or equity is required (e.g., to enforce an arbitral award), the Parties hereby (i) irrevocably and unconditionally submit to the jurisdiction of the relevant courts of the Governing Jurisdiction for the purpose of any Dispute, (ii) agree not to commence any suit, action or other proceeding arising in connection with or based upon this Agreement or the matters contemplated by this Agreement except before the above-referenced courts, and (iii) waive, and agree not to assert, by way of motion, as a defense, or otherwise, in any such suit, action or proceeding, any claim that it is not subject personally to the jurisdiction of the above-referenced courts, that its property is exempt or immune from attachment or execution, that the suit, action or proceeding is brought in an inconvenient forum, that the venue of the suit, action or proceeding is improper or that this Agreement or the subject matter hereof or thereof may not be enforced in or by such court."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 0,
+      "text": ["Each Party will bear its own costs in respect of any Disputes."]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 0,
+      "text": [
+        "Unless otherwise agreed in a written agreement signed by both Parties, all Disputes shall be resolved by confidential, binding arbitration to be seated in the Governing Jurisdiction and conducted in the English language by a panel of three arbitrators pursuant to the rules of the International Chamber of Commerce (the “",
+        {
+          "defined": "Rules"
+        },
+        "”). The arbitrators shall be appointed in accordance with the procedures set out in the Rules. The award or decision of a majority of the arbitrators shall be final and binding upon the Parties and the Parties expressly waive any right under the laws of any jurisdiction to appeal or otherwise challenge the award, ruling or decision of such majority. The judgment of any award or decision may be entered in any court having competent jurisdiction to the extent deemed reasonably necessary by the Party prevailing in the arbitration, and the prevailing Party shall have all rights of a judgment creditor as to such arbitration award in such jurisdiction. Except as provided in the preceding sentence, no Party shall (or shall permit its representatives to) commence, continue or pursue any Dispute in any court; ",
+        {
+          "italic": "provided, however,"
+        },
+        " that each Party shall be entitled to seek (in accordance with clause ‘(a)’ of this Exhibit B) a preliminary injunction, temporary restraining order or similar provisional relief to prevent threatened or ongoing breaches of this Agreement or to provisionally enforce specifically the terms and provisions of this Agreement, this being in addition to any other remedy to which each Party is entitled at law or in equity."
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(d)",
+      "level": 0,
+      "strong": true,
+      "text": [
+        "EACH PARTY HEREBY WAIVES ITS RIGHTS TO A JURY TRIAL OF ANY CLAIM OR CAUSE OF ACTION BASED UPON OR ARISING OUT OF THIS AGREEMENT OR THE SUBJECT MATTER HEREOF. THE SCOPE OF THIS WAIVER IS INTENDED TO BE ALL-ENCOMPASSING OF ANY AND ALL DISPUTES THAT MAY BE FILED IN ANY COURT AND THAT RELATE TO THE SUBJECT MATTER OF ANY OF THE TRANSACTIONS CONTEMPLATED BY THIS AGREEMENT, INCLUDING, WITHOUT LIMITATION, CONTRACT CLAIMS, TORT CLAIMS (INCLUDING NEGLIGENCE), BREACH OF DUTY CLAIMS, AND ALL OTHER COMMON LAW AND STATUTORY CLAIMS. THIS CLAUSE ‘(d)’ HAS BEEN FULLY DISCUSSED BY EACH OF THE PARTIES HERETO AND THESE PROVISIONS WILL NOT BE SUBJECT TO ANY EXCEPTIONS. EACH PARTY HERETO HEREBY FURTHER WARRANTS AND REPRESENTS THAT SUCH PARTY HAS REVIEWED THIS WAIVER WITH ITS LEGAL COUNSEL, AND THAT SUCH PARTY KNOWINGLY AND VOLUNTARILY WAIVES ITS JURY TRIAL RIGHTS FOLLOWING CONSULTATION WITH LEGAL COUNSEL."
+      ]
+    },
+    {
+      "kind": "pagebreak"
+    },
+    {
+      "kind": "exhibit",
+      "label": "EXHIBIT C",
+      "title": "COURT ADJUDICATION"
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The Parties hereby (i) irrevocably and unconditionally submit to the jurisdiction of the relevant courts of the Governing Jurisdiction for the purpose of any Dispute, (ii) agree not to commence any suit, action or other proceeding arising in connection with or based upon this Agreement or the matters contemplated by this Agreement except before the above-referenced courts, and (iii) waive, and agree not to assert, by way of motion, as a defense, or otherwise, in any such suit, action or proceeding, any claim that it is not subject personally to the jurisdiction of the above-referenced courts, that its property is exempt or immune from attachment or execution, that the suit, action or proceeding is brought in an inconvenient forum, that the venue of the suit, action or proceeding is improper or that this Agreement or the subject matter hereof or thereof may not be enforced in or by such court."
+      ]
+    },
+    {
+      "kind": "pagebreak"
+    },
+    {
+      "kind": "exhibit",
+      "label": "EXHIBIT D",
+      "title": "METALEX TERMS, LICENSE, DISCLAIMERS"
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "This legal template and all associated applications, Smart Contracts (including the Designated Smart Contracts), and software code (including the MetaLeX Protocol) and all the other Deal Management Technologies (collectively, the “",
+        {
+          "defined": "MetaLeX Intellectual Property"
+        },
+        "”) are, unless otherwise indicated, the sole intellectual property of MetaLeX and are delivered on an as-is, where-is basis, without representation, warranty, guarantee, assurances or advice of any kind, except as otherwise set forth herein. Except as otherwise provided herein, in the MetaLeX Web App Terms of Service, or at https://github.com/MetaLex-Tech/, no licenses are granted with respect to any MetaLeX Intellectual Property. Subject to your compliance with the foregoing and all other applicable terms and policies, MetaLeX hereby grants you a limited, non-exclusive, non-sublicensable, non-transferable, non-assignable license to use, access, and integrate with this Agreement, the Agreement Template, and the Designated Smart Contracts, solely through the MetaLeX Web App and only in compliance with all applicable terms and policies. Except as expressly licensed herein, in the MetaLeX Web App Terms of Service, or at https://github.com/MetaLex-Tech/, you must not use, access, integrate with, modify, translate, create derivative works of, reverse engineer, or otherwise exploit any MetaLeX Intellectual Property. MetaLeX reserves all rights, title, and interest (including the right to enforce any such rights) not expressly granted herein, in the MetaLeX Web App Terms of Service, or at https://github.com/MetaLex-Tech/."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "Though the Company and each other securities issuer issuing and managing securities through the MetaLeX Intellectual Property is the sole holder of all administrative, managerial and operational authorities with respect to the relevant Smart Contracts used by the Company or that other particular issuer, the MetaLeX Intellectual Property is currently in beta and MetaLeX retains unilateral upgrade authority over certain Smart Contracts to keep them up to date with changes to the MetaLeX Smart Contract protocol. MetaLeX will not utilize such upgrade authority for the purpose of assisting a particular issuer with its administration of its relationship with its securities holders, but solely for general protocol upgrades or to handle protocol-wide security emergencies during beta testing. The sole method of opting out of MetaLeX-imposed upgrades to the relevant Smart Contracts with respect to an already issued Ledger Entry Token will be by the Company or other relevant securities issuer voiding the relevant Ledger Entry Token and separately issuing its own Blockchain Token representing the Security(ies) or changing to a book-entry system of tracking Security(ies) ownership, which the Company may do at any time in its sole discretion."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "If and to the extent the Company is itself an instance of MetaLeX (i.e., the Company is the same entity as MetaLeX or an affiliate thereof), the references in this Exhibit D to MetaLeX as developer and steward of the protocol shall be deemed to refer to the Company in such capacity."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "MetaLeX makes no representations, warranties, guarantees, or assurances regarding the quality or sufficiency of the MetaLeX Intellectual Property, the Deal Management Technologies, or the MetaLeX Web App or any other application or software, or their compliance with any law in any jurisdiction. The Parties are solely responsible for determining the quality, fitness for purpose, and lawfulness of the foregoing for any particular purpose in any jurisdiction."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "This Agreement and the Deal Management Technologies are provided as templates only and do not constitute financial, investment, or other professional advice. MetaLeX does not endorse or recommend any specific investment strategy or the exchange of any particular Blockchain Tokens. The Parties are advised to consult with financial advisors, investment professionals, or other experts to assess the financial implications and risks of engaging in token exchanges or any related activities. MetaLeX disclaims any liability for financial decisions made based on the use or interpretation of this Agreement or any of the Deal Management Technologies."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "MetaLeX does not assume responsibility for the contents of, or the consequence of using the MetaLeX Intellectual Property or any Blockchain System or Smart Contracts. MetaLeX does not owe you any attorney-client confidentiality, privilege, fiduciary, or other duties. Before using any of these forms, you should consider consulting with a lawyer licensed in the relevant jurisdiction(s)."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": [
+        "The MetaLeX Web App provides a non-exclusive graphical user interface to assist the Parties with configuring, deploying and using the relevant Smart Contracts and entering into and performing their respective obligations under this Agreement (see Section 5.1). Certain details (such as selection of the relevant Agreement Template associated with this Agreement) are pre-configured on the MetaLeX Web App for convenience of the Parties and represent MetaLeX’s opinions of many users’ likely preferences, notwithstanding that other configurations of the Smart Contracts are possible. ",
+        {
+          "bold": "Please review all fields in the MetaLeX Web App carefully to ensure you wish to agree to them, including the pre-filled fields."
+        },
+        " The MetaLeX Web App Terms of Service apply in addition to these Terms, License and Disclaimers."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "level": 0,
+      "text": ["Each Party acknowledges and agrees:"]
+    },
+    {
+      "kind": "item",
+      "label": "(a)",
+      "level": 0,
+      "text": [
+        "it had sufficient opportunity to review the source code of each Designated Smart Contract and any applicable parameters, dependencies, oracles, interfaces, and other software and materials relevant thereto (the “",
+        {
+          "defined": "Source Code"
+        },
+        "”);"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(b)",
+      "level": 0,
+      "text": [
+        "it is sufficiently sophisticated in understanding the Source Code and the relevant technology generally or has consulted with a third party with such sufficient technical sophistication; and"
+      ]
+    },
+    {
+      "kind": "item",
+      "label": "(c)",
+      "level": 0,
+      "text": [
+        "it understands the functionality, limitations, and risks of the Source Code for its intended uses and compliance with this Agreement, and that it is entering into this Agreement with full knowledge and acknowledgment thereof."
+      ]
+    }
+  ]
+}

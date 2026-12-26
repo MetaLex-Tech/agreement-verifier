@@ -1,0 +1,15 @@
+[
+  "CYBER-SECURITIES PURCHASE AGREEMENT (simultaneous sign/close) V2.1",
+  "This Cyber-Securities Purchase Agreement (this “Agreement”) is being entered into as of the time of completion of the Adoption Procedures by an entity selling and issuing a certain security or certain securities of such entity as set forth on Exhibit A (the “Security(ies)”) pursuant to this Agreement (the “Company”) and an individual or entity purchasing the Security(ies) pursuant to this Agreement (the “Investor” and together with the Company, the “Parties” and each a “Party”) with the intention of completing a potential Security(ies) Purchase wherein the Investor will purchase the Security(ies) from the Company for an amount of U.S. dollar value (the “Purchase Amount”) paid for by the Investor in Blockchain Tokens, with the Security(ies) being represented by one or more non-fungible Blockchain Tokens (each, a “Ledger Entry Token”) to be issued to the Investor on the Designated Blockchain System. Each Ledger Entry Token is uniquely associated with the entry in the Company’s official ledger records for the Security(ies) it represents, as provided in the applicable instrument attached hereto.",
+  "The Parties wish to enter into this Agreement via specific Blockchain Systems and to commit their respective Blockchain Tokens to the control of a particular Smart Contract that will serve as a non-custodial escrow enabling automated entry into this Agreement and consummation of the Security(ies) Purchase.",
+  "Certain capitalized terms used in this Agreement are defined in Section 5.",
+  "The Agreement Template for this Agreement, and certain of the Deal Management Technologies assisting with the execution and delivery of this Agreement and the consummation of the Security(ies) Purchase, were authored and deployed by MetaLeX. By entering into or using this Agreement or any of the Deal Management Technologies, you also acknowledge and agree to the MetaLeX Terms, License and Disclaimers set forth on Exhibit D. Additionally if you are using the MetaLeX Web Application in connection with the foregoing, you agree to the MetaLeX Web App Terms of Service.",
+  "{{registeredPurchaseSections}}",
+  "5. Defined Terms",
+  "{{registeredAdoption}}",
+  "{{registeredFundingSection}}",
+  "{{registeredPartySection}}",
+  "(c) the Ledger Entry Token(s) and the Purchase Amount Tokens have both been deposited into or under the control of the Deal Manager Smart Contract or the Round Manager Smart Contract, as applicable.",
+  "{{registeredDefinitions}}",
+  "{{registeredSecuritiesExhibit}}"
+]
