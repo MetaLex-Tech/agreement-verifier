@@ -1,5 +1,6 @@
 import { isAddressEqual, sha256, toBytes } from "viem";
 import type { output } from "zod";
+import type { financingReadingProof } from "../../apps/cybercorps-web/src/features/conformedAgreements/financingReading";
 import type { stockReadingProof } from "../../apps/cybercorps-web/src/features/conformedAgreements/stockRoundReading";
 import type { stockTicketProof } from "../../apps/cybercorps-web/src/features/conformedAgreements/stockTicketReading";
 import type { saleReadingProof } from "../../apps/cybercorps-web/src/features/secondary-sales/standardSaleProof";
@@ -17,7 +18,8 @@ type Sale = output<typeof saleReadingProof>["evidence"];
 type Stock = output<
   typeof stockReadingProof | typeof stockTicketProof
 >["evidence"];
-export type ReadingEvidence = Sale | Stock;
+type Financing = output<typeof financingReadingProof>["evidence"];
+export type ReadingEvidence = Sale | Stock | Financing;
 type Field = Sale["seller"]["fields"][number] | Stock["companyRow"][number];
 
 function matchesField(wire: string, field: Field) {

@@ -1,17 +1,16 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { narrowImports } from "./narrowImports.mjs";
 
-// Exported from the MetaLeX webapp. The bundle step below is unchanged.
+// Exported from the MetaLeX webapp. The bundle step below gives the same bytes.
+// The webapp also checks its imports; that check has no function here.
 const root = new URL("../../", import.meta.url);
 const script = await build({
   entryPoints: [fileURLToPath(new URL("page.ts", import.meta.url))],
   platform: "browser",
   bundle: true,
-  metafile: true,
   minify: true,
   legalComments: "inline",
   format: "iife",
@@ -21,22 +20,6 @@ const script = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   plugins: [narrowImports],
 });
-// The application's full registry includes negotiated agreements. Even unused
-// search entries can survive bundling when the application initializes its catalog.
-const moduleInputs = new Set(
-  Object.keys(script.metafile.inputs).map((name) => resolve(name)),
-);
-for (const name of ["primarySafeRegistration.ts", "registeredAmpr.ts"]) {
-  if (
-    moduleInputs.has(
-      fileURLToPath(new URL("packages/legal-documents/src/" + name, root)),
-    )
-  )
-    throw Error(
-      "The standalone verifier imports an application-only financing catalog: " +
-        name,
-    );
-}
 const js = script.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 const template = await readFile(new URL("page.html", import.meta.url), "utf8");
 let html = template

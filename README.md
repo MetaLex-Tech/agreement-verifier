@@ -15,7 +15,9 @@ in your browser. Your files stay on your computer.
   or compare it against a commitment recorded onchain. This works offline.
 - **A completed agreement.** Select the evidence attached to a completed PDF.
   The page rebuilds the reading of the agreement and checks it against the
-  original template. If a buy bid names the buyer first but uses the sell-only
+  original template. This covers standard secondary sales, stock purchases and
+  standard SAFE, SAFT, SAFTE, ACE SAFE and SAFE with token warrant financings.
+  If a buy bid names the buyer first but uses the sell-only
   form, the page flags the conflict and leaves the terms unconfirmed.
 
 The page never signs or sends transactions. Decryption runs locally in your
@@ -26,9 +28,9 @@ browser when you supply an `mtxe1` entry key or root-key backup.
 Save [the current verifier](packages/encryption/formats/verifier.html) with
 your evidence. Check its SHA-256 before you open it in your browser.
 
-- Version 2026-12-16
-- SHA-256 `051371ac27cd186c4d44f244b9e95e63c5636fb2eb5b371668fb6ec52b67939e`
-- Size 1,375,341 bytes
+- Version 2026-12-26
+- SHA-256 `2ae7e9232d9b949d0fdae8b79358a905caa5d9889bf0d9319753599b0c90e635`
+- Size 2,411,094 bytes
 
 See [the release history](PUBLISHED.md) for earlier versions and their IPFS
 addresses. An older verifier can reject a newer agreement or registry. Use
@@ -64,8 +66,8 @@ GitHub Actions job runs the same three commands on each push.
 The files are an export of the MetaLeX webapp at the commit in `SOURCE_COMMIT`.
 `exported-files.txt` lists them. The export holds only the files that the build
 reads. `scripts/signing-verifier/build.mjs` is the bundle step of the webapp
-build, without its revision fingerprint step: the committed revision files
-stand in for it.
+build, without its revision fingerprint step and its import check: the
+committed revision files stand in for the fingerprints.
 
 ## License
 

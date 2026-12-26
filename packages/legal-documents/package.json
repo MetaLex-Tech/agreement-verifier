@@ -8,6 +8,7 @@
     "./financing-receipts": "./src/financingReceipts.ts",
     "./registered-stock": "./src/registeredStock.ts",
     "./conformed-stock-round": "./src/conformedStockRound.ts",
+    "./conformed-primary-round": "./src/conformedPrimaryRound.ts",
     "./conformed-secondary-sale": "./src/conformedSecondarySale.ts"
   }
 }

@@ -31,6 +31,7 @@ const gateways = new Set([
   "https://dweb.link",
   "https://gateway.ipfs.io",
   "https://beige-just-flyingfish-108.mypinata.cloud",
+  "https://ipfs.filebase.io",
 ]);
 
 /** Exact root PDFs only: never substitute a file inside a directory or an arbitrary URL. */

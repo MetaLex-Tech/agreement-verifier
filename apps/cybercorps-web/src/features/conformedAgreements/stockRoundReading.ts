@@ -254,20 +254,19 @@ export function reconstructIssuedStock(input: StockReadingEvidence) {
   return { body, nodes, digest: readingDigest({ evidence: e, nodes }) };
 }
 
-export function stockCopyNodes(
-  body: ReturnType<typeof conformedStockRound>,
-  r: z.output<typeof financingReceiptRecord>,
-  officer: { name: string; title: string; wallet: Address },
-  investorName: string,
-  investorWallet: Address,
-) {
-  const heading = (text: string) => ({ kind: "heading" as const, text });
-  const paragraph = (text: string) => ({ kind: "paragraph" as const, text });
-  const date = (value: string) =>
-    new Date(Number(value) * 1000)
-      .toISOString()
-      .slice(0, 19)
-      .replace("T", " ") + " UTC";
+const heading = (text: string) => ({ kind: "heading" as const, text });
+const paragraph = (text: string) => ({ kind: "paragraph" as const, text });
+
+/** The words of a conformed financing agreement, before its signature page. */
+export function readingBodyNodes(body: {
+  title: string;
+  uri: string;
+  identification: string;
+  paragraphs: readonly {
+    heading: boolean;
+    content: readonly (string | { text: string })[];
+  }[];
+}) {
   return [
     heading(body.title),
     paragraph(conformedAgreementNotice),
@@ -278,12 +277,22 @@ export function stockCopyNodes(
         p.content.map((v) => (typeof v === "string" ? v : v.text)).join(""),
       ),
     ),
-    {
-      kind: "original-pages" as const,
-      originalSha256: "0x" + registeredStock.sha256,
-      first: registeredStock.firstAttachmentPage,
-      last: registeredStock.pages,
-    },
+  ];
+}
+
+/** The words of the conformed signature page of a round or a ticket. */
+export function readingSignatureNodes(
+  r: z.output<typeof financingReceiptRecord>,
+  officer: { name: string; title: string; wallet: Address },
+  investorName: string,
+  investorWallet: Address,
+) {
+  const date = (value: string) =>
+    new Date(Number(value) * 1000)
+      .toISOString()
+      .slice(0, 19)
+      .replace("T", " ") + " UTC";
+  return [
     heading("Conformed signature page"),
     heading("Company"),
     paragraph(
@@ -305,5 +314,24 @@ export function stockCopyNodes(
     paragraph("Transaction " + r.investorSignature.transactionHash),
     paragraph("Agreement ID " + r.agreementId),
     paragraph("Chain ID " + r.chainId),
+  ];
+}
+
+export function stockCopyNodes(
+  body: ReturnType<typeof conformedStockRound>,
+  r: z.output<typeof financingReceiptRecord>,
+  officer: { name: string; title: string; wallet: Address },
+  investorName: string,
+  investorWallet: Address,
+) {
+  return [
+    ...readingBodyNodes(body),
+    {
+      kind: "original-pages" as const,
+      originalSha256: "0x" + registeredStock.sha256,
+      first: registeredStock.firstAttachmentPage,
+      last: registeredStock.pages,
+    },
+    ...readingSignatureNodes(r, officer, investorName, investorWallet),
   ];
 }
