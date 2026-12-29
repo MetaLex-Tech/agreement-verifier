@@ -475,8 +475,9 @@ export function cyberFormsV2Evidence(
     | { signature: InvestorSignature }
     | { roundApproval: RoundApproval },
   regulation: CyberFormsV2Evidence["regulation"],
-  paper: Pick<CyberFormsPaper, "edition" | "packet"> = {
+  paper: Pick<CyberFormsPaper, "edition" | "packet" | "purchaseAgreement"> = {
     edition: "2.0",
+    purchaseAgreement: "3.0",
     packet: "safe",
   },
 ): CyberFormsV2Evidence {
@@ -529,6 +530,9 @@ export function cyberFormsV2Evidence(
     ...(paper.edition === "2.1"
       ? {
           edition: "2.1" as const,
+          ...(paper.purchaseAgreement === "3.2" && {
+            purchaseAgreement: paper.purchaseAgreement,
+          }),
           packet,
           noExpiry: records.noExpiry,
           roundId: records.roundId,

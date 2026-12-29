@@ -1,6 +1,5 @@
 import { isAnyInvestorCommitment } from "@metalex-web/encryption/commitment";
 import { conformedStockRound } from "@metalex-web/legal-documents/conformed-stock-round";
-import { registeredStock } from "@metalex-web/legal-documents/registered-stock";
 import { isAddressEqual, zeroAddress } from "viem";
 import { z } from "zod";
 import { readingDigest } from "../secondary-sales/standardSaleProof";
@@ -8,6 +7,7 @@ import { stockTicketRendererSha256 } from "./stockReadingRevision";
 import {
   checkStockReceiptDates,
   stockCopyNodes,
+  stockOriginal,
   stockReadingEvidenceSchema,
   stockShareReading,
 } from "./stockRoundReading";
@@ -112,7 +112,7 @@ export function reconstructStockTicket(input: StockTicketEvidence) {
   const r = e.receipts;
   if (
     r.kind !== "ticket" ||
-    r.templateId !== registeredStock.id ||
+    e.originalSha256 !== stockOriginal(r.templateId)?.originalSha256 ||
     !isAddressEqual(r.company, e.company.address) ||
     !isAddressEqual(r.officer, e.officerWallet) ||
     !isAddressEqual(r.investor, e.investorWallet)

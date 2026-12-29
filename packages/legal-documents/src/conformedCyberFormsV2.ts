@@ -14,8 +14,9 @@ import { cyberFormsV2Editions } from "./cyberFormsV2Editions";
 import { cyberFormsV21 } from "./cyberFormsV21";
 import {
   cyberFormsInstrumentNames,
-  cyberFormsV21Editions,
+  cyberFormsV21InstrumentEditions,
 } from "./cyberFormsV21Editions";
+import { cyberFormsV22 } from "./cyberFormsV22";
 import {
   draftTerm,
   financingParagraph,
@@ -118,6 +119,8 @@ export type CyberFormsV2Evidence = {
   regulation: CyberFormsV2Regulation;
   /** The edition; v2.0 when absent. */
   edition?: "2.0" | "2.1";
+  /** v2.1: the purchase agreement of the packet; V3.1 when absent. */
+  purchaseAgreement?: "3.2";
   /** The registered full agreement; the SAFE packet when absent. */
   packet?: CyberFormsV2PacketKind;
   stage: CyberFormsV2Stage;
@@ -1180,12 +1183,12 @@ function readBlocks(
   return out;
 }
 
+/** The words after "Cyber-Securities Purchase Agreement V3.1" or "V3.2". */
 const packetTitles: Record<CyberFormsV2PacketKind, string> = {
-  safe: "Cyber-Securities Purchase Agreement V3.1 and SAFE v2.1",
-  safe_tw:
-    "Cyber-Securities Purchase Agreement V3.1, SAFE v2.1 and Token Warrant v2.1",
-  saft: "Cyber-Securities Purchase Agreement V3.1 and SAFT v2.1",
-  safte: "Cyber-Securities Purchase Agreement V3.1 and SAFTE v2.1",
+  safe: " and SAFE v2.1",
+  safe_tw: ", SAFE v2.1 and Token Warrant v2.1",
+  saft: " and SAFT v2.1",
+  safte: " and SAFTE v2.1",
 };
 
 /** A v2 packet with its values in place, in the shared financing paragraph model. */
@@ -1196,17 +1199,23 @@ export function conformedCyberFormsV2(evidence: CyberFormsV2Evidence) {
     throw new CyberFormsV2EvidenceError(
       "The natural v2.0 reading covers the SAFE packet only.",
     );
+  const purchaseAgreement = evidence.purchaseAgreement ?? "3.1";
   const publication = v21
-    ? cyberFormsV21Editions.find(
+    ? cyberFormsV21InstrumentEditions.find(
         (entry) =>
-          entry.packet === packet && entry.regulation === evidence.regulation,
+          entry.purchaseAgreement === purchaseAgreement &&
+          entry.packet === packet &&
+          entry.regulation === evidence.regulation,
       )!.publication
     : cyberFormsV2Editions.find(
         (entry) => entry.regulation === evidence.regulation,
       )!.publication;
   // Each instrument's references resolve against its own certificate.
   const parts = v21
-    ? cyberFormsV21.packetParts(packet, evidence.regulation)
+    ? (purchaseAgreement === "3.2" ? cyberFormsV22 : cyberFormsV21).packetParts(
+        packet,
+        evidence.regulation,
+      )
     : cyberFormsV2PacketParts("safe", evidence.regulation);
   let offset = 0;
   const paragraphs = parts.flatMap((part) => {
@@ -1216,7 +1225,7 @@ export function conformedCyberFormsV2(evidence: CyberFormsV2Evidence) {
   });
   return {
     title: v21
-      ? `${packetTitles[packet]} (${evidence.regulation})`
+      ? `Cyber-Securities Purchase Agreement V${purchaseAgreement}${packetTitles[packet]} (${evidence.regulation})`
       : `Cyber-Securities Purchase Agreement V3.0 and SAFE v2.0 (${evidence.regulation})`,
     uri: publication ? `ipfs://${publication.cid}` : "",
     identification:

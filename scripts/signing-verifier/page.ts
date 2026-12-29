@@ -54,6 +54,7 @@ import {
 } from "../../packages/legal-documents/src/financingReceipts";
 import { registeredStock } from "../../packages/legal-documents/src/registeredStock";
 import { matchingFinancingTemplates } from "../../packages/legal-documents/src/standardFinancingTemplates";
+import { stockPurchaseV11Paper } from "../../packages/legal-documents/src/stockPurchaseV11Edition";
 import { confirmFinancingReceipts, financingReceiptRows } from "./financing";
 import {
   confirmRegisteredTerms,
@@ -93,6 +94,11 @@ function message(error: unknown) {
     ? error.message
     : "The check could not finish. Check the input and the RPC endpoint’s network, archive access and browser permissions.";
 }
+/** Each page reads only the evidence of its own app version. A completed copy has
+ * the page in its PDF. A PDF from the company records does not: the page is in
+ * company-records.html or in the ZIP file. */
+const otherRevision =
+  "This evidence belongs to another version of this page. Use the agreement-verifier.html file that came with your copy (attached to the PDF, or included in the same company records download), or download the completed copy again in the MetaLeX app and use the page that comes with it.";
 function date(seconds: bigint) {
   const value = new Date(Number(seconds) * 1000);
   return Number.isFinite(value.getTime())
@@ -247,8 +253,12 @@ el("read-sale").onclick = async () => {
           "Choose the original registered stock purchase PDF to reproduce the agreement.",
         );
       if (
-        bytes.byteLength !== registeredStock.size ||
-        sha256(new Uint8Array(bytes)) !== "0x" + registeredStock.sha256
+        ![registeredStock, stockPurchaseV11Paper].some(
+          (paper) =>
+            decoded.evidence.originalSha256 === "0x" + paper.sha256 &&
+            bytes.byteLength === paper.size &&
+            sha256(new Uint8Array(bytes)) === "0x" + paper.sha256,
+        )
       )
         throw Error(
           "The original PDF differs from the registered stock purchase template.",
@@ -258,9 +268,7 @@ el("read-sale").onclick = async () => {
           (ticket ? stockTicketRendererSha256 : stockRendererSha256) ||
         decoded.evidence.annotationsSha256 !== stockAnnotationSha256
       )
-        throw Error(
-          "The reading uses a different revision. Open the verifier supplied with the completed agreement.",
-        );
+        throw Error(otherRevision);
       const proof = (ticket ? stockTicketProof : stockReadingProof).safeParse(
         decoded,
       );
@@ -315,9 +323,7 @@ el("read-sale").onclick = async () => {
         decoded.evidence.rendererSha256 !== financingRendererSha256 ||
         decoded.evidence.annotationsSha256 !== financingAnnotationSha256
       )
-        throw Error(
-          "The reading uses a different revision. Open the verifier supplied with the completed agreement.",
-        );
+        throw Error(otherRevision);
       const proof = financingReadingProof.safeParse(decoded);
       if (!proof.success)
         throw Error(
@@ -431,9 +437,7 @@ el("read-sale").onclick = async () => {
       decoded?.evidence?.renderer === "standard-secondary-sale-v1" &&
       decoded.evidence.rendererSha256 !== standardSaleRendererSha256
     )
-      throw Error(
-        "This reading uses a different renderer revision. Use a trusted verifier for the revision supplied with the PDF.",
-      );
+      throw Error(otherRevision);
     const result = saleReadingProof.safeParse(decoded);
     if (!result.success)
       throw Error(

@@ -1308,5 +1308,131 @@
       "cid": "bafybeiczwwvf5b34lki4r37gaediwna46p2nwzjbjz5lsj37nck7mca7em",
       "sha256": "20e4943113ca307235cb0a5caf5f037e8e3f718510da044bf6c5c72b0fdbd19e"
     }
+  },
+  {
+    "id": "spa_v2_2",
+    "title": "cyberPurchase Agreement v3.2",
+    "publication": "published",
+    "textSha256": "d0130d1984678aa23f9668329c5780501287da81a8bf3fc603f2d4293956d243",
+    "dark": {
+      "cid": "bafkreifd4b6lxrbpn65ug46baplatjuhffiulel6w755zntvhjdnqaxldy",
+      "sha256": "a3e07cbbc42f6fbb4373c103d609a687295145917eb7fbdcb6753a46d802eb1e"
+    },
+    "light": {
+      "cid": "bafkreigbbeifyi3ft2poyzogzzargwoskft4pla5s7vd5ew74dhaulcce4",
+      "sha256": "c109105c23659e9eec65c6ce411359d25167c7ac1d97ea3e92dfe0ce0a2c4227"
+    }
+  },
+  {
+    "id": "mlx_safe_reg_d_v2_2",
+    "title": "cyberSAFE \u2014 Reg D v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "d60c33776c51ea4b62b7369083c3bfe504d98bf734a2acdc256db1da6cb794da",
+    "dark": {
+      "cid": "bafybeiasoie2qgjmpwpxmarqwy3wu77a4auoybm2oi6h2xi6cd6iekjthe",
+      "sha256": "2ecfd40e52750073908f036b8ff0d4beb837db4a5a566e7c41a5167820081d59"
+    },
+    "light": {
+      "cid": "bafybeifiytfndgr3qhqigtvqfhd5zybgzfqtieabwpzu676ynr54itzjky",
+      "sha256": "866034a1825b516a103f69e51dcce702661f3047b48aad7976776a5a95efe547"
+    }
+  },
+  {
+    "id": "mlx_safe_reg_s_v2_2",
+    "title": "cyberSAFE \u2014 Reg S v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "6ea4560824ff0d378d47378bd649d63ac83bec7295fc6e8756b321ba82bb4963",
+    "dark": {
+      "cid": "bafybeidcruoin24nzsmkj3rxcq35vrq5xcnakbwsnkcjkn7j7iefcza6fy",
+      "sha256": "50c9ab06c536575e5bb0f1f4f7df7d26347b2dc71416ee77456d1fd9ba9485ab"
+    },
+    "light": {
+      "cid": "bafybeibhrkwiemdbo5byyvgtk25k6ublkiqvk7eqbmsdpqhrkt562bvkxm",
+      "sha256": "06c3417a31cee4ae0d68506ec47e1f10c1cdf51cf29afed7fb3e4a4cbdaecd8d"
+    }
+  },
+  {
+    "id": "mlx_safe_tw_reg_d_v2_2",
+    "title": "cyberSAFE + Token Warrant \u2014 Reg D v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "8d51032e636261e6eb43b9d8d1196424befbd0af78cba9242bb0d9567e87414b",
+    "dark": {
+      "cid": "bafybeies7m23yof7ucg3rtszm4joqqp43x427ml5ebxaciwxuopkp4z3g4",
+      "sha256": "b5430db6731b2bff13adb814d0702bc72e2fa72a2e1903ea345c47c27e2cfc57"
+    },
+    "light": {
+      "cid": "bafybeiey7yhqr3kojmumok7eglsvvs5xvlc57gtowaaf7um27k5uzqoawa",
+      "sha256": "65e2e1006a39b34d8dd13862f8bd250b15011ffdd3c3dc5ff6a6207803b25c1b"
+    }
+  },
+  {
+    "id": "mlx_safe_tw_reg_s_v2_2",
+    "title": "cyberSAFE + Token Warrant \u2014 Reg S v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "dc121ec7c683ddd39931a26bb23b2b9f63a895e8d75d31b6c05c57421317158d",
+    "dark": {
+      "cid": "bafybeidwcdy6zllxtdo46daccrahmutfvefx5aszay3j36t3pmglqpdfwm",
+      "sha256": "5c18ef4f3a5735e837724efa875d3e13d1a67b99705db4217c3113b8ca553b82"
+    },
+    "light": {
+      "cid": "bafybeifupeepbsghzcf3agn5kfavxjsaug7bxmdvivu2zw4axx64dcotyq",
+      "sha256": "71895d5c97e87d9fb53f0fe85a63ea9a8bc9ff437d30bf4590898cb4a997d172"
+    }
+  },
+  {
+    "id": "mlx_saft_reg_d_v2_2",
+    "title": "cyberSAFT \u2014 Reg D v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "8259bfd6cc4dc3897c98ed9487261dad2810bb843aa8bf20dd1adc1c6e068d38",
+    "dark": {
+      "cid": "bafybeifbtlfqphaw4bb55wnwn6eg4iws7qdrmksjfx2q5tvyhjq3a552dq",
+      "sha256": "e6439593ac28e87aa8e83dffb7c65b59211c2b1541275ad2ea3025f644dd0e14"
+    },
+    "light": {
+      "cid": "bafybeihpvlolzjmbvi26laqyrqyxvvnbn2oyau3ayxzenqhrjti65lkwxa",
+      "sha256": "068a0f1179298cc9f3a19bdbc2bbee43733c731a78c208ad2c92526c5c2dcf96"
+    }
+  },
+  {
+    "id": "mlx_saft_reg_s_v2_2",
+    "title": "cyberSAFT \u2014 Reg S v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "401d90f213c7693612719694ee49b46589fa190cfe91879a67274f98cd5c5449",
+    "dark": {
+      "cid": "bafybeifmxsz7266zpbqxhd44ab6ea3a6fgasu6xc3hgo5s6v3ntpohflqa",
+      "sha256": "e2888d55bbbb2e11c68ad9cddaad81b5df0ebcb605ac7e4aa6b58c2de03bac64"
+    },
+    "light": {
+      "cid": "bafybeihhhwvkgef6jmbycdtlnhwj3t3geixj3bc57hi5vuwjr33cj254hu",
+      "sha256": "f0ba69b0b7639617e821dcfd7c1553b949adca5bf34861bdd3b214f67e96b6b9"
+    }
+  },
+  {
+    "id": "mlx_safte_reg_d_v2_2",
+    "title": "cyberSAFTE \u2014 Reg D v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "d4574f1b2db10e0b9f13a6eec3aabd3c3213441e0691fdc7db6cfe6ae40da93b",
+    "dark": {
+      "cid": "bafybeiaody27jgzy6szsynveeuspxklq6o6rrz46rku7jps4mdjjjxy6u4",
+      "sha256": "4a377325b9470f38b36a5ed67676318f675b56638aa525d464ddee9cef6b4115"
+    },
+    "light": {
+      "cid": "bafybeidqzzqlwnvgufeu6t76uevtuwqfbsyjiikxbidrhnyq5phlkna7dm",
+      "sha256": "3f36ed1e23760d5bc936c4cd4b5317cd4b301a4b2782aa4db5cfb9395d5a344f"
+    }
+  },
+  {
+    "id": "mlx_safte_reg_s_v2_2",
+    "title": "cyberSAFTE \u2014 Reg S v2.2 \u2014 full agreement",
+    "publication": "published",
+    "textSha256": "adc86004446f87ba5c18cd1ea4242e727075aaf79fd5b96142f02f6854ce8ebe",
+    "dark": {
+      "cid": "bafybeiahxrxaqrjqn2g6cgl5enqc4fwapgdx6xbthusmf6jmeecr2gzz6e",
+      "sha256": "665fbe4523a85ebdf96b2b5e9db72cb4e78a8d5e06f42b7df2f8f0f01209010b"
+    },
+    "light": {
+      "cid": "bafybeibzdc4lxnl6viglq2b5j23ct3sdc7v53k7unonkhnrx6fd2uqlzky",
+      "sha256": "d2ea7aa1236eb439e35b030248f2bac2a395bc519bddb578ac3689982abba47e"
+    }
   }
 ]
