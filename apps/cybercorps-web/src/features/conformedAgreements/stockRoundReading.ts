@@ -4,7 +4,11 @@ import { ENCRYPTION_PREFIX } from "@metalex-web/encryption/constants";
 import { conformedAgreementNotice } from "@metalex-web/legal-documents/conformed-secondary-sale";
 import { conformedStockRound } from "@metalex-web/legal-documents/conformed-stock-round";
 import { financingReceiptRecord } from "@metalex-web/legal-documents/financing-receipts";
-import { registeredStock } from "@metalex-web/legal-documents/registered-stock";
+import {
+  registeredStock,
+  stockPurchasePaper,
+} from "@metalex-web/legal-documents/registered-stock";
+import { stockPurchaseV11Paper } from "@metalex-web/legal-documents/stock-purchase-v1.1";
 import {
   type Address,
   decodeAbiParameters,
@@ -93,11 +97,16 @@ export const stockReadingEvidenceSchema = z.strictObject({
   scope: z.literal("agreement-party"),
   rendererSha256: z.literal(stockRendererSha256),
   annotationsSha256: z.literal(stockAnnotationSha256),
-  originalSha256: z.literal("0x" + registeredStock.sha256),
+  // reconstructIssuedStock and reconstructStockTicket match it to the template.
+  originalSha256: z.enum([
+    `0x${registeredStock.sha256}`,
+    `0x${stockPurchaseV11Paper.sha256}`,
+  ]),
   receipts: financingReceiptRecord,
   edition: z.strictObject({
-    title: z.literal(registeredStock.title),
-    globalFields: z.array(text).length(5),
+    title: z.enum([registeredStock.title, stockPurchaseV11Paper.title]),
+    // conformedStockRound requires the exact fields of the template.
+    globalFields: z.array(text).min(5).max(8),
     partyFields: z.array(text).length(5),
   }),
   company: z.strictObject({
@@ -114,7 +123,7 @@ export const stockReadingEvidenceSchema = z.strictObject({
   investorWallet: address,
   companyRow: z.array(disclosed).length(5),
   investorRow: z.array(disclosed).length(5),
-  globals: z.array(text).length(5),
+  globals: z.array(text).min(5).max(8),
   expiry: unsigned,
   secretHash: hash,
   payment: z.strictObject({
@@ -165,6 +174,17 @@ export function stockShareReading(
   });
 }
 
+/** The registered PDF and title that the evidence of a template names. */
+export function stockOriginal(templateId: string) {
+  const paper = stockPurchasePaper(templateId);
+  return (
+    paper && {
+      originalSha256: `0x${paper.sha256}` as const,
+      title: paper.title,
+    }
+  );
+}
+
 export function checkStockReceiptDates(
   r: z.output<typeof financingReceiptRecord>,
 ) {
@@ -179,7 +199,7 @@ export function reconstructIssuedStock(input: StockReadingEvidence) {
   const r = e.receipts;
   if (
     r.kind !== "round" ||
-    r.templateId !== registeredStock.id ||
+    e.originalSha256 !== stockOriginal(r.templateId)?.originalSha256 ||
     !isAddressEqual(r.company, e.company.address) ||
     !isAddressEqual(r.officer, e.officer.wallet) ||
     !isAddressEqual(r.investor, e.investorWallet)
@@ -326,12 +346,17 @@ export function stockCopyNodes(
 ) {
   return [
     ...readingBodyNodes(body),
-    {
-      kind: "original-pages" as const,
-      originalSha256: "0x" + registeredStock.sha256,
-      first: registeredStock.firstAttachmentPage,
-      last: registeredStock.pages,
-    },
+    // V1.1 attaches no document. Its Exhibit E names each by address and hash.
+    ...(r.templateId === registeredStock.id
+      ? [
+          {
+            kind: "original-pages" as const,
+            originalSha256: "0x" + registeredStock.sha256,
+            first: registeredStock.firstAttachmentPage,
+            last: registeredStock.pages,
+          },
+        ]
+      : []),
     ...readingSignatureNodes(r, officer, investorName, investorWallet),
   ];
 }

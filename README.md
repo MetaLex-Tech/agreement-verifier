@@ -28,14 +28,18 @@ browser when you supply an `mtxe1` entry key or root-key backup.
 Save [the current verifier](packages/encryption/formats/verifier.html) with
 your evidence. Check its SHA-256 before you open it in your browser.
 
-- Version 2026-12-26
-- SHA-256 `2ae7e9232d9b949d0fdae8b79358a905caa5d9889bf0d9319753599b0c90e635`
-- Size 2,411,094 bytes
+- Version 2026-12-29
+- SHA-256 `afbed6b2dbe023674fb0aa9eaacfe2d7d951d782e17262deeb0438582aaaf4b3`
+- Size 2,436,961 bytes
+
+If the current verifier rejects evidence from an earlier stock purchase or
+financing, [download the 26 December verifier](https://raw.githubusercontent.com/MetaLex-Tech/agreement-verifier/f3eee02d5c5c36fcfa2ba51975364c8831b70600/packages/encryption/formats/verifier.html)
+and compare its SHA-256 with the entry for 2026-12-26.
 
 See [the release history](PUBLISHED.md) for earlier versions and their IPFS
-addresses. An older verifier can reject a newer agreement or registry. Use
-the version that came with the agreement and compare its digest with the
-release history. A digest match identifies the verifier only.
+addresses. An older verifier can reject a newer agreement or registry.
+Use the version that came with the agreement and compare its digest with
+the release history. A digest match identifies the verifier only.
 
 ## Rebuild the page
 

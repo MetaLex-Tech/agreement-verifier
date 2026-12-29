@@ -1,3 +1,9 @@
+import {
+  stockPurchaseV11Fields,
+  stockPurchaseV11Id,
+  stockPurchaseV11Paper,
+} from "./stockPurchaseV11Edition";
+
 export const registeredStock = {
   id: "0x6d6574616c65785f637962657273746f636b5f7265675f645f76315f30000000",
   title: "metalex_cyberstock_reg_d_v1_0",
@@ -16,32 +22,50 @@ export type RegisteredStockSource = {
   partyFields: readonly string[];
 };
 
+/** The registered PDF of a stock purchase agreement. Only V1.0 has documents
+ * attached to it. */
+export type StockPurchasePaper =
+  | typeof registeredStock
+  | typeof stockPurchaseV11Paper;
+
+/** The registered PDF of a template, or undefined for any other template. */
+export const stockPurchasePaper = (
+  templateId: string,
+): StockPurchasePaper | undefined => {
+  const id = templateId.toLowerCase();
+  if (id === registeredStock.id) return registeredStock;
+  if (id === stockPurchaseV11Id) return stockPurchaseV11Paper;
+};
+
+/** Refuse a template that is not exactly the registered V1.0 or V1.1. */
 export function verifyRegisteredStock(
   source: RegisteredStockSource,
   title: string,
-) {
-  const globals = [
-    "purchasePricePerShare",
-    "numTokenizedShares",
-    "governingJurisdiction",
-    "disputeResolution",
-    "customProvisions",
-  ];
+): StockPurchasePaper {
+  const paper = stockPurchasePaper(source.templateId);
+  // V1.1 adds its fields after the five of V1.0.
+  const globals: readonly string[] =
+    paper === registeredStock
+      ? stockPurchaseV11Fields.slice(0, 5)
+      : stockPurchaseV11Fields;
   const party = ["name", "evmAddress", "contactDetails"];
   const same = (a: readonly string[], b: readonly string[]) =>
     a.length === b.length && a.every((v, i) => v === b[i]);
   if (
-    source.templateId.toLowerCase() !== registeredStock.id ||
+    !paper ||
     source.legalContractUri.replace(/^ipfs:\/\//i, "ipfs://") !==
-      "ipfs://" + registeredStock.cid ||
-    title !== registeredStock.title ||
+      "ipfs://" + paper.cid ||
+    title !== paper.title ||
     !same(source.globalFields, globals) ||
     ![
       ["investorType", "investorJurisdiction"],
-      ["entityType", "entityJurisdiction"],
+      ...(paper === registeredStock
+        ? [["entityType", "entityJurisdiction"]]
+        : []),
     ].some((names) => same(source.partyFields, [...party, ...names]))
   )
     throw Error(
       "The registered stock purchase agreement differs from the selected paper.",
     );
+  return paper;
 }

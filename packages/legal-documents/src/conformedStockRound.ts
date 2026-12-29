@@ -12,6 +12,17 @@ import {
 import { registeredStockClauses } from "./registeredStockClauses";
 import { type StockCertificateReading, stockParameters } from "./stockExhibitA";
 import type { StockReference, StockValue } from "./stockPurchaseReferences";
+import {
+  stockParametersV11,
+  stockPurchaseV11Clauses,
+} from "./stockPurchaseV11Clauses";
+import {
+  listStockDocuments,
+  readStockDocumentFields,
+  readStockDocumentsRecord,
+  type StockDocumentFields,
+  stockDocumentsDifference,
+} from "./stockRoundDocuments";
 
 export type { StockCertificateReading } from "./stockExhibitA";
 
@@ -60,7 +71,7 @@ type StockRound = {
 );
 
 export function conformedStockRound(input: StockRound) {
-  verifyRegisteredStock(input.source, input.title);
+  const edition = verifyRegisteredStock(input.source, input.title);
   const { company, paymentToken } = input;
   const investor = input.phase === "issuer" ? undefined : input.investor;
   if (company.party.length !== 5 || !company.name.trim())
@@ -69,7 +80,7 @@ export function conformedStockRound(input: StockRound) {
   const openOffer = ticket?.stage === "offer" && !investor;
   if (
     input.phase !== "issuer" &&
-    (input.globalValues.length !== 5 ||
+    (input.globalValues.length !== input.source.globalFields.length ||
       (!openOffer &&
         (investor?.length !== 5 ||
           (!ticket?.external &&
@@ -84,6 +95,24 @@ export function conformedStockRound(input: StockRound) {
     input.phase === "issuer"
       ? [input.price, undefined, input.law, input.resolution, undefined]
       : input.globalValues;
+  // V1.1 has a field for each document of the issuer. Before an investor signs,
+  // the round's own record supplies them. An unreadable record stops here.
+  const named: StockDocumentFields | undefined =
+    edition === registeredStock
+      ? undefined
+      : input.phase === "issuer"
+        ? readStockDocumentsRecord(input.legalDetails).fields
+        : {
+            certificateOfIncorporation: input.globalValues[5]!,
+            bylaws: input.globalValues[6]!,
+            transactionAgreements: input.globalValues[7]!,
+          };
+  const documents = named && readStockDocumentFields(named);
+  // Only the investor of a round supplies values that the company did not sign.
+  const difference =
+    named && (input.phase === "investor" || input.phase === "issued")
+      ? stockDocumentsDifference(named, input.legalDetails)
+      : undefined;
   if (
     !ticket?.external &&
     (!price?.trim() || (input.phase !== "issuer" && !requested?.trim()))
@@ -272,28 +301,55 @@ export function conformedStockRound(input: StockRound) {
     contacts: [evidence.companyContact, evidence.investorContact],
     limits: [input.adoptionLimits],
   };
-  const paragraphs = registeredStockClauses.flatMap<Paragraph>((text) => {
+  /** The exact value, with a link for each address when it can be read. */
+  function documentEntry(value: string): Content {
+    if (!value.trim()) return ["The recorded entry is empty."];
+    const uris = documents
+      ? listStockDocuments(documents).map(({ document }) => document.uri)
+      : [];
+    return [
+      "The recorded entry is ",
+      ...value.split(/(ipfs:\/\/\w+)/).flatMap<Content[number]>((part) =>
+        uris.includes(part)
+          ? [
+              {
+                text: part,
+                href: `https://ipfs.filebase.io/ipfs/${part.slice("ipfs://".length)}`,
+              },
+            ]
+          : part
+            ? [part]
+            : [],
+      ),
+      ".",
+    ];
+  }
+  const clauses =
+    edition === registeredStock
+      ? registeredStockClauses
+      : stockPurchaseV11Clauses;
+  const paragraphs = clauses.flatMap<Paragraph>((text) => {
     if (typeof text !== "string" && "schedule" in text) {
-      const schedule = stockParameters.flatMap<Paragraph>(
-        ({ key, title, body }) => {
-          const row: Paragraph = {
-            heading: false,
-            content: [title, ". ", ...naturalContent(body)],
-          };
-          const facts =
-            input.stockCertificates?.flatMap(({ certificate, parameters }) =>
-              (parameters[key] ?? []).map((fact) =>
-                certificate ? `${certificate}. ${fact}` : fact,
-              ),
-            ) ?? [];
-          if (key === "issuer") facts.push(evidence.companyParty);
-          if (key === "aggregate") facts.push(input.consideration);
-          return [
-            row,
-            ...facts.map((fact) => ({ heading: false, content: [fact] })),
-          ];
-        },
-      );
+      const schedule = (
+        edition === registeredStock ? stockParameters : stockParametersV11
+      ).flatMap<Paragraph>(({ key, title, body }) => {
+        const row: Paragraph = {
+          heading: false,
+          content: [title, ". ", ...naturalContent(body)],
+        };
+        const facts =
+          input.stockCertificates?.flatMap(({ certificate, parameters }) =>
+            (parameters[key] ?? []).map((fact) =>
+              certificate ? `${certificate}. ${fact}` : fact,
+            ),
+          ) ?? [];
+        if (key === "issuer") facts.push(evidence.companyParty);
+        if (key === "aggregate") facts.push(input.consideration);
+        return [
+          row,
+          ...facts.map((fact) => ({ heading: false, content: [fact] })),
+        ];
+      });
       return [
         ...schedule,
         ...certificateNotes.map((note) => ({
@@ -302,6 +358,11 @@ export function conformedStockRound(input: StockRound) {
         })),
       ];
     }
+    if (typeof text !== "string" && "documents" in text)
+      return [
+        { heading: false, content: naturalContent(text.body) },
+        { heading: false, content: documentEntry(named![text.documents]) },
+      ];
     if (typeof text !== "string" && !("heading" in text)) {
       const content = naturalContent(text.body);
       return [
@@ -339,7 +400,8 @@ export function conformedStockRound(input: StockRound) {
         heading: /^(?:EXHIBIT [A-E]\b|Part [1-3]:|[1-7]\. )/.test(text),
         content: [
           text,
-          ...(input.phase !== "issued" &&
+          ...(edition === registeredStock &&
+          input.phase !== "issued" &&
           ticket?.stage !== "settled" &&
           text.startsWith("EXHIBIT E ")
             ? [
@@ -355,13 +417,18 @@ export function conformedStockRound(input: StockRound) {
     ];
   });
   return {
-    title: registeredStock.printedTitle,
-    uri: "ipfs://" + registeredStock.cid,
-    identification:
-      input.identification +
-      " Exhibit E reproduces the attachments to the registered form, including the certified charter of MetaLeX Labs, Inc. The issuer named in this purchase is " +
-      company.name +
-      ".",
+    title: edition.printedTitle,
+    uri: "ipfs://" + edition.cid,
+    identification: [
+      input.identification,
+      edition === registeredStock
+        ? "Exhibit E reproduces the attachments to the registered form, including the certified charter of MetaLeX Labs, Inc."
+        : "Exhibit E identifies the documents of the issuer by address and SHA-256 hash. This copy does not reproduce them.",
+      `The issuer named in this purchase is ${company.name}.`,
+      ...(difference ? [difference] : []),
+    ].join(" "),
     paragraphs,
+    /** The issuer's documents that this agreement names, where they can be read. */
+    ...(documents && { stockDocuments: documents }),
   };
 }

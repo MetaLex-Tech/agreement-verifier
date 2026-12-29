@@ -92,6 +92,7 @@ packages/legal-documents/src/cyberFormsPresentation.json
 packages/legal-documents/src/cyberFormsV2.ts
 packages/legal-documents/src/cyberFormsV21.ts
 packages/legal-documents/src/cyberFormsV21Editions.ts
+packages/legal-documents/src/cyberFormsV22.ts
 packages/legal-documents/src/cyberFormsV2Editions.ts
 packages/legal-documents/src/cyberFormsV2SiblingEditions.ts
 packages/legal-documents/src/draftFinancingFields.ts
@@ -122,6 +123,9 @@ packages/legal-documents/src/standardSaleReferences.ts
 packages/legal-documents/src/stockAdoptionReferences.ts
 packages/legal-documents/src/stockExhibitA.ts
 packages/legal-documents/src/stockPurchaseReferences.ts
+packages/legal-documents/src/stockPurchaseV11Clauses.ts
+packages/legal-documents/src/stockPurchaseV11Edition.ts
+packages/legal-documents/src/stockRoundDocuments.ts
 packages/legal-documents/src/tokenInstrumentDefinitions.ts
 packages/legal-documents/src/tokenWarrantTerms.ts
 packages/legal-documents/src/valuationCapLegalDetails.ts
@@ -135,6 +139,7 @@ packages/legal-documents/templates/primary-round/dispute-exhibits.json
 packages/legal-documents/templates/primary-round/purchase-agreement-v1.6.json
 packages/legal-documents/templates/primary-round/purchase-agreement-v3.0.json
 packages/legal-documents/templates/primary-round/purchase-agreement-v3.1.json
+packages/legal-documents/templates/primary-round/purchase-agreement-v3.2.json
 packages/legal-documents/templates/primary-round/purchase-provisions.json
 packages/legal-documents/templates/primary-round/registered-definitions.json
 packages/legal-documents/templates/primary-round/safe-purchase-agreement-v1.3.json

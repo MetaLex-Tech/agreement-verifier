@@ -24,6 +24,7 @@ export const sharedEditionFiles = [
   "purchase-agreement-v1.6",
   "purchase-agreement-v3.0",
   "purchase-agreement-v3.1",
+  "purchase-agreement-v3.2",
   "purchase-provisions",
   "registered-definitions",
   "safe-purchase-agreement-v1.3",

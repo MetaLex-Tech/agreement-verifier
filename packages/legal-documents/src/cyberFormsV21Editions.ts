@@ -12,7 +12,8 @@ import {
 import { safteGlobalFields, saftGlobalFields } from "./safteTerms";
 import { warrantGlobalFields } from "./tokenWarrantTerms";
 
-type Title = `mlx_${CyberFormsV2PacketKind}_reg_${"d" | "s"}_v2_1`;
+type TitleOf<Tag extends string> =
+  `mlx_${CyberFormsV2PacketKind}_reg_${"d" | "s"}_${Tag}`;
 type Publication = {
   /** The registered (dark) full agreement's content address. */
   cid: string;
@@ -35,7 +36,10 @@ type Publication = {
  * Recording publication does not make v2.1 readable or selectable: no app
  * lookup or release manifest reads this table.
  */
-export const cyberFormsV21Publication: Record<Title, Publication | null> = {
+export const cyberFormsV21Publication: Record<
+  TitleOf<"v2_1">,
+  Publication | null
+> = {
   mlx_safe_reg_d_v2_1: {
     cid: "bafybeihqel5diceuqncig3jzpj3h7yztutevvttba6sl2j7gsukneumxei",
     sha256: "90591b95e1b355ecd8cfd3672f7cc692301c3a7b327632f172c7863798b13e75",
@@ -96,6 +100,65 @@ export const cyberFormsV21Publication: Record<Title, Publication | null> = {
   },
 };
 
+/**
+ * The eight v2.2 full agreements: the purchase agreement V3.2 with the same
+ * instruments v2.1, so a certificate names the published v2.1 instrument
+ * (record in notes/verification/cyberforms-v2.2-publication.json).
+ */
+export const cyberFormsV22Publication: Record<
+  TitleOf<"v2_2">,
+  Publication | null
+> = {
+  mlx_safe_reg_d_v2_2: {
+    cid: "bafybeiasoie2qgjmpwpxmarqwy3wu77a4auoybm2oi6h2xi6cd6iekjthe",
+    sha256: "2ecfd40e52750073908f036b8ff0d4beb837db4a5a566e7c41a5167820081d59",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safe_reg_d_v2_1!.instrumentCids,
+  },
+  mlx_safe_reg_s_v2_2: {
+    cid: "bafybeidcruoin24nzsmkj3rxcq35vrq5xcnakbwsnkcjkn7j7iefcza6fy",
+    sha256: "50c9ab06c536575e5bb0f1f4f7df7d26347b2dc71416ee77456d1fd9ba9485ab",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safe_reg_s_v2_1!.instrumentCids,
+  },
+  mlx_safe_tw_reg_d_v2_2: {
+    cid: "bafybeies7m23yof7ucg3rtszm4joqqp43x427ml5ebxaciwxuopkp4z3g4",
+    sha256: "b5430db6731b2bff13adb814d0702bc72e2fa72a2e1903ea345c47c27e2cfc57",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safe_tw_reg_d_v2_1!.instrumentCids,
+  },
+  mlx_safe_tw_reg_s_v2_2: {
+    cid: "bafybeidwcdy6zllxtdo46daccrahmutfvefx5aszay3j36t3pmglqpdfwm",
+    sha256: "5c18ef4f3a5735e837724efa875d3e13d1a67b99705db4217c3113b8ca553b82",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safe_tw_reg_s_v2_1!.instrumentCids,
+  },
+  mlx_saft_reg_d_v2_2: {
+    cid: "bafybeifbtlfqphaw4bb55wnwn6eg4iws7qdrmksjfx2q5tvyhjq3a552dq",
+    sha256: "e6439593ac28e87aa8e83dffb7c65b59211c2b1541275ad2ea3025f644dd0e14",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_saft_reg_d_v2_1!.instrumentCids,
+  },
+  mlx_saft_reg_s_v2_2: {
+    cid: "bafybeifmxsz7266zpbqxhd44ab6ea3a6fgasu6xc3hgo5s6v3ntpohflqa",
+    sha256: "e2888d55bbbb2e11c68ad9cddaad81b5df0ebcb605ac7e4aa6b58c2de03bac64",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_saft_reg_s_v2_1!.instrumentCids,
+  },
+  mlx_safte_reg_d_v2_2: {
+    cid: "bafybeiaody27jgzy6szsynveeuspxklq6o6rrz46rku7jps4mdjjjxy6u4",
+    sha256: "4a377325b9470f38b36a5ed67676318f675b56638aa525d464ddee9cef6b4115",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safte_reg_d_v2_1!.instrumentCids,
+  },
+  mlx_safte_reg_s_v2_2: {
+    cid: "bafybeiahxrxaqrjqn2g6cgl5enqc4fwapgdx6xbthusmf6jmeecr2gzz6e",
+    sha256: "665fbe4523a85ebdf96b2b5e9db72cb4e78a8d5e06f42b7df2f8f0f01209010b",
+    instrumentCids:
+      cyberFormsV21Publication.mlx_safte_reg_s_v2_1!.instrumentCids,
+  },
+};
+
 /** The global fields of each template: unchanged from v2.0. */
 const packets: Record<
   CyberFormsV2PacketKind,
@@ -120,28 +183,63 @@ const packets: Record<
  * presentation catalog (`cyberFormsPresentation.json`). A new round or ticket
  * selects one only through the app's release manifest.
  */
-export const cyberFormsV21Editions = (
-  Object.keys(packets) as CyberFormsV2PacketKind[]
-).flatMap((packet) =>
-  (["Reg D", "Reg S"] as const).map((regulation) => {
-    const title =
-      `mlx_${packet}_reg_${regulation === "Reg D" ? "d" : "s"}_v2_1` as const;
-    return {
-      id: toHex(title, { size: 32 }),
-      title,
-      packet,
-      instrument: packets[packet].instrument,
-      regulation: regulation as CyberFormsV2Regulation,
-      edition: "2.1" as const,
-      globalFields: packets[packet].globalFields,
-      partyFields: cyberFormsV2PartyFields,
-      publication: cyberFormsV21Publication[title],
-    };
-  }),
-);
+export const cyberFormsV21Editions = editionsOf("v2_1", {
+  edition: "2.1",
+  purchaseAgreement: "3.1",
+  publications: cyberFormsV21Publication,
+});
 
+/** The eight v2.2 editions, with the instruments and the fields of v2.1. */
+export const cyberFormsV22Editions = editionsOf("v2_2", {
+  edition: "2.2",
+  purchaseAgreement: "3.2",
+  publications: cyberFormsV22Publication,
+});
+
+/** Every edition whose certificates name the instruments v2.1. */
+export const cyberFormsV21InstrumentEditions = [
+  ...cyberFormsV21Editions,
+  ...cyberFormsV22Editions,
+];
+
+function editionsOf<
+  Tag extends "v2_1" | "v2_2",
+  Edition extends "2.1" | "2.2",
+  PurchaseAgreement extends "3.1" | "3.2",
+>(
+  tag: Tag,
+  {
+    edition,
+    purchaseAgreement,
+    publications,
+  }: {
+    edition: Edition;
+    purchaseAgreement: PurchaseAgreement;
+    publications: Record<TitleOf<Tag>, Publication | null>;
+  },
+) {
+  return (Object.keys(packets) as CyberFormsV2PacketKind[]).flatMap((packet) =>
+    (["Reg D", "Reg S"] as const).map((regulation) => {
+      const title: TitleOf<Tag> = `mlx_${packet}_reg_${regulation === "Reg D" ? "d" : "s"}_${tag}`;
+      return {
+        id: toHex(title, { size: 32 }),
+        title,
+        packet,
+        instrument: packets[packet].instrument,
+        regulation: regulation as CyberFormsV2Regulation,
+        edition,
+        purchaseAgreement,
+        globalFields: packets[packet].globalFields,
+        partyFields: cyberFormsV2PartyFields,
+        publication: publications[title],
+      };
+    }),
+  );
+}
+
+/** The v2.1 or v2.2 edition of a template: both use the instruments v2.1. */
 export function cyberFormsV21Edition(templateId: string) {
-  return cyberFormsV21Editions.find(
+  return cyberFormsV21InstrumentEditions.find(
     (edition) => edition.id === templateId.toLowerCase(),
   );
 }
@@ -152,9 +250,9 @@ export function publishedCyberFormsV21Edition(templateId: string) {
   return edition && publication ? { ...edition, publication } : undefined;
 }
 
-/** Published v2.1 editions in the shape of the standard edition table. */
+/** Published v2.1 and v2.2 editions in the shape of the standard edition table. */
 export function publishedCyberFormsV21Editions() {
-  return cyberFormsV21Editions.flatMap((edition) =>
+  return cyberFormsV21InstrumentEditions.flatMap((edition) =>
     edition.publication
       ? [
           {
@@ -171,7 +269,7 @@ export function publishedCyberFormsV21Editions() {
 }
 
 /**
- * The published v2.1 editions in the shape of the v1.6 registrations that
+ * The published v2.1 and v2.2 editions in the shape of the v1.6 registrations that
  * the natural reading paths use: the instrument documents that the
  * certificates name, as `safeUri` (SAFE), `safeUri` and `warrantUri` (SAFE
  * with token warrant) or `tokenUri` (SAFT, SAFTE).
@@ -181,7 +279,7 @@ type Registration = {
   title: string;
   cid: string;
   regulation: CyberFormsV2Regulation;
-  edition: "2.1";
+  edition: "2.1" | "2.2";
 };
 export type CyberFormsV21Registration =
   | (Registration & { instrument: "SAFE"; safeUri: string })
@@ -193,7 +291,7 @@ export type CyberFormsV21Registration =
   | (Registration & { instrument: "SAFT" | "SAFTE"; tokenUri: string });
 
 export function naturalCyberFormsV21Registrations(): CyberFormsV21Registration[] {
-  return cyberFormsV21Editions.flatMap(
+  return cyberFormsV21InstrumentEditions.flatMap(
     (edition): CyberFormsV21Registration[] => {
       const publication = edition.publication;
       if (!publication) return [];
@@ -239,8 +337,8 @@ type Paper = {
 };
 
 /**
- * Returns the v2.1 edition a registered paper identifies, or undefined for
- * any other template ID. A v2.1 ID refuses while unpublished, and refuses any
+ * Returns the v2.1 or v2.2 edition a registered paper identifies, or undefined
+ * for any other template ID. Such an ID refuses while unpublished, and refuses any
  * title, content address or schema that differs.
  */
 export function verifyCyberFormsV21Template(source: Paper, title: string) {
@@ -264,7 +362,9 @@ export function verifyCyberFormsV21Template(source: Paper, title: string) {
 
 /** A registered paper that the natural v2 reader presents. */
 export type CyberFormsPaper = {
+  /** The instruments. The v2.2 full agreements have the instruments v2.1. */
   edition: "2.0" | "2.1";
+  purchaseAgreement: "3.0" | "3.1" | "3.2";
   packet: CyberFormsV2PacketKind;
   regulation: CyberFormsV2Regulation;
   title: string;
@@ -276,7 +376,7 @@ export type CyberFormsPaper = {
 
 /**
  * Returns the natively authored paper that a registered template identifies:
- * the v2.0 SAFE or one of the eight v2.1 editions. Any other template ID
+ * the v2.0 SAFE or one of the v2.1 and v2.2 editions. Any other template ID
  * gives undefined (the v1.x readers and the v2.0 siblings keep their own
  * paths). A v2 ID refuses any title, content address or schema that differs.
  */
@@ -288,6 +388,7 @@ export function verifyCyberFormsPaper(
   if (safe)
     return {
       edition: "2.0",
+      purchaseAgreement: "3.0",
       packet: "safe",
       regulation: safe.regulation,
       title: safe.title,
@@ -298,6 +399,7 @@ export function verifyCyberFormsPaper(
   if (!v21) return undefined;
   return {
     edition: "2.1",
+    purchaseAgreement: v21.purchaseAgreement,
     packet: v21.packet,
     regulation: v21.regulation,
     title: v21.title,

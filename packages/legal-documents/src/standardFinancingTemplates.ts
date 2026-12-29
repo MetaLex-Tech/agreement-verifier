@@ -4,6 +4,7 @@ import { publishedCyberFormsV2SiblingEditions } from "./cyberFormsV2SiblingEditi
 import { publishedCyberFormsV21Editions } from "./cyberFormsV21Editions";
 import { registeredSaftV13 } from "./registeredSaftV13";
 import { registeredStock } from "./registeredStock";
+import { stockPurchaseV11Paper } from "./stockPurchaseV11Edition";
 
 // The registry ID, title and IPFS content address identify each registered paper.
 // The registered field order is checked before interpreting any signing values.
@@ -357,6 +358,7 @@ export function matchingFinancingTemplates(uris: ReadonlySet<string>) {
     ...publishedCyberFormsV21Editions(),
     ...registeredSaftV13,
     registeredStock,
+    stockPurchaseV11Paper,
   ]
     .filter((paper) => registeredUris.has("ipfs://" + paper.cid))
     .map((paper) => ({
